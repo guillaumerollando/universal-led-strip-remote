@@ -22,13 +22,13 @@ FONT = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
 
 # (capture brute, couleur de la lueur, accroche par langue : « texte|mot mis en valeur »)
 SHOTS = [
-    ("01-accueil", (255, 0, 160), {"fr-FR": "Tous tes rubans LED,|une seule appli", "en-US": "Every LED strip,|one app"}),
-    ("06-wifi-attente", (0, 190, 255), {"fr-FR": "Lumière Wi-Fi neuve ?|Elle la trouve", "en-US": "New Wi-Fi light?|It finds it"}),
-    ("07-wifi-config", (76, 224, 122), {"fr-FR": "Ton Wi-Fi en un scan|de QR code", "en-US": "Your Wi-Fi in one|QR code scan"}),
-    ("05-recherche", (0, 190, 255), {"fr-FR": "Elle trouve tes lumières|toute seule", "en-US": "Finds your lights|on its own"}),
-    ("02-ambiances", (140, 60, 255), {"fr-FR": "Des ambiances|qui s'animent", "en-US": "Moods that|come alive"}),
-    ("03-creer", (255, 120, 0), {"fr-FR": "Peins ton ruban|LED par LED", "en-US": "Paint your strip|LED by LED"}),
-    ("04-blancs", (255, 200, 120), {"fr-FR": "Du blanc chaud|au blanc froid", "en-US": "Warm white|to cool white"}),
+    ("01-accueil", (255, 0, 160), {"fr-FR": "Tous tes rubans LED,|une seule appli", "en-US": "Every LED strip,|one app", "ru-RU": "Все LED-ленты|в одном приложении"}),
+    ("06-wifi-attente", (0, 190, 255), {"fr-FR": "Lumière Wi-Fi neuve ?|Elle la trouve", "en-US": "New Wi-Fi light?|It finds it", "ru-RU": "Новая Wi-Fi лампа?|Приложение найдёт её"}),
+    ("07-wifi-config", (76, 224, 122), {"fr-FR": "Ton Wi-Fi en un scan|de QR code", "en-US": "Your Wi-Fi in one|QR code scan", "ru-RU": "Wi-Fi одним|сканом QR-кода"}),
+    ("05-recherche", (0, 190, 255), {"fr-FR": "Elle trouve tes lumières|toute seule", "en-US": "Finds your lights|on its own", "ru-RU": "Сама находит|твои лампы"}),
+    ("02-ambiances", (140, 60, 255), {"fr-FR": "Des ambiances|qui s'animent", "en-US": "Moods that|come alive", "ru-RU": "Атмосферы,|которые оживают"}),
+    ("03-creer", (255, 120, 0), {"fr-FR": "Peins ton ruban|LED par LED", "en-US": "Paint your strip|LED by LED", "ru-RU": "Рисуй ленту|по одному светодиоду"}),
+    ("04-blancs", (255, 200, 120), {"fr-FR": "Du blanc chaud|au blanc froid", "en-US": "Warm white|to cool white", "ru-RU": "От тёплого белого|до холодного"}),
 ]
 
 
@@ -92,6 +92,7 @@ def compose(raw: Path, glow: tuple, headline: str) -> Image.Image:
 HERO = {
     "fr-FR": {"title": "Une seule appli|pour toutes tes lumières", "kinds": ["Bluetooth", "Wi-Fi", "Infrarouge"], "free": "Sans pub · Sans compte · Open source"},
     "en-US": {"title": "One app|for all your lights", "kinds": ["Bluetooth", "Wi-Fi", "Infrared"], "free": "No ads · No account · Open source"},
+    "ru-RU": {"title": "Одно приложение|для всех твоих ламп", "kinds": ["Bluetooth", "Wi-Fi", "ИК"], "free": "Без рекламы · Без аккаунта · Открытый код"},
 }
 BRANDS = "ELK-BLEDOM · Philips Hue · WLED · Govee · Tasmota · Yeelight · LIFX"
 KIND_COLORS = [(63, 201, 255), (76, 224, 122), (255, 90, 90)]
@@ -184,14 +185,18 @@ def banner(lang: str) -> Image.Image:
 
 
 def main() -> None:
-    for lang in ("fr-FR", "en-US"):
+    for lang in ("fr-FR", "en-US", "ru-RU"):
         (OUT / lang).mkdir(parents=True, exist_ok=True)
         for old in (OUT / lang).glob("0*.png"):
             old.unlink()
         hero(lang).save(OUT / lang / "01.png", optimize=True)
         for n, (name, glow, lines) in enumerate(SHOTS, start=2):
-            if (SRC / lang / f"{name}.png").exists():
-                compose(SRC / lang / f"{name}.png", glow, lines[lang]).save(OUT / lang / f"0{n}.png", optimize=True)
+            # Pas encore de captures brutes dans cette langue (russe) : l'interface reste celle des captures anglaises.
+            raw = SRC / lang / f"{name}.png"
+            if not raw.exists():
+                raw = SRC / "en-US" / f"{name}.png"
+            if raw.exists():
+                compose(raw, glow, lines[lang]).save(OUT / lang / f"0{n}.png", optimize=True)
         banner(lang).save(ROOT / "store" / f"feature-graphic-{lang}.png", optimize=True)
     print(f"Captures écrites dans {OUT.relative_to(ROOT)}/ et bannières dans store/")
 

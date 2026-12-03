@@ -163,7 +163,6 @@ export const JA: Record<string, string> = {
   'Rien trouvé pour « {label} »': '「{label}」は見つかりませんでした',
   '{label} : allumé': '{label}：オン',
   '{label} : éteint': '{label}：オフ',
-  ' ({n} sans réponse)': ' ({n}件 応答なし)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'この機器はまだオンにできません。',
@@ -388,4 +387,7 @@ export const JA: Record<string, string> = {
   'Signaler un problème ?': "問題を報告しますか？",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "スマホを振りましたね。うまくいかないことを教えてください。すべて読んでお返事します。",
   'Signaler': "報告",
+  "Envoi en cours…": "送信中…",
+  "Réessayer": "もう一度試す",
+  "Active le Bluetooth du téléphone.": "スマホのBluetoothをオンにしてください。",
 };

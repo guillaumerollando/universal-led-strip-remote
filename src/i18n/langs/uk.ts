@@ -163,7 +163,6 @@ export const UK: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'Не знайдено: «{label}»',
   '{label} : allumé': '{label}: увімк.',
   '{label} : éteint': '{label}: вимк.',
-  ' ({n} sans réponse)': ' (без відповіді: {n})',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'Застосунок поки не вміє вмикати цей пристрій.',
@@ -388,4 +387,7 @@ export const UK: Record<string, string> = {
   'Signaler un problème ?': "Повідомити про проблему?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Ви струснули телефон. Розкажіть, що не так: ми читаємо все й відповідаємо.",
   'Signaler': "Повідомити",
+  "Envoi en cours…": "Надсилання…",
+  "Réessayer": "Спробувати ще",
+  "Active le Bluetooth du téléphone.": "Увімкни Bluetooth на телефоні.",
 };

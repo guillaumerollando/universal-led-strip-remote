@@ -163,7 +163,6 @@ export const ZH_HANT: Record<string, string> = {
   'Rien trouvé pour « {label} »': '找不到「{label}」',
   '{label} : allumé': '{label}：已開',
   '{label} : éteint': '{label}：已關',
-  ' ({n} sans réponse)': ' ({n}個沒有回應)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': '暫時還無法開啟此裝置。',
@@ -388,4 +387,7 @@ export const ZH_HANT: Record<string, string> = {
   'Signaler un problème ?': "要回報問題嗎？",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "你搖了搖手機。告訴我們哪裡不對：我們每則都會看，也會回覆。",
   'Signaler': "回報",
+  "Envoi en cours…": "傳送中…",
+  "Réessayer": "重試",
+  "Active le Bluetooth du téléphone.": "請開啟手機藍牙。",
 };

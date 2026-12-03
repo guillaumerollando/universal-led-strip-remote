@@ -171,7 +171,6 @@ export const TR: Record<string, string> = {
   'Rien trouvé pour « {label} »': '“{label}” için sonuç yok',
   '{label} : allumé': '{label}: açık',
   '{label} : éteint': '{label}: kapalı',
-  ' ({n} sans réponse)': ' ({n} yanıt vermiyor)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'Uygulama bu cihazı henüz açamıyor.',
@@ -396,4 +395,7 @@ export const TR: Record<string, string> = {
   'Signaler un problème ?': "Bir sorun mu bildireceksin?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Telefonunu salladın. Neyin yanlış olduğunu bize anlat: her şeyi okuyor ve yanıtlıyoruz.",
   'Signaler': "Bildir",
+  "Envoi en cours…": "Gönderiliyor…",
+  "Réessayer": "Tekrar dene",
+  "Active le Bluetooth du téléphone.": "Telefonunun Bluetooth’unu aç.",
 };

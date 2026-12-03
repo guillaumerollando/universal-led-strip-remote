@@ -163,7 +163,6 @@ export const VI: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'Không tìm thấy “{label}”',
   '{label} : allumé': '{label}: đã bật',
   '{label} : éteint': '{label}: đã tắt',
-  ' ({n} sans réponse)': ' ({n} không phản hồi)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'Ứng dụng chưa bật được thiết bị này.',
@@ -388,4 +387,7 @@ export const VI: Record<string, string> = {
   'Signaler un problème ?': "Báo cáo sự cố?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Bạn vừa lắc điện thoại. Hãy cho chúng tôi biết có gì không ổn: chúng tôi đọc hết và trả lời.",
   'Signaler': "Báo cáo",
+  "Envoi en cours…": "Đang gửi…",
+  "Réessayer": "Thử lại",
+  "Active le Bluetooth du téléphone.": "Hãy bật Bluetooth trên điện thoại.",
 };

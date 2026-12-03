@@ -163,7 +163,6 @@ export const ES: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'No se encontró nada para «{label}»',
   '{label} : allumé': '{label}: encendida',
   '{label} : éteint': '{label}: apagada',
-  ' ({n} sans réponse)': ' ({n} sin respuesta)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'La app aún no sabe encender este dispositivo.',
@@ -388,4 +387,7 @@ export const ES: Record<string, string> = {
   'Signaler un problème ?': "¿Informar de un problema?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Has agitado el teléfono. Cuéntanos qué falla: lo leemos todo y respondemos.",
   'Signaler': "Informar",
+  "Envoi en cours…": "Enviando…",
+  "Réessayer": "Reintentar",
+  "Active le Bluetooth du téléphone.": "Activa el Bluetooth del teléfono.",
 };

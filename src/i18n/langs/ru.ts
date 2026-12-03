@@ -163,7 +163,6 @@ export const RU: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'Не найдено: «{label}»',
   '{label} : allumé': '{label}: вкл.',
   '{label} : éteint': '{label}: выкл.',
-  ' ({n} sans réponse)': ' (без ответа: {n})',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'Приложение пока не умеет включать это устройство.',
@@ -388,4 +387,7 @@ export const RU: Record<string, string> = {
   'Signaler un problème ?': "Сообщить о проблеме?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Вы встряхнули телефон. Расскажите, что не так: мы читаем всё и отвечаем.",
   'Signaler': "Сообщить",
+  "Envoi en cours…": "Отправка…",
+  "Réessayer": "Повторить",
+  "Active le Bluetooth du téléphone.": "Включи Bluetooth на телефоне.",
 };

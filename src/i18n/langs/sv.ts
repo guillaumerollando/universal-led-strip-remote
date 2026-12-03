@@ -164,7 +164,6 @@ export const SV: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'Inget hittat för ”{label}”',
   '{label} : allumé': '{label}: på',
   '{label} : éteint': '{label}: av',
-  ' ({n} sans réponse)': ' ({n} svarar inte)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'Appen kan inte slå på den här enheten än.',
@@ -389,4 +388,7 @@ export const SV: Record<string, string> = {
   'Signaler un problème ?': "Rapportera ett problem?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Du skakade telefonen. Berätta vad som är fel: vi läser allt och svarar.",
   'Signaler': "Rapportera",
+  "Envoi en cours…": "Skickar…",
+  "Réessayer": "Försök igen",
+  "Active le Bluetooth du téléphone.": "Slå på telefonens Bluetooth.",
 };

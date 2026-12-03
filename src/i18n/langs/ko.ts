@@ -163,7 +163,6 @@ export const KO: Record<string, string> = {
   'Rien trouvé pour « {label} »': '‘{label}’ 검색 결과 없음',
   '{label} : allumé': '{label}: 켜짐',
   '{label} : éteint': '{label}: 꺼짐',
-  ' ({n} sans réponse)': ' ({n}개 응답 없음)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': '아직 이 기기를 켤 수 없어요.',
@@ -388,4 +387,7 @@ export const KO: Record<string, string> = {
   'Signaler un problème ?': "문제를 신고할까요?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "휴대폰을 흔드셨네요. 무엇이 잘못됐는지 알려 주세요. 모두 읽고 답장해요.",
   'Signaler': "신고",
+  "Envoi en cours…": "보내는 중…",
+  "Réessayer": "다시 시도",
+  "Active le Bluetooth du téléphone.": "휴대전화의 블루투스를 켜세요.",
 };

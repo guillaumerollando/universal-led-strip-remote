@@ -5,6 +5,7 @@ import { BleManager, State } from 'react-native-ble-plx';
 import { ELK_SERVICE, ELK_WRITE_CHAR, elkInit, type ElkModel } from '../core/elk';
 import { identifyBle, type DetectedDevice } from '../core/identify';
 import type { BleProfile } from '../core/protocols/types';
+import { withTimeout } from '../core/timeout';
 import { t } from '../i18n';
 
 let manager: BleManager | null = null;
@@ -68,6 +69,8 @@ function endSession(address: string, session: Session): void {
   if (sessions.get(address) === session) sessions.delete(address);
 }
 const IDLE_MS = 20_000;
+/** Au-delà, le ruban est considéré injoignable (connexion et envoi compris). */
+const SEND_TIMEOUT_MS = 12_000;
 
 function scheduleDisconnect(address: string): void {
   const session = sessions.get(address);
@@ -109,14 +112,19 @@ export async function sendBle(address: string, profile: BleProfile, ...frames: n
     sessions.set(address, fresh);
     session = fresh;
   }
-  try {
-    await session.ready;
+  const ready = session.ready;
+  const send = async (): Promise<void> => {
+    await ready;
     for (const f of frames) await writeRaw(address, profile, f);
+  };
+  try {
+    await withTimeout(send(), SEND_TIMEOUT_MS);
   } catch {
     // Les messages de la pile Bluetooth sont techniques et en anglais : on dit simplement quoi faire.
     endSession(address, session);
     void getManager().cancelDeviceConnection(address).catch(() => undefined);
-    throw new Error(t('Rapproche-toi du ruban et ferme ses autres applis.'));
+    const off = (await getManager().state().catch(() => undefined)) === State.PoweredOff;
+    throw new Error(off ? t('Active le Bluetooth du téléphone.') : t('Rapproche-toi du ruban et ferme ses autres applis.'));
   }
   scheduleDisconnect(address);
 }

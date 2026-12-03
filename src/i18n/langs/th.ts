@@ -163,7 +163,6 @@ export const TH: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'ไม่พบ “{label}”',
   '{label} : allumé': '{label}: เปิดแล้ว',
   '{label} : éteint': '{label}: ปิดแล้ว',
-  ' ({n} sans réponse)': ' ({n} ไม่ตอบสนอง)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'แอปยังเปิดอุปกรณ์นี้ไม่ได้',
@@ -388,4 +387,7 @@ export const TH: Record<string, string> = {
   'Signaler un problème ?': "แจ้งปัญหาไหม",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "คุณเขย่าโทรศัพท์ บอกเราว่ามีอะไรผิดปกติ เราอ่านทุกข้อความและตอบกลับ",
   'Signaler': "แจ้ง",
+  "Envoi en cours…": "กำลังส่ง…",
+  "Réessayer": "ลองอีกครั้ง",
+  "Active le Bluetooth du téléphone.": "เปิดบลูทูธของโทรศัพท์",
 };

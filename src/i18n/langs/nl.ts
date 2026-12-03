@@ -164,7 +164,6 @@ export const NL: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'Niets gevonden voor “{label}”',
   '{label} : allumé': '{label}: aan',
   '{label} : éteint': '{label}: uit',
-  ' ({n} sans réponse)': ' ({n} zonder reactie)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'De app kan dit apparaat nog niet aanzetten.',
@@ -389,4 +388,7 @@ export const NL: Record<string, string> = {
   'Signaler un problème ?': "Een probleem melden?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Je hebt je telefoon geschud. Vertel ons wat er misgaat: we lezen alles en antwoorden.",
   'Signaler': "Melden",
+  "Envoi en cours…": "Bezig met verzenden…",
+  "Réessayer": "Opnieuw proberen",
+  "Active le Bluetooth du téléphone.": "Zet de Bluetooth van je telefoon aan.",
 };

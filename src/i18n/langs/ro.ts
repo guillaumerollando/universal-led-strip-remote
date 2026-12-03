@@ -163,7 +163,6 @@ export const RO: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'Nimic găsit pentru „{label}”',
   '{label} : allumé': '{label}: aprinsă',
   '{label} : éteint': '{label}: stinsă',
-  ' ({n} sans réponse)': ' ({n} fără răspuns)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'Aplicația încă nu știe să aprindă acest dispozitiv.',
@@ -388,4 +387,7 @@ export const RO: Record<string, string> = {
   'Signaler un problème ?': "Raportezi o problemă?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Ai scuturat telefonul. Spune-ne ce nu merge: citim tot și răspundem.",
   'Signaler': "Raportează",
+  "Envoi en cours…": "Se trimite…",
+  "Réessayer": "Încearcă din nou",
+  "Active le Bluetooth du téléphone.": "Activează Bluetooth-ul telefonului.",
 };

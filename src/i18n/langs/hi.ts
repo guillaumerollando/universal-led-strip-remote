@@ -163,7 +163,6 @@ export const HI: Record<string, string> = {
   'Rien trouvé pour « {label} »': '“{label}” के लिए कुछ नहीं मिला',
   '{label} : allumé': '{label}: चालू',
   '{label} : éteint': '{label}: बंद',
-  ' ({n} sans réponse)': ' ({n} जवाब नहीं दे रहे)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'ऐप अभी यह डिवाइस चालू नहीं कर सकता।',
@@ -388,4 +387,7 @@ export const HI: Record<string, string> = {
   'Signaler un problème ?': "कोई समस्या बताएँ?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "आपने फ़ोन हिलाया। बताइए क्या गड़बड़ है: हम सब पढ़ते हैं और जवाब देते हैं।",
   'Signaler': "बताएँ",
+  "Envoi en cours…": "भेजा जा रहा है…",
+  "Réessayer": "फिर कोशिश करें",
+  "Active le Bluetooth du téléphone.": "अपने फ़ोन का Bluetooth चालू करें।",
 };

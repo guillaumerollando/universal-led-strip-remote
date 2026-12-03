@@ -169,7 +169,6 @@ export const HE: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'לא נמצא כלום עבור “{label}”',
   '{label} : allumé': '{label}: הודלק',
   '{label} : éteint': '{label}: כובה',
-  ' ({n} sans réponse)': ' (ללא תגובה: {n})',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'האפליקציה עדיין לא יודעת להדליק את המכשיר הזה.',
@@ -394,4 +393,7 @@ export const HE: Record<string, string> = {
   'Signaler un problème ?': "לדווח על בעיה?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "ניערת את הטלפון. ספר לנו מה לא עובד: אנחנו קוראים הכול ועונים.",
   'Signaler': "דיווח",
+  "Envoi en cours…": "שולח…",
+  "Réessayer": "נסה שוב",
+  "Active le Bluetooth du téléphone.": "הפעל את ה-Bluetooth בטלפון.",
 };

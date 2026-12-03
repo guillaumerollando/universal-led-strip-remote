@@ -163,7 +163,6 @@ export const CS: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'Nic nenalezeno pro „{label}“',
   '{label} : allumé': '{label}: zapnuto',
   '{label} : éteint': '{label}: vypnuto',
-  ' ({n} sans réponse)': ' (bez odezvy: {n})',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'Aplikace zatím neumí toto zařízení zapnout.',
@@ -388,4 +387,7 @@ export const CS: Record<string, string> = {
   'Signaler un problème ?': "Nahlásit problém?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Zatřásl jsi telefonem. Napiš nám, co nefunguje: čteme všechno a odpovídáme.",
   'Signaler': "Nahlásit",
+  "Envoi en cours…": "Odesílání…",
+  "Réessayer": "Zkusit znovu",
+  "Active le Bluetooth du téléphone.": "Zapni v telefonu Bluetooth.",
 };

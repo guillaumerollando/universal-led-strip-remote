@@ -163,7 +163,6 @@ export const ID: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'Tidak ada hasil untuk “{label}”',
   '{label} : allumé': '{label}: menyala',
   '{label} : éteint': '{label}: mati',
-  ' ({n} sans réponse)': ' ({n} tidak merespons)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'Aplikasi belum bisa menyalakan perangkat ini.',
@@ -388,4 +387,7 @@ export const ID: Record<string, string> = {
   'Signaler un problème ?': "Laporkan masalah?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Kamu mengguncang ponsel. Ceritakan apa yang salah: kami membaca semuanya dan membalas.",
   'Signaler': "Laporkan",
+  "Envoi en cours…": "Mengirim…",
+  "Réessayer": "Coba lagi",
+  "Active le Bluetooth du téléphone.": "Aktifkan Bluetooth ponselmu.",
 };

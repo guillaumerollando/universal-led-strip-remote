@@ -163,7 +163,6 @@ export const HU: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'Nincs találat: „{label}”',
   '{label} : allumé': '{label}: be',
   '{label} : éteint': '{label}: ki',
-  ' ({n} sans réponse)': ' ({n} nem válaszol)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'Az app még nem tudja bekapcsolni ezt az eszközt.',
@@ -388,4 +387,7 @@ export const HU: Record<string, string> = {
   'Signaler un problème ?': "Hibát jelentesz?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Megráztad a telefont. Írd meg, mi a gond: mindent elolvasunk és válaszolunk.",
   'Signaler': "Jelentés",
+  "Envoi en cours…": "Küldés…",
+  "Réessayer": "Újra",
+  "Active le Bluetooth du téléphone.": "Kapcsold be a telefon Bluetooth-át.",
 };

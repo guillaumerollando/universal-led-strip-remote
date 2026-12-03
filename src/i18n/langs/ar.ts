@@ -170,7 +170,6 @@ export const AR: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'لم يُعثر على شيء لـ«{label}»',
   '{label} : allumé': '{label}: تم التشغيل',
   '{label} : éteint': '{label}: تم الإطفاء',
-  ' ({n} sans réponse)': ' (بلا استجابة: {n})',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'لا يستطيع التطبيق تشغيل هذا الجهاز بعد.',
@@ -395,4 +394,7 @@ export const AR: Record<string, string> = {
   'Signaler un problème ?': "هل تريد الإبلاغ عن مشكلة؟",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "لقد هززت هاتفك. أخبرنا بما لا يعمل: نقرأ كل شيء ونرد.",
   'Signaler': "إبلاغ",
+  "Envoi en cours…": "جارٍ الإرسال…",
+  "Réessayer": "إعادة المحاولة",
+  "Active le Bluetooth du téléphone.": "فعّل البلوتوث في هاتفك.",
 };

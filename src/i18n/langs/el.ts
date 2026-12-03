@@ -170,7 +170,6 @@ export const EL: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'Δεν βρέθηκε τίποτα για «{label}»',
   '{label} : allumé': '{label}: άναψε',
   '{label} : éteint': '{label}: έσβησε',
-  ' ({n} sans réponse)': ' (χωρίς απόκριση: {n})',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.':
@@ -396,4 +395,7 @@ export const EL: Record<string, string> = {
   'Signaler un problème ?': "Αναφορά προβλήματος;",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Κούνησες το τηλέφωνο. Πες μας τι δεν πάει καλά: τα διαβάζουμε όλα και απαντάμε.",
   'Signaler': "Αναφορά",
+  "Envoi en cours…": "Αποστολή…",
+  "Réessayer": "Δοκίμασε ξανά",
+  "Active le Bluetooth du téléphone.": "Ενεργοποίησε το Bluetooth του τηλεφώνου.",
 };

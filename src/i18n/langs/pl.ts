@@ -164,7 +164,6 @@ export const PL: Record<string, string> = {
   'Rien trouvé pour « {label} »': 'Nic nie znaleziono dla „{label}”',
   '{label} : allumé': '{label}: włączone',
   '{label} : éteint': '{label}: wyłączone',
-  ' ({n} sans réponse)': ' ({n} bez odpowiedzi)',
 
   // ── Erreurs ──
   'L’appli ne sait pas encore allumer cet appareil.': 'Aplikacja nie potrafi jeszcze włączyć tego urządzenia.',
@@ -389,4 +388,7 @@ export const PL: Record<string, string> = {
   'Signaler un problème ?': "Zgłosić problem?",
   'Tu as secoué le téléphone. Dis-nous ce qui ne va pas, on lit tout et on répond.': "Potrząsnąłeś telefonem. Napisz, co jest nie tak: czytamy wszystko i odpowiadamy.",
   'Signaler': "Zgłoś",
+  "Envoi en cours…": "Wysyłanie…",
+  "Réessayer": "Spróbuj ponownie",
+  "Active le Bluetooth du téléphone.": "Włącz Bluetooth w telefonie.",
 };

@@ -47,5 +47,6 @@ __pycache__/
 modules/*/android/build/
 modules/*/android/.gradle/
 
-# Réglages d IA locaux : jamais dans le dépôt
+# Réglages d IA locaux : jamais dans le dépôt (AGENTS.md seul est public)
 .claude/
+CLAUDE.md

@@ -11,7 +11,7 @@ import { showDialog } from '../ui/Dialog';
  * « Signaler un problème » (standard du studio) : mail déjà rempli à l'adresse du studio, avec ce qui aide à corriger
  * (version, Android, modèle, langue, écran, types de lumières) et rien de personnel.
  */
-export const SUPPORT_MAIL = 'rollandostudio@gmail.com';
+export const SUPPORT_MAIL = 'support@rollandostudio.com';
 
 /** Ouvre l'appli de mail ; false s'il n'y en a pas (l'appelant montre alors l'adresse). */
 export async function reportProblem(screen?: string): Promise<boolean> {

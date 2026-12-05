@@ -122,7 +122,7 @@ cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a && 
   les envois sont suivis par ruban (`services/sending` : `useSending`) ; un contour orange de sélection a sa petite
   lueur (`SelectionGlow`)
 - **Incontournables du studio** (`~/Dev/Gestion de projet/standard-incontournables.md`) : dans `about`, Partager →
-  Noter → Signaler un problème (mail prérempli à rollandostudio@gmail.com, sujet `[Bug] Universal LED Strip Remote <version>`)
+  Noter → Signaler un problème (mail prérempli à support@rollandostudio.com, sujet `[Bug] Universal LED Strip Remote <version>`)
   → signature. **Secouer le téléphone** (n'importe quel écran) propose « Signaler un problème ? » (`ShakeDetector.kt`,
   `services/report.ts`, même mail avec l'écran en cours). Fenêtre officielle d'avis du Play Store : `core/review.ts` (3 jours installée, 3 jours d'usage, 3 fois
   au plus, 4 mois d'écart), demandée en revenant à l'accueil, jamais au démarrage

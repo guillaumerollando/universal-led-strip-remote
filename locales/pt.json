@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "Fita LED" }
+  "android": {
+    "app_name": "Fita LED"
+  },
+  "ios": {
+    "CFBundleDisplayName": "Fita LED",
+    "NSBluetoothAlwaysUsageDescription": "O app usa o Bluetooth para encontrar e controlar suas fitas LED e suas luzes.",
+    "NSLocalNetworkUsageDescription": "O app procura suas luzes Wi-Fi na rede da sua casa para controlá-las."
+  }
 }

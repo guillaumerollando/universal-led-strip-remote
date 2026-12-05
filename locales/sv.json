@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LED-list" }
+  "android": {
+    "app_name": "LED-list"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LED-list",
+    "NSBluetoothAlwaysUsageDescription": "Appen använder Bluetooth för att hitta och styra dina LED-lister och lampor.",
+    "NSLocalNetworkUsageDescription": "Appen letar efter dina Wi-Fi-lampor i hemnätverket för att styra dem."
+  }
 }

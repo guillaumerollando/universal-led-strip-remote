@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "פס לד" }
+  "android": {
+    "app_name": "פס לד"
+  },
+  "ios": {
+    "CFBundleDisplayName": "פס לד",
+    "NSBluetoothAlwaysUsageDescription": "האפליקציה משתמשת בבלוטות׳ כדי למצוא ולשלוט בפסי הלד ובתאורה שלך.",
+    "NSLocalNetworkUsageDescription": "האפליקציה מחפשת את מנורות ה-Wi-Fi שלך ברשת הביתית כדי לשלוט בהן."
+  }
 }

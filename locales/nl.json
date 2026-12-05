@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "Ledstrip" }
+  "android": {
+    "app_name": "Ledstrip"
+  },
+  "ios": {
+    "CFBundleDisplayName": "Ledstrip",
+    "NSBluetoothAlwaysUsageDescription": "De app gebruikt Bluetooth om je ledstrips en lampen te vinden en te bedienen.",
+    "NSLocalNetworkUsageDescription": "De app zoekt je wifi-lampen op je thuisnetwerk om ze te bedienen."
+  }
 }

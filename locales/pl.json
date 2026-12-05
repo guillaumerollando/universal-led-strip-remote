@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "Taśma LED" }
+  "android": {
+    "app_name": "Taśma LED"
+  },
+  "ios": {
+    "CFBundleDisplayName": "Taśma LED",
+    "NSBluetoothAlwaysUsageDescription": "Aplikacja używa Bluetooth, aby znaleźć i sterować twoimi taśmami LED i lampami.",
+    "NSLocalNetworkUsageDescription": "Aplikacja szuka twoich lamp Wi-Fi w sieci domowej, aby nimi sterować."
+  }
 }

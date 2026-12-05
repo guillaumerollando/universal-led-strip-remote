@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LEDテープ" }
+  "android": {
+    "app_name": "LEDテープ"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LEDテープ",
+    "NSBluetoothAlwaysUsageDescription": "LEDテープやライトを見つけて操作するために、アプリはBluetoothを使います。",
+    "NSLocalNetworkUsageDescription": "Wi-Fiライトを操作するために、アプリはホームネットワーク上でライトを探します。"
+  }
 }

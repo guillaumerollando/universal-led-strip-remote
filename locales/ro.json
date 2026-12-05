@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "Bandă LED" }
+  "android": {
+    "app_name": "Bandă LED"
+  },
+  "ios": {
+    "CFBundleDisplayName": "Bandă LED",
+    "NSBluetoothAlwaysUsageDescription": "Aplicația folosește Bluetooth pentru a-ți găsi și controla benzile LED și luminile.",
+    "NSLocalNetworkUsageDescription": "Aplicația îți caută luminile Wi-Fi în rețeaua de acasă pentru a le controla."
+  }
 }

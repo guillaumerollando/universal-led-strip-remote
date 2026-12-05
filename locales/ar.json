@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "شريط LED" }
+  "android": {
+    "app_name": "شريط LED"
+  },
+  "ios": {
+    "CFBundleDisplayName": "شريط LED",
+    "NSBluetoothAlwaysUsageDescription": "يستخدم التطبيق البلوتوث للعثور على شرائط LED والأضواء الخاصة بك والتحكم فيها.",
+    "NSLocalNetworkUsageDescription": "يبحث التطبيق عن أضواء Wi-Fi على شبكة منزلك للتحكم فيها."
+  }
 }

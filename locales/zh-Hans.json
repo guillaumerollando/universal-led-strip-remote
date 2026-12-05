@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LED灯带" }
+  "android": {
+    "app_name": "LED灯带"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LED灯带",
+    "NSBluetoothAlwaysUsageDescription": "应用使用蓝牙来查找和控制你的 LED 灯带和灯具。",
+    "NSLocalNetworkUsageDescription": "应用会在家庭网络中查找你的 Wi-Fi 灯具，以便控制它们。"
+  }
 }

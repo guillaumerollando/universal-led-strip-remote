@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { useState } from 'react';
-import { Image, Linking, Pressable, Share, Text, View } from 'react-native';
+import { Image, Linking, Platform, Pressable, Share, Text, View } from 'react-native';
 
 import { reportProblem, SUPPORT_MAIL } from '../services/report';
 import { Muted, Screen, SectionTitle, styles } from '../ui/kit';
@@ -15,6 +15,13 @@ const LINKS = {
   store: 'https://play.google.com/store/apps/details?id=com.rollandostudio.ledstripremote',
   storeApp: 'market://details?id=com.rollandostudio.ledstripremote',
 };
+
+/** Identifiant de l'appli sur l'App Store (fiche App Store Connect) : vide tant qu'elle n'y est pas. */
+const APP_STORE_ID = '';
+const IOS = Platform.OS === 'ios';
+/** Lien à partager et lien pour noter, selon le magasin du téléphone. */
+const SHARE_URL = IOS ? (APP_STORE_ID ? `https://apps.apple.com/app/id${APP_STORE_ID}` : LINKS.studio) : LINKS.store;
+const canRate = !IOS || !!APP_STORE_ID;
 
 /** Bibliothèques open source principales (noms propres : pas de traduction). */
 const CREDITS = [
@@ -35,8 +42,11 @@ export default function AboutScreen() {
   const version = Constants.expoConfig?.version ?? '';
   const [noMail, setNoMail] = useState(false);
 
-  const share = (): void => void Share.share({ message: `${t('Une seule appli pour piloter tous tes rubans LED et tes ampoules :')} ${LINKS.store}` });
-  const rate = (): void => void Linking.openURL(LINKS.storeApp).catch(() => Linking.openURL(LINKS.store));
+  const share = (): void => void Share.share({ message: `${t('Une seule appli pour piloter tous tes rubans LED et tes ampoules :')} ${SHARE_URL}` });
+  const rate = (): void =>
+    IOS
+      ? void Linking.openURL(`itms-apps://apps.apple.com/app/id${APP_STORE_ID}?action=write-review`)
+      : void Linking.openURL(LINKS.storeApp).catch(() => Linking.openURL(LINKS.store));
   const report = (): void => void reportProblem(t('À propos')).then((ok) => setNoMail(!ok));
 
   return (
@@ -56,7 +66,7 @@ export default function AboutScreen() {
 
       <View style={{ backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, marginTop: space.md }}>
         <ActionRow icon="↗" label={t('Partager l’appli')} detail={t('L’envoyer à un proche')} onPress={share} />
-        <ActionRow icon="★" label={t('Noter l’appli')} detail={t('Un avis aide les autres à la trouver')} onPress={rate} divider />
+        {canRate && <ActionRow icon="★" label={t('Noter l’appli')} detail={t('Un avis aide les autres à la trouver')} onPress={rate} divider />}
         <ActionRow icon="✉" label={t('Signaler un problème')} detail={t('On lit tout et on répond')} onPress={report} divider />
       </View>
       {noMail && (

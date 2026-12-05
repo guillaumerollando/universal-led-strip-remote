@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "Ταινία LED" }
+  "android": {
+    "app_name": "Ταινία LED"
+  },
+  "ios": {
+    "CFBundleDisplayName": "Ταινία LED",
+    "NSBluetoothAlwaysUsageDescription": "Η εφαρμογή χρησιμοποιεί το Bluetooth για να βρίσκει και να ελέγχει τις ταινίες LED και τα φώτα σου.",
+    "NSLocalNetworkUsageDescription": "Η εφαρμογή αναζητά τα φώτα Wi-Fi στο οικιακό δίκτυο για να τα ελέγχει."
+  }
 }

@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LED स्ट्रिप" }
+  "android": {
+    "app_name": "LED स्ट्रिप"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LED स्ट्रिप",
+    "NSBluetoothAlwaysUsageDescription": "ऐप आपकी LED स्ट्रिप और लाइटें ढूँढने और चलाने के लिए ब्लूटूथ का उपयोग करता है।",
+    "NSLocalNetworkUsageDescription": "ऐप आपकी Wi-Fi लाइटों को चलाने के लिए उन्हें घर के नेटवर्क पर ढूँढता है।"
+  }
 }

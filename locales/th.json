@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "ไฟเส้น LED" }
+  "android": {
+    "app_name": "ไฟเส้น LED"
+  },
+  "ios": {
+    "CFBundleDisplayName": "ไฟเส้น LED",
+    "NSBluetoothAlwaysUsageDescription": "แอปใช้บลูทูธเพื่อค้นหาและควบคุมไฟเส้น LED และหลอดไฟของคุณ",
+    "NSLocalNetworkUsageDescription": "แอปค้นหาหลอดไฟ Wi-Fi ของคุณในเครือข่ายภายในบ้านเพื่อควบคุม"
+  }
 }

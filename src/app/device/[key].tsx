@@ -1,9 +1,10 @@
 import { Redirect, router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Linking, Pressable, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, Text, View } from 'react-native';
 
-import { FAMILIES, playStoreUrl } from '../../core/families';
+import { FAMILIES, storeSearchUrl } from '../../core/families';
 import { ambiancesFor, canColor, canDim, canWhite, canPower, catalogFor, effectsFor, irRemoteOf, lightColors, setPower, type Target } from '../../services/control';
+import { hasIrEmitter } from '../../services/ir';
 import { foundDevice } from '../../services/scan';
 import { rememberState, useSavedDevice } from '../../services/store';
 import { AmbiancesPanel } from '../../ui/AmbiancesPanel';
@@ -118,12 +119,12 @@ export default function DeviceScreen() {
           <Text style={styles.title}>{family.closed ? t('Système fermé') : t('Pas encore géré')}</Text>
           <Muted>
             {family.closed ? t('Impossible de le piloter ici.') : source.family === 'govee' ? t('Active « Contrôle LAN » dans Govee Home : l’appli le pilotera en Wi-Fi.') : t('L’appli ne sait pas encore le piloter.')}{' '}
-            {t('Il a une télécommande ? Ajoute-le en infrarouge.')}
+            {hasIrEmitter() && t('Il a une télécommande ? Ajoute-le en infrarouge.')}
           </Muted>
           <View style={styles.row}>
-            <Button label={t('Ajouter en infrarouge')} onPress={() => router.push('/ir-new')} style={{ flex: 1 }} />
+            {hasIrEmitter() && <Button label={t('Ajouter en infrarouge')} onPress={() => router.push('/ir-new')} style={{ flex: 1 }} />}
             {family.apps[0] && (
-              <Button label={family.apps[0].name} variant="secondary" onPress={() => void Linking.openURL(playStoreUrl(family.apps[0]))} style={{ flex: 1 }} />
+              <Button label={family.apps[0].name} variant="secondary" onPress={() => void Linking.openURL(storeSearchUrl(family.apps[0], Platform.OS))} style={{ flex: 1 }} />
             )}
           </View>
         </View>
@@ -175,7 +176,7 @@ export default function DeviceScreen() {
 
 
       {saved && canPower(device) && family.apps[0] && (
-        <Button label={t('Ouvrir avec {app}', { app: family.apps[0].name })} variant="ghost" onPress={() => void Linking.openURL(playStoreUrl(family.apps[0]))} />
+        <Button label={t('Ouvrir avec {app}', { app: family.apps[0].name })} variant="ghost" onPress={() => void Linking.openURL(storeSearchUrl(family.apps[0], Platform.OS))} />
       )}
       {saved && <DeviceOptions device={saved} visible={options} onClose={() => setOptions(false)} onForgotten={() => router.back()} />}
     </Screen>

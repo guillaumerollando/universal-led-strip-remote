@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "Striscia LED" }
+  "android": {
+    "app_name": "Striscia LED"
+  },
+  "ios": {
+    "CFBundleDisplayName": "Striscia LED",
+    "NSBluetoothAlwaysUsageDescription": "L’app usa il Bluetooth per trovare e controllare le tue strisce LED e le tue luci.",
+    "NSLocalNetworkUsageDescription": "L’app cerca le tue luci Wi-Fi sulla rete di casa per controllarle."
+  }
 }

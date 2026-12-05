@@ -26,7 +26,26 @@ export async function ensureBlePermissions(): Promise<boolean> {
 }
 
 export async function isBluetoothOn(): Promise<boolean> {
-  return (await getManager().state()) === State.PoweredOn;
+  const manager = getManager();
+  const now = await manager.state();
+  if (now !== State.Unknown && now !== State.Resetting) return now === State.PoweredOn;
+  // iOS : l'état reste « inconnu » un court instant après la création du gestionnaire (et pendant la demande
+  // d'autorisation) : on attend le premier état connu.
+  return new Promise((resolve) => {
+    let done = false;
+    let sub: { remove(): void } | null = null;
+    const finish = (on: boolean): void => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      setTimeout(() => sub?.remove(), 0);
+      resolve(on);
+    };
+    const timer = setTimeout(() => finish(false), 4000);
+    sub = manager.onStateChange((state) => {
+      if (state !== State.Unknown && state !== State.Resetting) finish(state === State.PoweredOn);
+    }, true);
+  });
 }
 
 /**

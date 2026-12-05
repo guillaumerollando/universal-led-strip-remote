@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LED pásek" }
+  "android": {
+    "app_name": "LED pásek"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LED pásek",
+    "NSBluetoothAlwaysUsageDescription": "Aplikace používá Bluetooth k nalezení a ovládání tvých LED pásků a světel.",
+    "NSLocalNetworkUsageDescription": "Aplikace hledá tvá Wi-Fi světla v domácí síti, aby je mohla ovládat."
+  }
 }

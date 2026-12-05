@@ -1,8 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Linking, Pressable, Text, TextInput, View } from 'react-native';
+import { Linking, Platform, Pressable, Text, TextInput, View } from 'react-native';
 
-import { FAMILIES, playStoreUrl } from '../core/families';
+import { FAMILIES, storeSearchUrl } from '../core/families';
 import { is24GHz } from '../core/setupAp';
 import { startScan, useScan } from '../services/scan';
 import { canConnectFromApp, canScanQr, giveHomeWifi, homeChoices, scanWifiQr, SetupError, type SetupProgress } from '../services/wifiSetup';
@@ -56,7 +56,7 @@ export default function SetupWifiScreen() {
       <Screen>
         <Text style={styles.big}>{name}</Text>
         <Muted>{t('Cette lumière attend son Wi-Fi, mais elle ne se configure qu’avec l’appli de sa marque. Une fois sur ton Wi-Fi, ajoute-la en infrarouge si elle a une télécommande.')}</Muted>
-        {app && <Button label={t('Ouvrir avec {app}', { app: app.name })} onPress={() => void Linking.openURL(playStoreUrl(app))} />}
+        {app && <Button label={t('Ouvrir avec {app}', { app: app.name })} onPress={() => void Linking.openURL(storeSearchUrl(app, Platform.OS))} />}
       </Screen>
     );
   }

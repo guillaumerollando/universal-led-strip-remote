@@ -6,6 +6,8 @@ platform :ios do
   # Compile, signe et envoie sur TestFlight (test interne). Lancée par .github/workflows/ios.yml.
   # options : workspace (ios/<Nom>.xcworkspace), scheme
   lane :testflight_ci do |options|
+    # À lire avant setup_ci, qui force MATCH_READONLY=true (et interdirait la création du premier certificat).
+    readonly = ENV["MATCH_READONLY"] == "true"
     setup_ci # trousseau temporaire sur la machine GitHub
 
     api_key = app_store_connect_api_key(
@@ -20,7 +22,7 @@ platform :ios do
     match(
       api_key: api_key,
       team_id: ENV.fetch("APPLE_TEAM_ID"),
-      readonly: ENV["MATCH_READONLY"] == "true",
+      readonly: readonly,
       git_private_key: ENV.fetch("MATCH_GIT_PRIVATE_KEY")
     )
 

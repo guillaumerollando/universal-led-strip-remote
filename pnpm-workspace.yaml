@@ -1,0 +1,4 @@
+# esbuild (tiré par les outils de test) n'a pas besoin de son script d'installation ;
+# pnpm 12 refuse sinon l'installation en CI.
+allowBuilds:
+  esbuild: false

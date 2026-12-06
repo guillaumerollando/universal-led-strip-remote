@@ -390,4 +390,14 @@ export const IT: Record<string, string> = {
   "Envoi en cours…": "Invio in corso…",
   "Réessayer": "Riprova",
   "Active le Bluetooth du téléphone.": "Attiva il Bluetooth del telefono.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Per trovare la tua striscia, Android ti chiederà l’accesso ai dispositivi nelle vicinanze.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Per trovare la tua striscia via Bluetooth, Android ti chiederà l’accesso alla posizione. L’app non la usa mai per localizzarti.",
+  "Continuer": "Continua",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Una luce Wi-Fi nuova, mai configurata? Per vederla, Android chiede l’accesso alla posizione. L’app non la usa mai per localizzarti.",
+  "Chercher les lumières Wi-Fi neuves": "Cerca nuove luci Wi-Fi",
+  "Allume le ruban et reste à côté.": "Accendi la striscia e resta vicino.",
+  "Vérifie que le Bluetooth est activé.": "Controlla che il Bluetooth sia attivo.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Striscia con telecomando? Aggiungila più in basso, a infrarossi.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Striscia con telecomando a infrarossi: serve un telefono con emettitore a infrarossi, e questo non ce l’ha.",
 };

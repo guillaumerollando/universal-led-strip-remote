@@ -398,4 +398,14 @@ export const TR: Record<string, string> = {
   "Envoi en cours…": "Gönderiliyor…",
   "Réessayer": "Tekrar dene",
   "Active le Bluetooth du téléphone.": "Telefonunun Bluetooth’unu aç.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Şeridini bulmak için Android yakındaki cihazlara erişim isteyecek.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Şeridini Bluetooth ile bulmak için Android konum erişimi isteyecek. Uygulama bunu asla seni konumlandırmak için kullanmaz.",
+  "Continuer": "Devam",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Hiç kurulmamış yeni bir Wi-Fi ışık mı? Onu görmek için Android konum erişimi ister. Uygulama bunu asla seni konumlandırmak için kullanmaz.",
+  "Chercher les lumières Wi-Fi neuves": "Yeni Wi-Fi ışıkları ara",
+  "Allume le ruban et reste à côté.": "Şeridi aç ve yakınında kal.",
+  "Vérifie que le Bluetooth est activé.": "Bluetooth'un açık olduğunu kontrol et.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Kumandalı şerit mi? Aşağıdan kızılötesi olarak ekle.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Kızılötesi kumandalı şerit: kızılötesi vericili bir telefon gerekir, bu telefonda yok.",
 };

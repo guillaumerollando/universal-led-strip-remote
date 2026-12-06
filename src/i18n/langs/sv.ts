@@ -391,4 +391,14 @@ export const SV: Record<string, string> = {
   "Envoi en cours…": "Skickar…",
   "Réessayer": "Försök igen",
   "Active le Bluetooth du téléphone.": "Slå på telefonens Bluetooth.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "För att hitta din ljusslinga ber Android om åtkomst till enheter i närheten.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "För att hitta din ljusslinga via Bluetooth ber Android om åtkomst till platsen. Appen använder den aldrig för att lokalisera dig.",
+  "Continuer": "Fortsätt",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "En ny wifi-lampa som aldrig ställts in? För att se den ber Android om åtkomst till platsen. Appen använder den aldrig för att lokalisera dig.",
+  "Chercher les lumières Wi-Fi neuves": "Sök nya wifi-lampor",
+  "Allume le ruban et reste à côté.": "Tänd slingan och stanna nära den.",
+  "Vérifie que le Bluetooth est activé.": "Kontrollera att Bluetooth är på.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Slinga med fjärrkontroll? Lägg till den längre ner, via infrarött.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Slinga med infraröd fjärrkontroll: det krävs en telefon med IR-sändare, och den här har ingen.",
 };

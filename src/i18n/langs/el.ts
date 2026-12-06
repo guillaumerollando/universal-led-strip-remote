@@ -398,4 +398,14 @@ export const EL: Record<string, string> = {
   "Envoi en cours…": "Αποστολή…",
   "Réessayer": "Δοκίμασε ξανά",
   "Active le Bluetooth du téléphone.": "Ενεργοποίησε το Bluetooth του τηλεφώνου.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Για να βρει την ταινία σου, το Android θα ζητήσει πρόσβαση στις κοντινές συσκευές.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Για να βρει την ταινία σου μέσω Bluetooth, το Android θα ζητήσει πρόσβαση στην τοποθεσία. Η εφαρμογή δεν τη χρησιμοποιεί ποτέ για να σε εντοπίσει.",
+  "Continuer": "Συνέχεια",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Νέο φως Wi-Fi που δεν έχει ρυθμιστεί ποτέ; Για να το δει, το Android ζητά πρόσβαση στην τοποθεσία. Η εφαρμογή δεν τη χρησιμοποιεί ποτέ για να σε εντοπίσει.",
+  "Chercher les lumières Wi-Fi neuves": "Αναζήτηση νέων φώτων Wi-Fi",
+  "Allume le ruban et reste à côté.": "Άναψε την ταινία και μείνε κοντά της.",
+  "Vérifie que le Bluetooth est activé.": "Έλεγξε ότι το Bluetooth είναι ενεργό.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Ταινία με τηλεχειριστήριο; Πρόσθεσέ τη παρακάτω, με υπέρυθρες.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Ταινία με τηλεχειριστήριο υπερύθρων: χρειάζεται κινητό με πομπό υπερύθρων, και αυτό δεν έχει.",
 };

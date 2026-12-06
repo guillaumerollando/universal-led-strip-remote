@@ -390,4 +390,14 @@ export const RO: Record<string, string> = {
   "Envoi en cours…": "Se trimite…",
   "Réessayer": "Încearcă din nou",
   "Active le Bluetooth du téléphone.": "Activează Bluetooth-ul telefonului.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Pentru a-ți găsi banda, Android îți va cere acces la dispozitivele din apropiere.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Pentru a-ți găsi banda prin Bluetooth, Android îți va cere acces la locație. Aplicația nu o folosește niciodată ca să te localizeze.",
+  "Continuer": "Continuă",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "O lumină Wi-Fi nouă, niciodată configurată? Pentru a o vedea, Android cere acces la locație. Aplicația nu o folosește niciodată ca să te localizeze.",
+  "Chercher les lumières Wi-Fi neuves": "Caută lumini Wi-Fi noi",
+  "Allume le ruban et reste à côté.": "Aprinde banda și rămâi lângă ea.",
+  "Vérifie que le Bluetooth est activé.": "Verifică dacă Bluetooth-ul este pornit.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Bandă cu telecomandă? Adaug-o mai jos, prin infraroșu.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Bandă cu telecomandă cu infraroșu: e nevoie de un telefon cu emițător infraroșu, iar acesta nu are.",
 };

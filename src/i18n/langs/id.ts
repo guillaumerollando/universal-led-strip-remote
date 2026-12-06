@@ -390,4 +390,14 @@ export const ID: Record<string, string> = {
   "Envoi en cours…": "Mengirim…",
   "Réessayer": "Coba lagi",
   "Active le Bluetooth du téléphone.": "Aktifkan Bluetooth ponselmu.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Untuk menemukan strip-mu, Android akan meminta akses ke perangkat di sekitar.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Untuk menemukan strip-mu lewat Bluetooth, Android akan meminta akses lokasi. Aplikasi tidak pernah memakainya untuk melacakmu.",
+  "Continuer": "Lanjutkan",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Lampu Wi-Fi baru yang belum pernah diatur? Untuk melihatnya, Android meminta akses lokasi. Aplikasi tidak pernah memakainya untuk melacakmu.",
+  "Chercher les lumières Wi-Fi neuves": "Cari lampu Wi-Fi baru",
+  "Allume le ruban et reste à côté.": "Nyalakan strip dan tetap di dekatnya.",
+  "Vérifie que le Bluetooth est activé.": "Pastikan Bluetooth menyala.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Strip dengan remote? Tambahkan di bawah, lewat inframerah.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Strip dengan remote inframerah: perlu ponsel dengan pemancar inframerah, dan ponsel ini tidak punya.",
 };

@@ -390,4 +390,14 @@ export const HI: Record<string, string> = {
   "Envoi en cours…": "भेजा जा रहा है…",
   "Réessayer": "फिर कोशिश करें",
   "Active le Bluetooth du téléphone.": "अपने फ़ोन का Bluetooth चालू करें।",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "आपकी स्ट्रिप खोजने के लिए Android आस-पास के डिवाइस की अनुमति मांगेगा।",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Bluetooth से आपकी स्ट्रिप खोजने के लिए Android लोकेशन की अनुमति मांगेगा। ऐप इसका इस्तेमाल आपकी जगह जानने के लिए कभी नहीं करता।",
+  "Continuer": "जारी रखें",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "नई Wi-Fi लाइट, जो कभी सेट नहीं हुई? उसे देखने के लिए Android लोकेशन की अनुमति मांगता है। ऐप इसका इस्तेमाल आपकी जगह जानने के लिए कभी नहीं करता।",
+  "Chercher les lumières Wi-Fi neuves": "नई Wi-Fi लाइटें खोजें",
+  "Allume le ruban et reste à côté.": "स्ट्रिप चालू करें और उसके पास रहें।",
+  "Vérifie que le Bluetooth est activé.": "देखें कि Bluetooth चालू है।",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "रिमोट वाली स्ट्रिप? उसे नीचे इन्फ्रारेड से जोड़ें।",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "इन्फ्रारेड रिमोट वाली स्ट्रिप: इसके लिए इन्फ्रारेड एमिटर वाला फ़ोन चाहिए, और इस फ़ोन में नहीं है।",
 };

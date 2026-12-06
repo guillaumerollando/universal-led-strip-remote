@@ -390,4 +390,14 @@ export const ZH_HANT: Record<string, string> = {
   "Envoi en cours…": "傳送中…",
   "Réessayer": "重試",
   "Active le Bluetooth du téléphone.": "請開啟手機藍牙。",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "為了找到你的燈條，Android 會請求存取附近裝置的權限。",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "為了透過藍牙找到你的燈條，Android 會請求位置權限。應用程式絕不會用它來定位你。",
+  "Continuer": "繼續",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "從未設定過的新 Wi-Fi 燈？要看到它，Android 需要位置權限。應用程式絕不會用它來定位你。",
+  "Chercher les lumières Wi-Fi neuves": "尋找新的 Wi-Fi 燈",
+  "Allume le ruban et reste à côté.": "打開燈條並待在它旁邊。",
+  "Vérifie que le Bluetooth est activé.": "檢查藍牙是否已開啟。",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "附遙控器的燈條？在下方透過紅外線新增。",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "紅外線遙控燈條：需要有紅外線發射器的手機，而這支手機沒有。",
 };

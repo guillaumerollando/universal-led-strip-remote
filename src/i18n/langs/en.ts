@@ -394,4 +394,14 @@ export const EN: Record<string, string> = {
   "Envoi en cours…": "Sending…",
   "Réessayer": "Try again",
   "Active le Bluetooth du téléphone.": "Turn on your phone’s Bluetooth.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "To find your strip, Android will ask for access to nearby devices.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "To find your strip over Bluetooth, Android will ask for location access. The app never uses it to locate you.",
+  "Continuer": "Continue",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "A new Wi-Fi light that was never set up? To see it, Android asks for location access. The app never uses it to locate you.",
+  "Chercher les lumières Wi-Fi neuves": "Look for new Wi-Fi lights",
+  "Allume le ruban et reste à côté.": "Turn the strip on and stay close to it.",
+  "Vérifie que le Bluetooth est activé.": "Check that Bluetooth is on.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Strip with a remote? Add it below, as an infrared light.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Strip with an infrared remote: it needs a phone with an IR blaster, and this one has none.",
 };

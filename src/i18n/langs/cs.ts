@@ -390,4 +390,14 @@ export const CS: Record<string, string> = {
   "Envoi en cours…": "Odesílání…",
   "Réessayer": "Zkusit znovu",
   "Active le Bluetooth du téléphone.": "Zapni v telefonu Bluetooth.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Aby našel tvůj LED pásek, požádá Android o přístup k zařízením v okolí.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Aby našel tvůj LED pásek přes Bluetooth, požádá Android o přístup k poloze. Aplikace ji nikdy nepoužívá k tvému určení polohy.",
+  "Continuer": "Pokračovat",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Nové Wi-Fi světlo, které ještě nebylo nastavené? Aby ho viděl, žádá Android o přístup k poloze. Aplikace ji nikdy nepoužívá k tvému určení polohy.",
+  "Chercher les lumières Wi-Fi neuves": "Hledat nová Wi-Fi světla",
+  "Allume le ruban et reste à côté.": "Zapni pásek a zůstaň u něj.",
+  "Vérifie que le Bluetooth est activé.": "Zkontroluj, že je Bluetooth zapnutý.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Pásek s ovladačem? Přidej ho níže, přes infračervený přenos.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Pásek s infračerveným ovladačem: potřebuje telefon s infračerveným vysílačem a tento ho nemá.",
 };

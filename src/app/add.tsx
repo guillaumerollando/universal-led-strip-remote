@@ -1,13 +1,14 @@
 import { router } from 'expo-router';
-import { useEffect } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Platform, Pressable, Text, View } from 'react-native';
 
 import type { DetectedDevice } from '../core/identify';
 import { productName, ownName, stripKind } from '../core/describe';
 import { FAMILIES } from '../core/families';
+import { hasBlePermissions } from '../services/ble';
 import { canPower } from '../services/control';
 import { hasIrEmitter } from '../services/ir';
-import { stopScan, useScan } from '../services/scan';
+import { findNewWifiLights, stopScan, useScan } from '../services/scan';
 import type { WaitingLight } from '../services/wifiSetup';
 import { useSavedDevices, type SavedDevice } from '../services/store';
 import { Button, Muted, Screen, SectionTitle, styles } from '../ui/kit';
@@ -22,14 +23,41 @@ import { t } from '../i18n';
  */
 export default function AddScreen() {
   const saved = useSavedDevices();
-  const { scanning, found, waiting, warnings, demo, start } = useScan();
+  const { scanning, found, waiting, warnings, wifiAsk, demo, start } = useScan();
+  // Première recherche : une phrase dit pourquoi Android va demander une autorisation, avant sa fenêtre.
+  const [intro, setIntro] = useState(false);
 
   useEffect(() => {
-    if (!scanning && !demo) start();
+    if (scanning || demo) return stopScan;
+    void hasBlePermissions().then((ok) => (ok ? start() : setIntro(true)));
     return stopScan;
     // Une seule recherche à l'ouverture de l'écran.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  if (intro) {
+    return (
+      <Screen>
+        <View style={{ alignItems: 'center', gap: space.md, paddingTop: space.lg }}>
+          <LedRow mode="off" count={9} size={14} />
+          <Text style={[styles.title, { textAlign: 'center' }]}>
+            {Number(Platform.Version) >= 31
+              ? t('Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.')
+              : t('Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.')}
+          </Text>
+        </View>
+        <Button
+          label={t('Continuer')}
+          onPress={() => {
+            setIntro(false);
+            start();
+          }}
+        />
+      </Screen>
+    );
+  }
+
+  const nothing = !scanning && !found.length && !waiting.length;
 
   const savedOf = (d: DetectedDevice): SavedDevice | undefined => saved.find((s) => s.key === d.key);
   // Un pont Hue dont les lampes sont déjà listées n'a plus besoin d'apparaître.
@@ -44,8 +72,9 @@ export default function AddScreen() {
       <View style={{ alignItems: 'center', gap: space.xs }}>
         <LedRow mode={scanning ? 'chase' : found.length || waiting.length ? 'lit' : 'off'} count={9} size={14} />
         <Text style={[styles.title, { textAlign: 'center' }]}>{scanning ? t('Recherche en cours…') : found.length || waiting.length ? t('Touche une lumière pour l’ajouter') : t('Rien trouvé pour l’instant.')}</Text>
-        <Muted>{t('Allume tes lumières et approche-toi.')}</Muted>
+        {!nothing && <Muted>{t('Allume tes lumières et approche-toi.')}</Muted>}
       </View>
+      {nothing && <NothingFound onRetry={start} />}
       {warnings.map((w) => (
         <Text key={w} style={[styles.muted, { color: colors.warn }]}>
           {w}
@@ -60,7 +89,14 @@ export default function AddScreen() {
         <FoundRow key={d.key} device={d} saved={savedOf(d)} />
       ))}
 
-      {!scanning && <Button label={t('Chercher encore')} variant="secondary" onPress={start} />}
+      {!scanning && !nothing && <Button label={t('Chercher encore')} variant="secondary" onPress={start} />}
+
+      {wifiAsk && (
+        <View style={{ gap: space.xs }}>
+          <Muted>{t('Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.')}</Muted>
+          <Button label={t('Chercher les lumières Wi-Fi neuves')} variant="secondary" onPress={() => void findNewWifiLights()} />
+        </View>
+      )}
 
       {others.length > 0 && (
         <>
@@ -83,6 +119,30 @@ export default function AddScreen() {
         <Text style={[styles.muted, { textDecorationLine: 'underline' }]}>{t('Ajouter par adresse IP')}</Text>
       </Pressable>
     </Screen>
+  );
+}
+
+/** Rien trouvé : trois conseils courts plutôt qu'un cul-de-sac, et on recommence. */
+function NothingFound({ onRetry }: { onRetry: () => void }) {
+  const tips = [
+    t('Allume le ruban et reste à côté.'),
+    t('Vérifie que le Bluetooth est activé.'),
+    hasIrEmitter()
+      ? t('Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.')
+      : t('Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.'),
+  ];
+  return (
+    <View style={{ gap: space.md }}>
+      <View style={{ backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, padding: space.lg, gap: space.sm }}>
+        {tips.map((tip) => (
+          <View key={tip} style={{ flexDirection: 'row', gap: space.sm }}>
+            <Text style={[styles.text, { color: colors.accent }]}>•</Text>
+            <Text style={[styles.text, { flex: 1 }]}>{tip}</Text>
+          </View>
+        ))}
+      </View>
+      <Button label={t('Réessayer')} onPress={onRetry} />
+    </View>
   );
 }
 

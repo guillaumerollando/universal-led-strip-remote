@@ -390,4 +390,14 @@ export const ES: Record<string, string> = {
   "Envoi en cours…": "Enviando…",
   "Réessayer": "Reintentar",
   "Active le Bluetooth du téléphone.": "Activa el Bluetooth del teléfono.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Para encontrar tu tira, Android te pedirá acceso a los dispositivos cercanos.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Para encontrar tu tira por Bluetooth, Android te pedirá acceso a la ubicación. La app nunca la usa para localizarte.",
+  "Continuer": "Continuar",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "¿Una luz Wi-Fi nueva, nunca configurada? Para verla, Android pide acceso a la ubicación. La app nunca la usa para localizarte.",
+  "Chercher les lumières Wi-Fi neuves": "Buscar luces Wi-Fi nuevas",
+  "Allume le ruban et reste à côté.": "Enciende la tira y quédate cerca.",
+  "Vérifie que le Bluetooth est activé.": "Comprueba que el Bluetooth está activado.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "¿Tira con mando? Añádela más abajo, por infrarrojos.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Tira con mando infrarrojo: hace falta un teléfono con emisor de infrarrojos, y este no tiene.",
 };

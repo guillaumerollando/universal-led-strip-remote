@@ -397,4 +397,14 @@ export const AR: Record<string, string> = {
   "Envoi en cours…": "جارٍ الإرسال…",
   "Réessayer": "إعادة المحاولة",
   "Active le Bluetooth du téléphone.": "فعّل البلوتوث في هاتفك.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "للعثور على شريطك، سيطلب Android الوصول إلى الأجهزة القريبة.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "للعثور على شريطك عبر البلوتوث، سيطلب Android الوصول إلى الموقع. لا يستخدمه التطبيق أبدًا لتحديد مكانك.",
+  "Continuer": "متابعة",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "ضوء Wi-Fi جديد لم يُضبط من قبل؟ لرؤيته، يطلب Android الوصول إلى الموقع. لا يستخدمه التطبيق أبدًا لتحديد مكانك.",
+  "Chercher les lumières Wi-Fi neuves": "البحث عن أضواء Wi-Fi جديدة",
+  "Allume le ruban et reste à côté.": "شغّل الشريط وابقَ بالقرب منه.",
+  "Vérifie que le Bluetooth est activé.": "تأكد من تشغيل البلوتوث.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "شريط بجهاز تحكم؟ أضفه في الأسفل بالأشعة تحت الحمراء.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "شريط بجهاز تحكم بالأشعة تحت الحمراء: يلزم هاتف فيه باعث أشعة تحت حمراء، وهذا الهاتف ليس فيه.",
 };

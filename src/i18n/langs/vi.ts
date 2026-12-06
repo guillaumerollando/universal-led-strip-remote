@@ -390,4 +390,14 @@ export const VI: Record<string, string> = {
   "Envoi en cours…": "Đang gửi…",
   "Réessayer": "Thử lại",
   "Active le Bluetooth du téléphone.": "Hãy bật Bluetooth trên điện thoại.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Để tìm dải đèn của bạn, Android sẽ xin quyền truy cập thiết bị ở gần.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Để tìm dải đèn qua Bluetooth, Android sẽ xin quyền truy cập vị trí. Ứng dụng không bao giờ dùng nó để định vị bạn.",
+  "Continuer": "Tiếp tục",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Đèn Wi-Fi mới, chưa từng cài đặt? Để thấy nó, Android xin quyền truy cập vị trí. Ứng dụng không bao giờ dùng nó để định vị bạn.",
+  "Chercher les lumières Wi-Fi neuves": "Tìm đèn Wi-Fi mới",
+  "Allume le ruban et reste à côté.": "Bật dải đèn và ở gần nó.",
+  "Vérifie que le Bluetooth est activé.": "Kiểm tra Bluetooth đã bật.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Dải đèn có điều khiển? Thêm nó ở bên dưới, bằng hồng ngoại.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Dải đèn có điều khiển hồng ngoại: cần điện thoại có bộ phát hồng ngoại, và máy này không có.",
 };

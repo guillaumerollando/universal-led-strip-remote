@@ -18,6 +18,12 @@ export async function ensureWifiScanPermission(): Promise<boolean> {
   return res === PermissionsAndroid.RESULTS.GRANTED;
 }
 
+/** Autorisation de scan Wi-Fi déjà accordée ? (sans rien demander) */
+export async function hasWifiScanPermission(): Promise<boolean> {
+  if (Platform.OS !== 'android') return false;
+  return PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION);
+}
+
 /** Depuis Android 10, le scan Wi-Fi ne voit rien si la localisation du téléphone est coupée. */
 export function locationNeededButOff(): boolean {
   const state = native?.wifiSetupState?.();

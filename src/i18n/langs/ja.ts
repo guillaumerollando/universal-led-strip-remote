@@ -390,4 +390,14 @@ export const JA: Record<string, string> = {
   "Envoi en cours…": "送信中…",
   "Réessayer": "もう一度試す",
   "Active le Bluetooth du téléphone.": "スマホのBluetoothをオンにしてください。",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "テープライトを探すため、Android が「付近のデバイス」へのアクセスを求めます。",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Bluetooth でテープライトを探すため、Android が位置情報へのアクセスを求めます。アプリがあなたの居場所を調べることはありません。",
+  "Continuer": "続ける",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "まだ設定していない新しい Wi-Fi ライトですか？表示するには、Android が位置情報へのアクセスを求めます。アプリがあなたの居場所を調べることはありません。",
+  "Chercher les lumières Wi-Fi neuves": "新しい Wi-Fi ライトを探す",
+  "Allume le ruban et reste à côté.": "テープライトの電源を入れて、近くにいてください。",
+  "Vérifie que le Bluetooth est activé.": "Bluetooth がオンになっているか確認してください。",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "リモコン付きのテープライト？下の赤外線から追加してください。",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "赤外線リモコンのテープライト：赤外線送信機付きのスマホが必要ですが、このスマホにはありません。",
 };

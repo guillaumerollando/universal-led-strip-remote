@@ -390,4 +390,14 @@ export const KO: Record<string, string> = {
   "Envoi en cours…": "보내는 중…",
   "Réessayer": "다시 시도",
   "Active le Bluetooth du téléphone.": "휴대전화의 블루투스를 켜세요.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "스트립을 찾기 위해 Android가 근처 기기 접근 권한을 요청합니다.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Bluetooth로 스트립을 찾기 위해 Android가 위치 접근 권한을 요청합니다. 앱은 이를 사용자 위치 파악에 절대 사용하지 않습니다.",
+  "Continuer": "계속",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "한 번도 설정하지 않은 새 Wi-Fi 조명인가요? 보려면 Android가 위치 접근 권한을 요청합니다. 앱은 이를 사용자 위치 파악에 절대 사용하지 않습니다.",
+  "Chercher les lumières Wi-Fi neuves": "새 Wi-Fi 조명 찾기",
+  "Allume le ruban et reste à côté.": "스트립을 켜고 가까이 있어 주세요.",
+  "Vérifie que le Bluetooth est activé.": "Bluetooth가 켜져 있는지 확인하세요.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "리모컨이 있는 스트립인가요? 아래에서 적외선으로 추가하세요.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "적외선 리모컨 스트립: 적외선 송신기가 있는 휴대폰이 필요한데, 이 휴대폰에는 없습니다.",
 };

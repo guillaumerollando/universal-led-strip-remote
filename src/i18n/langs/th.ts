@@ -390,4 +390,14 @@ export const TH: Record<string, string> = {
   "Envoi en cours…": "กำลังส่ง…",
   "Réessayer": "ลองอีกครั้ง",
   "Active le Bluetooth du téléphone.": "เปิดบลูทูธของโทรศัพท์",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "เพื่อค้นหาไฟเส้นของคุณ Android จะขอสิทธิ์เข้าถึงอุปกรณ์ใกล้เคียง",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "เพื่อค้นหาไฟเส้นผ่าน Bluetooth Android จะขอสิทธิ์เข้าถึงตำแหน่ง แอปไม่เคยใช้เพื่อระบุตำแหน่งของคุณ",
+  "Continuer": "ดำเนินการต่อ",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "ไฟ Wi-Fi ใหม่ที่ยังไม่เคยตั้งค่า? เพื่อให้มองเห็น Android จะขอสิทธิ์เข้าถึงตำแหน่ง แอปไม่เคยใช้เพื่อระบุตำแหน่งของคุณ",
+  "Chercher les lumières Wi-Fi neuves": "ค้นหาไฟ Wi-Fi ใหม่",
+  "Allume le ruban et reste à côté.": "เปิดไฟเส้นแล้วอยู่ใกล้ ๆ",
+  "Vérifie que le Bluetooth est activé.": "ตรวจสอบว่าเปิด Bluetooth แล้ว",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "ไฟเส้นที่มีรีโมต? เพิ่มด้านล่างด้วยอินฟราเรด",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "ไฟเส้นที่ใช้รีโมตอินฟราเรด: ต้องใช้โทรศัพท์ที่มีตัวส่งอินฟราเรด และเครื่องนี้ไม่มี",
 };

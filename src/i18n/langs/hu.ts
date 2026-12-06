@@ -390,4 +390,14 @@ export const HU: Record<string, string> = {
   "Envoi en cours…": "Küldés…",
   "Réessayer": "Újra",
   "Active le Bluetooth du téléphone.": "Kapcsold be a telefon Bluetooth-át.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "A LED-szalag megtalálásához az Android hozzáférést kér a közeli eszközökhöz.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "A LED-szalag Bluetooth-on való megtalálásához az Android hozzáférést kér a helyadatokhoz. Az app soha nem használja ezt a helymeghatározásodra.",
+  "Continuer": "Tovább",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Új, még be nem állított Wi-Fi-s lámpa? A megjelenítéséhez az Android hozzáférést kér a helyadatokhoz. Az app soha nem használja ezt a helymeghatározásodra.",
+  "Chercher les lumières Wi-Fi neuves": "Új Wi-Fi-s lámpák keresése",
+  "Allume le ruban et reste à côté.": "Kapcsold be a szalagot, és maradj a közelében.",
+  "Vérifie que le Bluetooth est activé.": "Ellenőrizd, hogy be van-e kapcsolva a Bluetooth.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Távirányítós szalag? Add hozzá lent, infravörösen.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Infravörös távirányítós szalag: infravörös adóval rendelkező telefon kell hozzá, és ennek nincs.",
 };

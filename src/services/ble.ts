@@ -25,6 +25,17 @@ export async function ensureBlePermissions(): Promise<boolean> {
   return res === PermissionsAndroid.RESULTS.GRANTED;
 }
 
+/** Autorisations Bluetooth déjà accordées ? (sans rien demander : pour expliquer avant la fenêtre d'Android) */
+export async function hasBlePermissions(): Promise<boolean> {
+  if (Platform.OS !== 'android') return true;
+  const perms =
+    Platform.Version >= 31
+      ? [PermissionsAndroid.PERMISSIONS.BLUETOOTH_SCAN, PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT]
+      : [PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION];
+  const granted = await Promise.all(perms.map((p) => PermissionsAndroid.check(p)));
+  return granted.every(Boolean);
+}
+
 export async function isBluetoothOn(): Promise<boolean> {
   return (await getManager().state()) === State.PoweredOn;
 }

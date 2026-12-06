@@ -6,7 +6,7 @@ import { scanLan } from './lan';
 import { hueLightsOf, knownBridge } from './pairing';
 import { getDevice, updateDevice } from './store';
 import { sweepSubnet } from './sweep';
-import { canSetupWifi, ensureWifiScanPermission, locationNeededButOff, scanWaitingLights, type WaitingLight } from './wifiSetup';
+import { canSetupWifi, ensureWifiScanPermission, hasWifiScanPermission, locationNeededButOff, scanWaitingLights, type WaitingLight } from './wifiSetup';
 import { t } from '../i18n';
 
 export const SCAN_MS = 12_000;
@@ -28,6 +28,11 @@ interface ScanState {
   /** Lumières Wi-Fi neuves qui attendent le Wi-Fi de la maison (leur propre petit réseau est visible). */
   waiting: WaitingLight[];
   warnings: string[];
+  /**
+   * Les lumières Wi-Fi neuves ne se voient qu'avec l'accès à la position : on ne le demande pas d'office (ça
+   * inquiète, étude des désinstallations 2026-12-06), on propose de les chercher.
+   */
+  wifiAsk?: boolean;
   /** Résultats de démonstration affichés (développement) : la recherche automatique ne les efface pas. */
   demo?: boolean;
 }
@@ -61,7 +66,7 @@ export async function startScan(): Promise<void> {
   if (state.scanning) return;
   const now = Date.now();
   const recent = [...recentWifi.values()].filter((r) => now - r.at < RECENT_MS).map((r) => r.device);
-  set({ scanning: true, found: recent, waiting: [], warnings: [], demo: false });
+  set({ scanning: true, found: recent, waiting: [], warnings: [], wifiAsk: false, demo: false });
   const add = (d: DetectedDevice): void => {
     if (d.transport === 'wifi') recentWifi.set(d.key, { device: d, at: Date.now() });
     set({ found: [...state.found.filter((f) => f.key !== d.key), d] });
@@ -100,11 +105,22 @@ export async function startScan(): Promise<void> {
 }
 
 /** Lumières Wi-Fi neuves : leur petit réseau, vu dans la liste des réseaux Wi-Fi du téléphone. */
-async function findWaitingLights(warn: (w: string) => void): Promise<void> {
+async function findWaitingLights(warn: (w: string) => void, ask = false): Promise<void> {
   if (!canSetupWifi()) return;
+  if (!ask && !(await hasWifiScanPermission())) {
+    set({ wifiAsk: true });
+    return;
+  }
   if (!(await ensureWifiScanPermission())) return;
+  set({ wifiAsk: false });
   if (locationNeededButOff()) warn(t('Active la localisation du téléphone pour trouver aussi les lumières Wi-Fi neuves.'));
   set({ waiting: await scanWaitingLights() });
+}
+
+/** « Chercher aussi les lumières Wi-Fi neuves » : demande l'accès à la position, puis regarde les réseaux autour. */
+export async function findNewWifiLights(): Promise<void> {
+  const warn = (w: string): void => set({ warnings: state.warnings.includes(w) ? state.warnings : [...state.warnings, w] });
+  await findWaitingLights(warn, true);
 }
 
 /** Quitte l'écran d'ajout : on arrête d'écouter le Wi-Fi. */

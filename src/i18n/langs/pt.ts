@@ -390,4 +390,14 @@ export const PT: Record<string, string> = {
   "Envoi en cours…": "Enviando…",
   "Réessayer": "Tentar de novo",
   "Active le Bluetooth du téléphone.": "Ative o Bluetooth do celular.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Para encontrar sua fita, o Android vai pedir acesso aos dispositivos por perto.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Para encontrar sua fita por Bluetooth, o Android vai pedir acesso à localização. O app nunca a usa para localizar você.",
+  "Continuer": "Continuar",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Uma luz Wi-Fi nova, nunca configurada? Para vê-la, o Android pede acesso à localização. O app nunca a usa para localizar você.",
+  "Chercher les lumières Wi-Fi neuves": "Procurar luzes Wi-Fi novas",
+  "Allume le ruban et reste à côté.": "Ligue a fita e fique perto dela.",
+  "Vérifie que le Bluetooth est activé.": "Verifique se o Bluetooth está ligado.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Fita com controle remoto? Adicione-a mais abaixo, por infravermelho.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Fita com controle infravermelho: é preciso um celular com emissor infravermelho, e este não tem.",
 };

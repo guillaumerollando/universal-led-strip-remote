@@ -391,4 +391,14 @@ export const DE: Record<string, string> = {
   "Envoi en cours…": "Wird gesendet…",
   "Réessayer": "Erneut versuchen",
   "Active le Bluetooth du téléphone.": "Schalte das Bluetooth deines Telefons ein.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Um deinen LED-Streifen zu finden, fragt Android nach Zugriff auf Geräte in der Nähe.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Um deinen LED-Streifen per Bluetooth zu finden, fragt Android nach Zugriff auf den Standort. Die App nutzt ihn nie, um dich zu orten.",
+  "Continuer": "Weiter",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Eine neue WLAN-Leuchte, die noch nie eingerichtet wurde? Um sie zu sehen, fragt Android nach Zugriff auf den Standort. Die App nutzt ihn nie, um dich zu orten.",
+  "Chercher les lumières Wi-Fi neuves": "Neue WLAN-Leuchten suchen",
+  "Allume le ruban et reste à côté.": "Schalte den Streifen ein und bleib in der Nähe.",
+  "Vérifie que le Bluetooth est activé.": "Prüfe, ob Bluetooth eingeschaltet ist.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Streifen mit Fernbedienung? Füge ihn unten per Infrarot hinzu.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Streifen mit Infrarot-Fernbedienung: Dafür braucht es ein Handy mit Infrarotsender, und dieses hat keinen.",
 };

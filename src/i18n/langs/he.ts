@@ -396,4 +396,14 @@ export const HE: Record<string, string> = {
   "Envoi en cours…": "שולח…",
   "Réessayer": "נסה שוב",
   "Active le Bluetooth du téléphone.": "הפעל את ה-Bluetooth בטלפון.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "כדי למצוא את הרצועה שלך, Android יבקש גישה למכשירים בקרבת מקום.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "כדי למצוא את הרצועה שלך ב-Bluetooth, Android יבקש גישה למיקום. האפליקציה אף פעם לא משתמשת בו כדי לאתר אותך.",
+  "Continuer": "המשך",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "תאורת Wi-Fi חדשה שעוד לא הוגדרה? כדי לראות אותה, Android מבקש גישה למיקום. האפליקציה אף פעם לא משתמשת בו כדי לאתר אותך.",
+  "Chercher les lumières Wi-Fi neuves": "חיפוש תאורות Wi-Fi חדשות",
+  "Allume le ruban et reste à côté.": "הדלק את הרצועה והישאר קרוב אליה.",
+  "Vérifie que le Bluetooth est activé.": "בדוק שה-Bluetooth פועל.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "רצועה עם שלט? הוסף אותה למטה, באינפרא-אדום.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "רצועה עם שלט אינפרא-אדום: צריך טלפון עם משדר אינפרא-אדום, ולטלפון הזה אין.",
 };

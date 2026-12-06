@@ -391,4 +391,14 @@ export const NL: Record<string, string> = {
   "Envoi en cours…": "Bezig met verzenden…",
   "Réessayer": "Opnieuw proberen",
   "Active le Bluetooth du téléphone.": "Zet de Bluetooth van je telefoon aan.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Om je ledstrip te vinden, vraagt Android toegang tot apparaten in de buurt.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Om je ledstrip via Bluetooth te vinden, vraagt Android toegang tot je locatie. De app gebruikt die nooit om je te lokaliseren.",
+  "Continuer": "Doorgaan",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Een nieuwe wifi-lamp die nog nooit is ingesteld? Om die te zien, vraagt Android toegang tot je locatie. De app gebruikt die nooit om je te lokaliseren.",
+  "Chercher les lumières Wi-Fi neuves": "Nieuwe wifi-lampen zoeken",
+  "Allume le ruban et reste à côté.": "Zet de strip aan en blijf dichtbij.",
+  "Vérifie que le Bluetooth est activé.": "Controleer of bluetooth aanstaat.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Strip met afstandsbediening? Voeg hem hieronder toe, via infrarood.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Strip met infrarood-afstandsbediening: daarvoor is een telefoon met infraroodzender nodig, en deze heeft er geen.",
 };

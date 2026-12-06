@@ -391,4 +391,14 @@ export const PL: Record<string, string> = {
   "Envoi en cours…": "Wysyłanie…",
   "Réessayer": "Spróbuj ponownie",
   "Active le Bluetooth du téléphone.": "Włącz Bluetooth w telefonie.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Aby znaleźć Twoją taśmę, Android poprosi o dostęp do urządzeń w pobliżu.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Aby znaleźć Twoją taśmę przez Bluetooth, Android poprosi o dostęp do lokalizacji. Aplikacja nigdy nie używa jej do ustalania, gdzie jesteś.",
+  "Continuer": "Dalej",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Nowe światło Wi-Fi, jeszcze nieskonfigurowane? Aby je zobaczyć, Android prosi o dostęp do lokalizacji. Aplikacja nigdy nie używa jej do ustalania, gdzie jesteś.",
+  "Chercher les lumières Wi-Fi neuves": "Szukaj nowych świateł Wi-Fi",
+  "Allume le ruban et reste à côté.": "Włącz taśmę i zostań blisko niej.",
+  "Vérifie que le Bluetooth est activé.": "Sprawdź, czy Bluetooth jest włączony.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Taśma z pilotem? Dodaj ją niżej, przez podczerwień.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Taśma z pilotem na podczerwień: potrzebny jest telefon z nadajnikiem podczerwieni, a ten go nie ma.",
 };

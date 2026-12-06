@@ -390,4 +390,14 @@ export const UK: Record<string, string> = {
   "Envoi en cours…": "Надсилання…",
   "Réessayer": "Спробувати ще",
   "Active le Bluetooth du téléphone.": "Увімкни Bluetooth на телефоні.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Щоб знайти вашу стрічку, Android попросить доступ до пристроїв поблизу.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Щоб знайти стрічку через Bluetooth, Android попросить доступ до геолокації. Застосунок ніколи не використовує її, щоб визначити, де ви.",
+  "Continuer": "Продовжити",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Нова Wi-Fi лампа, ще не налаштована? Щоб її побачити, Android просить доступ до геолокації. Застосунок ніколи не використовує її, щоб визначити, де ви.",
+  "Chercher les lumières Wi-Fi neuves": "Шукати нові Wi-Fi лампи",
+  "Allume le ruban et reste à côté.": "Увімкніть стрічку й будьте поруч.",
+  "Vérifie que le Bluetooth est activé.": "Перевірте, що Bluetooth увімкнено.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Стрічка з пультом? Додайте її нижче, через ІЧ.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Стрічка з ІЧ-пультом: потрібен телефон з ІЧ-передавачем, а в цьому його немає.",
 };

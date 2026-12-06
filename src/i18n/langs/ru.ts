@@ -390,4 +390,14 @@ export const RU: Record<string, string> = {
   "Envoi en cours…": "Отправка…",
   "Réessayer": "Повторить",
   "Active le Bluetooth du téléphone.": "Включи Bluetooth на телефоне.",
+  // ── Recherche : autorisations expliquées, conseils si rien trouvé ──
+  "Pour trouver ton ruban, Android va te demander l’accès aux appareils à proximité.": "Чтобы найти вашу ленту, Android попросит доступ к устройствам поблизости.",
+  "Pour trouver ton ruban en Bluetooth, Android va te demander l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Чтобы найти ленту по Bluetooth, Android попросит доступ к местоположению. Приложение никогда не использует его, чтобы определить, где вы.",
+  "Continuer": "Продолжить",
+  "Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.": "Новая Wi-Fi лампа, ещё не настроенная? Чтобы её увидеть, Android просит доступ к местоположению. Приложение никогда не использует его, чтобы определить, где вы.",
+  "Chercher les lumières Wi-Fi neuves": "Искать новые Wi-Fi лампы",
+  "Allume le ruban et reste à côté.": "Включите ленту и будьте рядом с ней.",
+  "Vérifie que le Bluetooth est activé.": "Проверьте, что Bluetooth включён.",
+  "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Лента с пультом? Добавьте её ниже, через ИК.",
+  "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Лента с ИК-пультом: нужен телефон с ИК-передатчиком, а в этом его нет.",
 };

@@ -36,10 +36,15 @@ platform :ios do
       profile_name: "match AppStore #{APP_ID}"
     )
 
-    increment_build_number(
-      xcodeproj: xcodeproj,
-      build_number: latest_testflight_build_number(api_key: api_key, app_identifier: APP_ID, initial_build_number: 0) + 1
-    )
+    # Tant que la fiche App Store Connect n'existe pas, Apple ne connaît pas l'appli : on part de 1
+    # (la compilation et la signature se vérifient quand même ; seul l'envoi échouera).
+    latest = begin
+      latest_testflight_build_number(api_key: api_key, app_identifier: APP_ID, initial_build_number: 0)
+    rescue => e
+      UI.important("Numéro de build TestFlight illisible (#{e.message}) : on part de 1")
+      0
+    end
+    increment_build_number(xcodeproj: xcodeproj, build_number: latest + 1)
 
     build_app(
       workspace: workspace,

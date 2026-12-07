@@ -1,0 +1,4 @@
+Adding a light, made easier:
+• Each permission is explained before it's requested
+• Location is only asked for brand-new Wi-Fi lights
+• Tips when nothing is found

@@ -1,0 +1,4 @@
+Menambah lampu kini lebih mudah:
+• Setiap izin dijelaskan sebelum diminta
+• Lokasi hanya diminta untuk lampu Wi-Fi baru
+• Tips jika tidak ada yang ditemukan

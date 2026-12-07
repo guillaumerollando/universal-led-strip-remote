@@ -1,0 +1,4 @@
+Işık eklemek artık daha kolay:
+• Her izin istenmeden önce açıklanır
+• Konum yalnızca yeni Wi-Fi ışıkları için istenir
+• Hiçbir şey bulunamazsa ipuçları

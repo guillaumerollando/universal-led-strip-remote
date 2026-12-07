@@ -1,0 +1,4 @@
+Thêm đèn dễ dàng hơn:
+• Mỗi quyền đều được giải thích trước khi yêu cầu
+• Chỉ yêu cầu vị trí cho đèn Wi-Fi mới
+• Gợi ý khi không tìm thấy gì

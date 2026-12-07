@@ -1,0 +1,4 @@
+Adicionar uma luz ficou mais fácil:
+• Cada permissão é explicada antes de ser pedida
+• A localização só é pedida para luzes Wi-Fi novas
+• Dicas quando nada é encontrado

@@ -1,0 +1,4 @@
+Leuchte hinzufügen, jetzt einfacher:
+• Jede Berechtigung wird vorher erklärt
+• Standort nur noch für neue WLAN-Leuchten
+• Tipps, wenn nichts gefunden wird

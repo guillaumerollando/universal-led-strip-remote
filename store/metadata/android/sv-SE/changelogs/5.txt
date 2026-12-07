@@ -1,0 +1,4 @@
+Enklare att lägga till en lampa:
+• Varje behörighet förklaras innan den begärs
+• Plats begärs bara för nya wifi-lampor
+• Tips när inget hittas

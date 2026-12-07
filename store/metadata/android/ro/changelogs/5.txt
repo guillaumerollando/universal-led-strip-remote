@@ -1,0 +1,4 @@
+Adăugarea unei lumini, mai simplă:
+• Fiecare permisiune este explicată înainte
+• Locația se cere doar pentru luminile Wi-Fi noi
+• Sfaturi când nu se găsește nimic

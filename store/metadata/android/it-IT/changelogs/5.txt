@@ -1,0 +1,4 @@
+Aggiungere una luce è più semplice:
+• Ogni autorizzazione è spiegata prima di essere richiesta
+• La posizione è richiesta solo per le luci Wi-Fi nuove
+• Consigli se non viene trovato nulla

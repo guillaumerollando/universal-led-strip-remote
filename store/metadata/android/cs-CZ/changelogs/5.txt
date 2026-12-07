@@ -1,0 +1,4 @@
+Přidání světla je jednodušší:
+• Každé oprávnění je vysvětleno předem
+• Poloha se vyžaduje jen pro nová Wi-Fi světla
+• Tipy, když se nic nenajde

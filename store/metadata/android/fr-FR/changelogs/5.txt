@@ -1,0 +1,4 @@
+Ajouter une lumière, plus simple :
+• Chaque autorisation est expliquée avant d'être demandée
+• La position n'est demandée que pour les lumières Wi-Fi neuves
+• Des conseils si rien n'est trouvé

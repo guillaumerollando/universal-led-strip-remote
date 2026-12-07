@@ -8,14 +8,7 @@ import java.net.InetSocketAddress
 import java.net.Socket
 import java.net.SocketTimeoutException
 import android.content.Intent
-import com.google.android.play.core.review.ReviewManagerFactory
 import android.provider.MediaStore
-import com.google.mlkit.vision.barcode.BarcodeScannerOptions
-import com.google.mlkit.vision.barcode.BarcodeScanning
-import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
-import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.exception.CodedException
 import expo.modules.kotlin.exception.Exceptions
@@ -41,6 +34,9 @@ class LedStripNativeModule : Module() {
 
   /** Choix d'une image de QR code en cours (réponse attendue dans OnActivityResult). */
   private var qrImagePromise: Promise? = null
+
+  /** Lecture à la caméra en cours, quand la variante passe par OnActivityResult (libre : ZXing). */
+  private var qrCameraPromise: Promise? = null
 
   /** Secousse du téléphone → événement « onShake » (écouté seulement quand l'appli s'y abonne). */
   private var shakeDetector: ShakeDetector? = null
@@ -207,39 +203,42 @@ class LedStripNativeModule : Module() {
       activity.startActivityForResult(intent, QR_IMAGE_REQUEST)
     }
 
-    /** Fenêtre officielle d'avis du Play Store (Google décide s'il l'affiche) ; true une fois le parcours fini. */
-    AsyncFunction("requestReview") { promise: Promise ->
-      val activity = appContext.currentActivity ?: return@AsyncFunction promise.resolve(false)
-      val manager = ReviewManagerFactory.create(activity)
-      manager.requestReviewFlow().addOnCompleteListener { request ->
-        if (!request.isSuccessful) return@addOnCompleteListener promise.resolve(false)
-        manager.launchReviewFlow(activity, request.result).addOnCompleteListener { promise.resolve(true) }
+    /** Variante de l'appli : « play » (Google Play) ou « libre » (F-Droid, sans store). */
+    Function("flavor") { Flavor.NAME }
+
+    /** Fenêtre officielle d'avis du Play Store (Google décide s'il l'affiche) ; absente de la variante libre. */
+    if (Flavor.HAS_REVIEW) {
+      AsyncFunction("requestReview") { promise: Promise ->
+        val activity = appContext.currentActivity ?: return@AsyncFunction promise.resolve(false)
+        Flavor.requestReview(activity, promise)
       }
     }
 
     OnActivityResult { _, payload ->
-      if (payload.requestCode != QR_IMAGE_REQUEST) return@OnActivityResult
-      val promise = qrImagePromise ?: return@OnActivityResult
-      qrImagePromise = null
-      val uri = payload.data?.data ?: return@OnActivityResult promise.resolve(null)
-      val image = runCatching { InputImage.fromFilePath(context, uri) }.getOrNull() ?: return@OnActivityResult promise.resolve("")
-      val options = BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_QR_CODE).build()
-      BarcodeScanning.getClient(options).process(image)
-        .addOnSuccessListener { codes -> promise.resolve(codes.firstOrNull()?.rawValue ?: "") }
-        .addOnFailureListener { promise.resolve("") }
+      when (payload.requestCode) {
+        QR_CAMERA_REQUEST -> {
+          val promise = qrCameraPromise ?: return@OnActivityResult
+          qrCameraPromise = null
+          promise.resolve(Flavor.scanResult(payload.resultCode, payload.data))
+        }
+        QR_IMAGE_REQUEST -> {
+          val promise = qrImagePromise ?: return@OnActivityResult
+          qrImagePromise = null
+          val uri = payload.data?.data ?: return@OnActivityResult promise.resolve(null)
+          Flavor.readQrImage(context, uri, promise)
+        }
+      }
     }
 
     /**
-     * Lit un QR code avec le lecteur de Google (Play services, sans autorisation caméra) : le texte brut, ou null si
-     * on a annulé. Un QR code de Wi-Fi donne « WIFI:T:WPA;S:nom;P:mot de passe;; ».
+     * Lit un QR code à la caméra : le texte brut, ou null si on a annulé. Un QR code de Wi-Fi donne
+     * « WIFI:T:WPA;S:nom;P:mot de passe;; ». Play : lecteur de Google, sans autorisation caméra ; libre : ZXing.
      */
     AsyncFunction("scanQrCode") { promise: Promise ->
       val activity = appContext.currentActivity ?: return@AsyncFunction promise.resolve(null)
-      val options = GmsBarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_QR_CODE).build()
-      GmsBarcodeScanning.getClient(activity, options).startScan()
-        .addOnSuccessListener { promise.resolve(it.rawValue) }
-        .addOnCanceledListener { promise.resolve(null) }
-        .addOnFailureListener { promise.reject("QR_SCAN", it.message ?: "scan", it) }
+      qrCameraPromise?.resolve(null)
+      qrCameraPromise = null
+      if (Flavor.scanQr(activity, QR_CAMERA_REQUEST, promise)) qrCameraPromise = promise
     }
 
     OnDestroy {
@@ -251,3 +250,4 @@ class LedStripNativeModule : Module() {
 }
 
 private const val QR_IMAGE_REQUEST = 0x51C0
+private const val QR_CAMERA_REQUEST = 0x51C1

@@ -6,19 +6,37 @@ plugins {
 group = 'com.rollandostudio.ledstripremote'
 version = '0.1.0'
 
+// Variante de l'appli : « play » (Google Play, par défaut) ou « libre » (F-Droid, sans aucune bibliothèque non libre).
+// Propriété Gradle `lsrFlavor` (écrite dans android/gradle.properties par plugins/withFlavor.js à partir de
+// LSR_FLAVOR au moment du prebuild), ou la variable d'environnement LSR_FLAVOR directement.
+def lsrFlavor = (rootProject.findProperty('lsrFlavor') ?: System.getenv('LSR_FLAVOR') ?: 'play').toString()
+if (!['play', 'libre'].contains(lsrFlavor)) {
+  throw new GradleException("lsrFlavor inconnu : ${lsrFlavor} (play ou libre)")
+}
+
 android {
   namespace "expo.modules.ledstripnative"
   defaultConfig {
     versionCode 1
     versionName '0.1.0'
   }
+  // Ce qui dépend de la variante (lecture de QR code, avis) : src/play/java ou src/libre/java, jamais les deux.
+  sourceSets {
+    main.java.srcDirs += "src/${lsrFlavor}/java"
+  }
 }
 
 dependencies {
-  // Lecteur de QR code de Google (Play services) : pas d'autorisation caméra, presque rien dans l'APK.
-  implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
-  // Lire un QR code dans une image choisie (capture d'écran) : modèle fourni par Play services, pas embarqué.
-  implementation 'com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1'
-  // Fenêtre officielle d'avis du Play Store, sans quitter l'appli.
-  implementation 'com.google.android.play:review:2.0.2'
+  if (lsrFlavor == 'libre') {
+    // Lecteur de QR code libre (Apache 2.0) : caméra par zxing-android-embedded, image par zxing:core.
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+    implementation 'com.google.zxing:core:3.5.3'
+  } else {
+    // Lecteur de QR code de Google (Play services) : pas d'autorisation caméra, presque rien dans l'APK.
+    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
+    // Lire un QR code dans une image choisie (capture d'écran) : modèle fourni par Play services, pas embarqué.
+    implementation 'com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1'
+    // Fenêtre officielle d'avis du Play Store, sans quitter l'appli.
+    implementation 'com.google.android.play:review:2.0.2'
+  }
 }

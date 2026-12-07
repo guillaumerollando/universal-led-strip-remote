@@ -1,0 +1,3 @@
+First version on F-Droid, built without any Google library:
+• QR codes are read with ZXing (the camera asks for permission)
+• Share link points to the GitHub page

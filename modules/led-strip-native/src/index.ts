@@ -31,11 +31,13 @@ interface LedStripNativeModule {
   apHttp?(method: string, url: string, body: string | null, contentType: string | null, timeoutMs: number): Promise<[number, string]>;
   apUdp?(host: string, port: number, messages: string[], waitMs: number): Promise<string[]>;
   wifiReleaseAp?(): void;
-  /** Lit un QR code (lecteur de Google, sans autorisation caméra) : son texte, ou null si annulé. */
+  /** Variante de l'appli : « play » (Google Play) ou « libre » (F-Droid : pas de store, pas d'avis). */
+  flavor?(): 'play' | 'libre';
+  /** Lit un QR code (Play : lecteur de Google, sans autorisation caméra ; libre : ZXing) : son texte, ou null si annulé. */
   scanQrCode?(): Promise<string | null>;
   /** Choisit une image (capture d'écran) et y lit le QR code : son texte, "" si aucun, null si annulé. */
   readQrFromImage?(): Promise<string | null>;
-  /** Fenêtre officielle d'avis du Play Store (Google décide s'il l'affiche). */
+  /** Fenêtre officielle d'avis du Play Store (Google décide s'il l'affiche) ; absente de la variante libre. */
   requestReview?(): Promise<boolean>;
   /** « onShake » : le téléphone a été secoué (signaler un problème). */
   addListener?(event: 'onShake', listener: () => void): { remove(): void };

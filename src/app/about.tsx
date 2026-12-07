@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import { useState } from 'react';
 import { Image, Linking, Platform, Pressable, Share, Text, View } from 'react-native';
 
+import native from '../../modules/led-strip-native/src';
 import { reportProblem, SUPPORT_MAIL } from '../services/report';
 import { Muted, Screen, SectionTitle, styles } from '../ui/kit';
 import { SignatureStrip } from '../ui/light';
@@ -19,9 +20,13 @@ const LINKS = {
 /** Identifiant de l'appli sur l'App Store (fiche App Store Connect) : vide tant qu'elle n'y est pas. */
 const APP_STORE_ID = '';
 const IOS = Platform.OS === 'ios';
+/** Version libre (F-Droid, construite avec LSR_FLAVOR=libre) : pas de store, donc pas de ligne « Noter ». */
+const LIBRE = native?.flavor?.() === 'libre';
 /** Lien à partager et lien pour noter, selon le magasin du téléphone. */
-const SHARE_URL = IOS ? (APP_STORE_ID ? `https://apps.apple.com/app/id${APP_STORE_ID}` : LINKS.studio) : LINKS.store;
-const canRate = !IOS || !!APP_STORE_ID;
+const SHARE_URL = IOS
+  ? APP_STORE_ID ? `https://apps.apple.com/app/id${APP_STORE_ID}` : LINKS.studio
+  : LIBRE ? LINKS.source : LINKS.store;
+const canRate = IOS ? !!APP_STORE_ID : !LIBRE;
 
 /** Bibliothèques open source principales (noms propres : pas de traduction). */
 const CREDITS = [

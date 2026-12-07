@@ -34,6 +34,36 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Caches pour raccourcir les builds (minutes de Mac). Le gros du temps est la compilation
+      # C++/Objective-C (~14 min à froid) : ccache réutilise les fichiers déjà compilés.
+      - name: ccache (installation et réglages)
+        run: |
+          command -v ccache >/dev/null || brew install ccache
+          {
+            echo "USE_CCACHE=1"
+            echo "CCACHE_DIR=$HOME/.ccache"
+            echo "CCACHE_MAXSIZE=2G"
+            echo "CCACHE_COMPILERCHECK=content"
+            echo "CCACHE_DEPEND=true"
+            echo "CCACHE_FILECLONE=true"
+            echo "CCACHE_INODECACHE=true"
+            echo "CCACHE_SLOPPINESS=clang_index_store,file_stat_matches,include_file_ctime,include_file_mtime,ivfsoverlay,pch_defines,modules,system_headers,time_macros"
+          } >> "$GITHUB_ENV"
+
+      - name: ccache (restauration)
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.ccache
+          key: ccache-ios-${{ github.run_id }}
+          restore-keys: ccache-ios-
+
+      - name: CocoaPods (cache des téléchargements)
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/CocoaPods
+          key: pods-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pods-
+
       - name: Projet Xcode (prebuild + CocoaPods)
         run: npx expo prebuild --platform ios --clean
 
@@ -41,7 +71,17 @@ jobs:
         with:
           ruby-version: '3.3'
 
-      - run: gem install fastlane --no-document
+      - name: fastlane (cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.fastlane-gems
+          key: fastlane-ruby3.3-v1
+
+      - name: fastlane
+        run: |
+          echo "GEM_HOME=$HOME/.fastlane-gems" >> "$GITHUB_ENV"
+          echo "$HOME/.fastlane-gems/bin" >> "$GITHUB_PATH"
+          [ -x "$HOME/.fastlane-gems/bin/fastlane" ] || GEM_HOME="$HOME/.fastlane-gems" gem install fastlane --no-document
 
       - name: Compiler, signer, envoyer sur TestFlight
         env:
@@ -56,6 +96,17 @@ jobs:
           WORKSPACE=$(ls -d ios/*.xcworkspace | head -1)
           SCHEME=$(basename "$WORKSPACE" .xcworkspace)
           fastlane ios testflight_ci workspace:"$WORKSPACE" scheme:"$SCHEME"
+
+      - name: ccache (statistiques)
+        if: always()
+        run: ccache --show-stats || true
+
+      - name: ccache (sauvegarde)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.ccache
+          key: ccache-ios-${{ github.run_id }}
 
       - name: Journaux de compilation
         if: failure()

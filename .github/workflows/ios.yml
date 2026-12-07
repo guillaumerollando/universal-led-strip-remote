@@ -36,24 +36,17 @@ jobs:
 
       # Caches pour raccourcir les builds (minutes de Mac). Le gros du temps est la compilation
       # C++/Objective-C (~14 min à froid) : ccache réutilise les fichiers déjà compilés.
-      - name: ccache (installation et réglages)
+      # Xcode ne transmet pas l'environnement au compilateur : ccache garde donc son dossier
+      # par défaut (~/Library/Caches/ccache), et ses réglages viennent de react-native/scripts/xcode/ccache.conf.
+      - name: ccache (installation)
         run: |
           command -v ccache >/dev/null || brew install ccache
-          {
-            echo "USE_CCACHE=1"
-            echo "CCACHE_DIR=$HOME/.ccache"
-            echo "CCACHE_MAXSIZE=2G"
-            echo "CCACHE_COMPILERCHECK=content"
-            echo "CCACHE_DEPEND=true"
-            echo "CCACHE_FILECLONE=true"
-            echo "CCACHE_INODECACHE=true"
-            echo "CCACHE_SLOPPINESS=clang_index_store,file_stat_matches,include_file_ctime,include_file_mtime,ivfsoverlay,pch_defines,modules,system_headers,time_macros"
-          } >> "$GITHUB_ENV"
+          echo "USE_CCACHE=1" >> "$GITHUB_ENV"
 
       - name: ccache (restauration)
         uses: actions/cache/restore@v4
         with:
-          path: ~/.ccache
+          path: ~/Library/Caches/ccache
           key: ccache-ios-${{ github.run_id }}
           restore-keys: ccache-ios-
 
@@ -99,13 +92,15 @@ jobs:
 
       - name: ccache (statistiques)
         if: always()
-        run: ccache --show-stats || true
+        run: |
+          ccache --show-stats --verbose || true
+          du -sh ~/Library/Caches/ccache || true
 
       - name: ccache (sauvegarde)
         if: always()
         uses: actions/cache/save@v4
         with:
-          path: ~/.ccache
+          path: ~/Library/Caches/ccache
           key: ccache-ios-${{ github.run_id }}
 
       - name: Journaux de compilation

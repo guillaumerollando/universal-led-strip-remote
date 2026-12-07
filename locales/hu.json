@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LED szalag" }
+  "android": {
+    "app_name": "LED szalag"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LED szalag",
+    "NSBluetoothAlwaysUsageDescription": "Az alkalmazás Bluetooth-t használ a LED szalagok és lámpák megkereséséhez és vezérléséhez.",
+    "NSLocalNetworkUsageDescription": "Az alkalmazás az otthoni hálózaton keresi a Wi-Fi lámpáidat, hogy vezérelhesse őket."
+  }
 }

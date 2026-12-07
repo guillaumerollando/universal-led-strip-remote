@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LED Şerit" }
+  "android": {
+    "app_name": "LED Şerit"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LED Şerit",
+    "NSBluetoothAlwaysUsageDescription": "Uygulama, LED şeritlerini ve lambalarını bulmak ve kontrol etmek için Bluetooth kullanır.",
+    "NSLocalNetworkUsageDescription": "Uygulama, Wi-Fi lambalarını kontrol etmek için ev ağında onları arar."
+  }
 }

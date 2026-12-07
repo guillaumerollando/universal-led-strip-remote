@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LED 스트립" }
+  "android": {
+    "app_name": "LED 스트립"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LED 스트립",
+    "NSBluetoothAlwaysUsageDescription": "앱은 LED 스트립과 조명을 찾고 제어하기 위해 블루투스를 사용합니다.",
+    "NSLocalNetworkUsageDescription": "앱은 Wi-Fi 조명을 제어하기 위해 집 네트워크에서 조명을 찾습니다."
+  }
 }

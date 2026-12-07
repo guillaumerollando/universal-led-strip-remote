@@ -51,3 +51,8 @@ modules/*/android/.gradle/
 .claude/
 CLAUDE.md
 AGENTS.md
+
+# fastlane (iOS)
+/build/
+fastlane/report.xml
+fastlane/README.md

@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "Tira LED" }
+  "android": {
+    "app_name": "Tira LED"
+  },
+  "ios": {
+    "CFBundleDisplayName": "Tira LED",
+    "NSBluetoothAlwaysUsageDescription": "La app usa el Bluetooth para encontrar y controlar tus tiras LED y tus luces.",
+    "NSLocalNetworkUsageDescription": "La app busca tus luces Wi-Fi en la red de tu casa para controlarlas."
+  }
 }

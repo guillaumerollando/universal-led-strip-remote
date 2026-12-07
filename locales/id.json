@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "Strip LED" }
+  "android": {
+    "app_name": "Strip LED"
+  },
+  "ios": {
+    "CFBundleDisplayName": "Strip LED",
+    "NSBluetoothAlwaysUsageDescription": "Aplikasi memakai Bluetooth untuk menemukan dan mengontrol strip LED dan lampumu.",
+    "NSLocalNetworkUsageDescription": "Aplikasi mencari lampu Wi-Fi-mu di jaringan rumah untuk mengontrolnya."
+  }
 }

@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LED-лента" }
+  "android": {
+    "app_name": "LED-лента"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LED-лента",
+    "NSBluetoothAlwaysUsageDescription": "Приложение использует Bluetooth, чтобы находить ваши LED-ленты и лампы и управлять ими.",
+    "NSLocalNetworkUsageDescription": "Приложение ищет ваши Wi-Fi-лампы в домашней сети, чтобы управлять ими."
+  }
 }

@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LED燈條" }
+  "android": {
+    "app_name": "LED燈條"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LED燈條",
+    "NSBluetoothAlwaysUsageDescription": "App 使用藍牙來尋找並控制你的 LED 燈條和燈具。",
+    "NSLocalNetworkUsageDescription": "App 會在家庭網路中尋找你的 Wi-Fi 燈具，以便控制它們。"
+  }
 }

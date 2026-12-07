@@ -35,6 +35,29 @@
       "hu": "./locales/hu.json",
       "el": "./locales/el.json"
     },
+    "ios": {
+      "bundleIdentifier": "com.rollandostudio.ledstripremote",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "en",
+        "NSBluetoothAlwaysUsageDescription": "The app uses Bluetooth to find and control your LED strips and lights.",
+        "NSLocalNetworkUsageDescription": "The app looks for your Wi-Fi lights on your home network to control them.",
+        "NSBonjourServices": [
+          "_wled._tcp",
+          "_hue._tcp",
+          "_shelly._tcp",
+          "_http._tcp",
+          "_esphomelib._tcp",
+          "_nanoleafapi._tcp",
+          "_elg._tcp"
+        ],
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        },
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
     "android": {
       "package": "com.rollandostudio.ledstripremote",
       "adaptiveIcon": {
@@ -64,7 +87,8 @@
         "react-native-ble-plx",
         {
           "isBackgroundEnabled": false,
-          "neverForLocation": true
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": "The app uses Bluetooth to find and control your LED strips and lights."
         }
       ],
       [

@@ -1,0 +1,62 @@
+default_platform(:ios)
+
+APP_ID = "com.rollandostudio.ledstripremote"
+
+platform :ios do
+  # Compile, signe et envoie sur TestFlight (test interne). Lancée par .github/workflows/ios.yml.
+  # options : workspace (ios/<Nom>.xcworkspace), scheme
+  lane :testflight_ci do |options|
+    # À lire avant setup_ci, qui force MATCH_READONLY=true (et interdirait la création du premier certificat).
+    readonly = ENV["MATCH_READONLY"] == "true"
+    setup_ci # trousseau temporaire sur la machine GitHub
+
+    api_key = app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_content: ENV.fetch("ASC_KEY_P8"),
+      is_key_content_base64: true
+    )
+
+    # Crée le certificat et le profil au premier passage, puis les réutilise. Variable du dépôt
+    # MATCH_READONLY=true pour interdire toute création (une fois la signature en place).
+    match(
+      api_key: api_key,
+      team_id: ENV.fetch("APPLE_TEAM_ID"),
+      readonly: readonly,
+      git_private_key: ENV.fetch("MATCH_GIT_PRIVATE_KEY")
+    )
+
+    workspace = options[:workspace]
+    xcodeproj = workspace.sub(".xcworkspace", ".xcodeproj")
+    update_code_signing_settings(
+      path: xcodeproj,
+      use_automatic_signing: false,
+      team_id: ENV.fetch("APPLE_TEAM_ID"),
+      targets: [options[:scheme]],
+      bundle_identifier: APP_ID,
+      code_sign_identity: "Apple Distribution",
+      profile_name: "match AppStore #{APP_ID}"
+    )
+
+    # Tant que la fiche App Store Connect n'existe pas, Apple ne connaît pas l'appli : on part de 1
+    # (la compilation et la signature se vérifient quand même ; seul l'envoi échouera).
+    latest = begin
+      latest_testflight_build_number(api_key: api_key, app_identifier: APP_ID, initial_build_number: 0)
+    rescue => e
+      UI.important("Numéro de build TestFlight illisible (#{e.message}) : on part de 1")
+      0
+    end
+    increment_build_number(xcodeproj: xcodeproj, build_number: latest + 1)
+
+    build_app(
+      workspace: workspace,
+      scheme: options[:scheme],
+      configuration: "Release",
+      export_method: "app-store",
+      export_options: { provisioningProfiles: { APP_ID => "match AppStore #{APP_ID}" } },
+      output_directory: "build/ios"
+    )
+
+    upload_to_testflight(api_key: api_key, skip_waiting_for_build_processing: true)
+  end
+end

@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LED-стрічка" }
+  "android": {
+    "app_name": "LED-стрічка"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LED-стрічка",
+    "NSBluetoothAlwaysUsageDescription": "Застосунок використовує Bluetooth, щоб знаходити ваші LED-стрічки й лампи та керувати ними.",
+    "NSLocalNetworkUsageDescription": "Застосунок шукає ваші Wi-Fi-лампи в домашній мережі, щоб керувати ними."
+  }
 }

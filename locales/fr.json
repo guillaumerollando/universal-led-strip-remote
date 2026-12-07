@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "Ruban LED" }
+  "android": {
+    "app_name": "Ruban LED"
+  },
+  "ios": {
+    "CFBundleDisplayName": "Ruban LED",
+    "NSBluetoothAlwaysUsageDescription": "L’appli utilise le Bluetooth pour trouver et piloter tes rubans LED et tes lumières.",
+    "NSLocalNetworkUsageDescription": "L’appli cherche tes lumières Wi-Fi sur le réseau de la maison pour les piloter."
+  }
 }

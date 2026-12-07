@@ -286,3 +286,13 @@ export const FAMILIES: Record<FamilyId, Family> = {
 export function playStoreUrl(app: OfficialApp): string {
   return `https://play.google.com/store/search?q=${encodeURIComponent(app.playQuery)}&c=apps`;
 }
+
+/** Lien App Store (iPhone) vers la recherche de l'appli d'origine. */
+export function appStoreUrl(app: OfficialApp): string {
+  return `itms-apps://search.itunes.apple.com/WebObjects/MZSearch.woa/wa/search?media=software&term=${encodeURIComponent(app.playQuery)}`;
+}
+
+/** Lien vers l'appli d'origine dans le magasin du téléphone. */
+export function storeSearchUrl(app: OfficialApp, os: string): string {
+  return os === 'ios' ? appStoreUrl(app) : playStoreUrl(app);
+}

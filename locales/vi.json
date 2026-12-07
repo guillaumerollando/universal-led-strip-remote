@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "Dây đèn LED" }
+  "android": {
+    "app_name": "Dây đèn LED"
+  },
+  "ios": {
+    "CFBundleDisplayName": "Dây đèn LED",
+    "NSBluetoothAlwaysUsageDescription": "Ứng dụng dùng Bluetooth để tìm và điều khiển dây đèn LED và đèn của bạn.",
+    "NSLocalNetworkUsageDescription": "Ứng dụng tìm đèn Wi-Fi của bạn trong mạng gia đình để điều khiển chúng."
+  }
 }

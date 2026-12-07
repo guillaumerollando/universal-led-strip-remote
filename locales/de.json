@@ -1,3 +1,10 @@
 {
-  "android": { "app_name": "LED-Streifen" }
+  "android": {
+    "app_name": "LED-Streifen"
+  },
+  "ios": {
+    "CFBundleDisplayName": "LED-Streifen",
+    "NSBluetoothAlwaysUsageDescription": "Die App nutzt Bluetooth, um deine LED-Streifen und Lampen zu finden und zu steuern.",
+    "NSLocalNetworkUsageDescription": "Die App sucht deine WLAN-Lampen im Heimnetz, um sie zu steuern."
+  }
 }

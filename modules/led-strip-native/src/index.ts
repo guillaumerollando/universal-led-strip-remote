@@ -42,8 +42,13 @@ interface LedStripNativeModule {
   releaseMulticastLock(): void;
 }
 
-/** Module natif (Android seulement) ; `null` ailleurs ou dans Expo Go. */
+/**
+ * Module natif ; `null` dans Expo Go ou sur le web. Sur iOS, il ne propose que la requête TCP (et des fonctions
+ * neutres) : l'infrarouge, les widgets et la configuration Wi-Fi des lumières neuves restent propres à Android.
+ */
 const native =
-  Platform.OS === 'android' ? requireOptionalNativeModule<LedStripNativeModule>('LedStripNative') : null;
+  Platform.OS === 'android' || Platform.OS === 'ios'
+    ? requireOptionalNativeModule<LedStripNativeModule>('LedStripNative')
+    : null;
 
 export default native;

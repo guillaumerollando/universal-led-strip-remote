@@ -1,0 +1,3 @@
+Světla na dálkové ovládání, spolehlivější:
+• Zapnutí, vypnutí a barvy se odesílají několikrát
+• Malá tlačítka Zapnout / Vypnout na stránce světla, mačkejte je, kolikrát chcete

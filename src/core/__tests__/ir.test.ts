@@ -105,6 +105,21 @@ describe('envoi protégé contre la troncature de fin (émetteur MediaTek)', () 
     expect(fitsAndroid(p)).toBe(true);
   });
 
+  it('allumer, éteindre et les couleurs partent 3 fois ; marche/arrêt et les crans une seule', async () => {
+    const { pressPattern, pressRepeats, NEC_REPEAT, fitsAndroid } = await import('../ir');
+    const frame = necPattern([0x00, 0xef], 0x03);
+    const p = pressPattern([0x00, 0xef], 0x03, 3);
+    expect(p.slice(0, frame.length)).toEqual(frame);
+    expect(p.filter((d) => d === 4500)).toHaveLength(3); // trois trames entières
+    expect(patternDuration(p.slice(0, frame.length + 1))).toBe(108000); // une trame toutes les 108 ms
+    expect(p.slice(-3)).toEqual([...NEC_REPEAT]);
+    expect(fitsAndroid(p)).toBe(true);
+    expect([pressRepeats('power-on'), pressRepeats('power-off'), pressRepeats('color')]).toEqual([3, 3, 3]);
+    expect(
+      (['power-toggle', 'brighter', 'dimmer', 'effect'] as const).map((k) => pressRepeats(k)),
+    ).toEqual([1, 1, 1, 1]);
+  });
+
   it('une rafale de 15 codes + queue tient sous la limite de 2 s d’Android', async () => {
     const { burstPattern, fitsAndroid } = await import('../ir');
     const cands = Array.from({ length: 15 }, (_, i) => ({ address: [0x00, 0xff] as const, command: i }));

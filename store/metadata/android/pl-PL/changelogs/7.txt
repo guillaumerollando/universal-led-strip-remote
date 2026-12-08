@@ -1,0 +1,3 @@
+Światła na pilota, bardziej niezawodne:
+• Włączanie, wyłączanie i kolory są wysyłane kilka razy
+• Małe przyciski Włącz / Wyłącz na stronie światła, naciskaj tyle razy, ile trzeba

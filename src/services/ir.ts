@@ -1,4 +1,4 @@
-import { burstPattern, fitsAndroid, NEC_CARRIER_HZ, pressPattern, type IrCandidate, type IrKey, type IrRemote } from '../core/ir';
+import { burstPattern, fitsAndroid, NEC_CARRIER_HZ, pressPattern, pressRepeats, type IrCandidate, type IrKey, type IrRemote } from '../core/ir';
 
 import native from '../../modules/led-strip-native/src';
 import { t } from '../i18n';
@@ -37,10 +37,13 @@ async function transmit(pattern: number[], frequency = NEC_CARRIER_HZ): Promise<
   }
 }
 
-/** Émet un appui sur une touche : un seul envoi, la trame puis la queue protectrice. */
+/**
+ * Émet un appui sur une touche : un seul envoi, la trame (répétée pour allumer, éteindre et les couleurs, qu'un
+ * récepteur rate souvent) puis la queue protectrice.
+ */
 export async function sendIrKey(remote: IrRemote, key: IrKey): Promise<void> {
   if (!hasIrEmitter()) throw new Error(t('Ce téléphone n’a pas d’émetteur infrarouge.'));
-  await transmit(pressPattern(remote.address, key.command));
+  await transmit(pressPattern(remote.address, key.command, pressRepeats(key.kind)));
 }
 
 /** Envoie une série de codes : rafales de 15 en un seul envoi chacune (avec la queue protectrice). */

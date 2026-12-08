@@ -1,3 +1,4 @@
+import * as Haptics from 'expo-haptics';
 import { Redirect, router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Platform, Pressable, Text, View } from 'react-native';
@@ -157,7 +158,19 @@ export default function DeviceScreen() {
       )}
       {source.family === 'ir-nec' && saved && irRemote && (
         <>
-          <SectionTitle>{t('Lumière')}</SectionTitle>
+          {toggleOnly ? (
+            <SectionTitle>{t('Lumière')}</SectionTitle>
+          ) : (
+            // Touches ON et OFF séparées : deux petits boutons qu'on peut marteler sans risque (Guillaume, 2026-12-08 :
+            // le gros bouton alterne, donc un appui sur deux rallume si le ruban a raté le précédent).
+            <View style={[styles.row, { alignItems: 'flex-end' }]}>
+              <View style={{ flex: 1 }}>
+                <SectionTitle>{t('Lumière')}</SectionTitle>
+              </View>
+              <SmallPower label={t('Allumer')} onPress={() => setPower(saved, true).catch((e: Error) => setError(e.message))} />
+              <SmallPower label={t('Éteindre')} onPress={() => setPower(saved, false).catch((e: Error) => setError(e.message))} />
+            </View>
+          )}
           <IrControls target={saved} />
         </>
       )}
@@ -180,5 +193,34 @@ export default function DeviceScreen() {
       )}
       {saved && <DeviceOptions device={saved} visible={options} onClose={() => setOptions(false)} onForgotten={() => router.back()} />}
     </Screen>
+  );
+}
+
+/**
+ * Petit bouton discret « Allumer » / « Éteindre » : envoie toujours la même touche, quel que soit l'état retenu.
+ * Petite vibration à chaque toucher, comme le gros bouton rond : on sent qu'on a bien appuyé.
+ */
+function SmallPower({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={() => {
+        void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+        onPress();
+      }}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={6}
+      style={({ pressed }) => ({
+        paddingHorizontal: space.md,
+        minHeight: 30,
+        justifyContent: 'center',
+        borderRadius: radius.pill,
+        borderWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: pressed ? colors.surfaceHigh : colors.surface,
+      })}
+    >
+      <Text style={[styles.muted, { color: colors.text, fontWeight: '600' }]}>{label}</Text>
+    </Pressable>
   );
 }

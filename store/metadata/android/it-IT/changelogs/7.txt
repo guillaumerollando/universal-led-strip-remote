@@ -1,0 +1,3 @@
+Luci con telecomando, più affidabili:
+• Accensione, spegnimento e colori vengono inviati più volte
+• Piccoli pulsanti Accendi / Spegni nella pagina della luce, da toccare tutte le volte che serve

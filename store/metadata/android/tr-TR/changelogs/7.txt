@@ -1,0 +1,3 @@
+Kumandalı ışıklar, daha güvenilir:
+• Açma, kapama ve renkler birkaç kez gönderilir
+• Işığın sayfasında küçük Aç / Kapat düğmeleri, gerektiği kadar dokunun

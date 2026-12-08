@@ -68,9 +68,26 @@ export function fitsAndroid(pattern: readonly number[]): boolean {
   return pattern.length % 2 === 1 && pattern.every((d) => d > 0) && patternDuration(pattern) < ANDROID_MAX_US;
 }
 
-/** Un appui sur une touche, en UN appel : la trame puis la queue (« touche maintenue » ×2), comme une vraie télécommande. */
-export function pressPattern(address: readonly [number, number], command: number): number[] {
-  return withTail(necPattern(address, command));
+/**
+ * Un appui sur une touche, en UN appel : la trame (répétée `times` fois, à 108 ms d'écart) puis la queue
+ * (« touche maintenue » ×2), comme une vraie télécommande.
+ */
+export function pressPattern(address: readonly [number, number], command: number, times = 1): number[] {
+  const frame = necPattern(address, command);
+  const pattern: number[] = [...frame];
+  for (let i = 1; i < times; i++) pattern.push(Math.max(FRAME_US - patternDuration(frame), 10000), ...frame);
+  return withTail(pattern);
+}
+
+/**
+ * Combien de fois envoyer une touche. Retour de Guillaume (2026-12-08) : allumer / éteindre est capricieux, il faut
+ * souvent s'y reprendre. On répète donc les touches qu'on peut recevoir deux fois sans changer le résultat (allumer,
+ * éteindre, une couleur). Jamais la touche unique marche/arrêt (elle rallumerait), ni plus / moins fort, plus / moins
+ * vite, rouge + … (chaque répétition ferait un cran de plus), ni les effets (certains contrôleurs changent de vitesse
+ * quand on rappuie).
+ */
+export function pressRepeats(kind: IrKeyKind): number {
+  return kind === 'power-on' || kind === 'power-off' || kind === 'color' ? 3 : 1;
 }
 
 /** Une rafale de codes en UN appel (au plus 15 pour rester sous 2 s), terminée par la queue protectrice. */

@@ -1,0 +1,3 @@
+Remote-controlled lights, more reliable:
+• On, off and colors are sent several times
+• Small On / Off buttons on the light's page, tap them as often as you need

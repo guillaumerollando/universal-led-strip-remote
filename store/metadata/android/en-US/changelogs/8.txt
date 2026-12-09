@@ -1,3 +1,5 @@
+New: MohuanLED and Govee controllers over Bluetooth
+
 Clearer:
 • No more links to the maker's app: this app controls your lights itself
 • Light not found or not supported yet? Write to us in one tap and we'll add it

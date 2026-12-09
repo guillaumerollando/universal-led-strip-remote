@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hueBleColor, rgbToXy, sp110eColor, sp110ePower, trionesColor, trionesEffect, trionesPower, zenggeHsv, zenggeWrap } from '../protocols/ble';
+import { goveeBleBrightness, goveeBleColor, goveeBleModel, goveeBlePower, MOHUAN_EFFECTS, mohuanColor, mohuanEffect, mohuanPower, hueBleColor, rgbToXy, sp110eColor, sp110ePower, trionesColor, trionesEffect, trionesPower, zenggeHsv, zenggeWrap } from '../protocols/ble';
 import { MH_QUERY, mhColor, mhEffect, mhPower, parseMhState } from '../protocols/magicHome';
 import { LIFX_TYPE, lifxColor, lifxFrame, lifxLabel, lifxPower, parseLifx, parseYeelight, yeelightColor, yeelightOk, yeelightPower } from '../protocols/udp';
 import {
@@ -131,5 +131,35 @@ describe('Wi-Fi HTTP / UDP', () => {
     const parsed = parseLifx(reply)!;
     expect(parsed.type).toBe(25);
     expect(lifxLabel(parsed.payload)).toBe('Bureau');
+  });
+});
+
+describe('Bluetooth : MohuanLED et Govee (trames des projets communautaires)', () => {
+  const hex = (b: number[]): string => b.map((x) => x.toString(16).padStart(2, '0')).join(' ');
+
+  it('MohuanLED : marche, arrêt, couleur, effet', () => {
+    expect(hex(mohuanPower(false))).toBe('69 96 02 01 00');
+    expect(hex(mohuanPower(true))).toBe('69 96 02 01 01');
+    expect(hex(mohuanColor({ r: 255, g: 0, b: 0 }))).toBe('69 96 05 02 ff 00 00');
+    expect(hex(mohuanEffect(0x0b, 100))).toBe('69 96 03 03 0b 01');
+    expect(hex(mohuanEffect(0x0b, 0))).toBe('69 96 03 03 0b 0a');
+    expect(MOHUAN_EFFECTS.map((e) => e.code)).toEqual([0x0b, 0x01, 0x03, 0x07, 0x08, 0x09, 0x0c, 0x13, 0x14]);
+  });
+
+  it('Govee : trames de 20 octets terminées par le XOR', () => {
+    expect(hex(goveeBlePower(true))).toBe('33 01 01' + ' 00'.repeat(16) + ' 33');
+    expect(hex(goveeBlePower(false))).toBe('33 01 00' + ' 00'.repeat(16) + ' 32');
+    expect(hex(goveeBleBrightness('H6001', 100))).toBe('33 04 ff' + ' 00'.repeat(16) + ' c8');
+    expect(goveeBleBrightness('H613B', 100)[2]).toBe(100);
+  });
+
+  it('Govee : le mode couleur suit le modèle lu dans le nom', () => {
+    expect(goveeBleModel('ihoment_H6199_A1B2')).toBe('H6199');
+    expect(goveeBleModel('Govee_H613b_1234')).toBe('H613B');
+    expect(hex(goveeBleColor('H6001', { r: 255, g: 0, b: 0 })).endsWith(' cb')).toBe(true);
+    expect(goveeBleColor('H6001', { r: 255, g: 0, b: 0 }).slice(0, 6)).toEqual([0x33, 0x05, 0x02, 0xff, 0, 0]);
+    expect(hex(goveeBleColor('H613B', { r: 255, g: 0, b: 0 })).endsWith(' c4')).toBe(true);
+    expect(hex(goveeBleColor('H6199', { r: 255, g: 0, b: 0 })).endsWith(' 5d')).toBe(true);
+    expect(goveeBleColor('H6199', { r: 1, g: 2, b: 3 })).toHaveLength(20);
   });
 });

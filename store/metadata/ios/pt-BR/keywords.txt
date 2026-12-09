@@ -1,0 +1,1 @@
+fita,controle,elk-bledom,bledom,hue,wled,govee,yeelight,lifx,lâmpada,neon,rgb,luzes,tasmota

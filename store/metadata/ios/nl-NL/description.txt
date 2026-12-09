@@ -1,0 +1,22 @@
+Eén app om ze allemaal te regeren. Geen aparte app meer voor elke ledstrip: bedien je strips en slimme lampen via Bluetooth en wifi, vanuit één simpele app.
+
+Geen reclame. Geen account. Open source.
+
+Werkt het met jouw strip?
+Kijk welke app je nu gebruikt:
+• Bluetooth: duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
+• Wi-Fi: Philips Hue, WLED, Govee (LAN-bediening aan), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
+• Niet met Smart Life of Tuya Smart: de fabrikant vergrendelt ze, geen andere app kan ze bedienen.
+Mist er een model? Schrijf ons vanuit de app: we voegen het toe.
+De app zoekt om je heen: tik op een lamp om hem toe te voegen.
+
+Kleuren, wit en sferen
+Elke kleur, wit van warm tot koel, helderheid met één veeg. Kant-en-klare sferen (Kerst, Halloween, Noorderlicht, Oceaan…), of maak je eigen sferen door je strip led voor led te beschilderen.
+
+Kamers
+Zet een hele kamer aan met één gebaar, of kies de sfeer met één tik.
+
+Niets verlaat je telefoon
+Geen reclame, geen aankopen, geen registratie. Werkt zonder internet.
+
+Universal LED Strip Remote is een onafhankelijke app, niet verbonden met de makers van deze lampen.

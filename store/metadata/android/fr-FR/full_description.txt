@@ -2,10 +2,13 @@ Une appli pour les gouverner tous. Fini une appli différente pour chaque ruban 
 
 Sans pub. Sans compte. Open source.
 
-💡 Toutes tes lumières, une seule appli
-• Bluetooth : la plupart des contrôleurs bon marché (ELK-BLEDOM, MELK…)
-• Wi-Fi : Philips Hue, Yeelight, LIFX, WLED, Govee, Shelly, Tasmota, Magic Home, Nanoleaf…
-• Infrarouge : ton téléphone devient la télécommande et trouve tout seul les bons codes
+💡 Ça marche avec ton ruban ?
+Regarde l'appli que tu utilises aujourd'hui :
+• Bluetooth : duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
+• Wi-Fi : Philips Hue, WLED, Govee (contrôle LAN activé), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
+• Infrarouge : la plupart des rubans vendus avec une petite télécommande, si ton téléphone a un émetteur infrarouge
+• Pas avec Smart Life ni Tuya Smart : leur fabricant les verrouille, aucune autre appli ne peut les piloter.
+Un modèle qui manque ? Écris-nous depuis l'appli : on l'ajoute.
 L'appli cherche autour de toi : touche une lumière pour l'ajouter.
 
 📶 Lumière Wi-Fi neuve ? Prête en quelques secondes
@@ -19,7 +22,5 @@ Allume une pièce entière d'un geste, ou mets-la en ambiance depuis l'écran d'
 
 🔒 Rien ne quitte ton téléphone
 Pas de pub, pas d'achat, pas d'inscription. L'appli marche sans internet.
-
-Tuya / Smart Life : ces appareils sont verrouillés par leur fabricant. L'appli les reconnaît et t'explique quoi faire.
 
 Télécommande Ruban LED est une appli indépendante, sans lien avec les fabricants de ces lumières.

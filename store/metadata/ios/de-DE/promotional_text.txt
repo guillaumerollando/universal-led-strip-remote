@@ -1,0 +1,1 @@
+Eine App für all deine LED-Streifen und smarten Lampen, per Bluetooth und WLAN. Ohne Werbung, ohne Konto, Open Source.

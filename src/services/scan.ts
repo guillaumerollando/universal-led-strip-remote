@@ -50,9 +50,9 @@ export function foundDevice(key: string): DetectedDevice | undefined {
 }
 
 /** Développement seulement (`ledstrip://dev-seed?scan=1`) : affiche des résultats de recherche de démonstration. */
-export function showDemoScan(found: DetectedDevice[]): void {
+export function showDemoScan(found: DetectedDevice[], waiting: WaitingLight[] = []): void {
   if (!__DEV__) return;
-  set({ scanning: false, found, waiting: [], warnings: [], demo: true });
+  set({ scanning: false, found, waiting, warnings: [], demo: true });
 }
 
 /** Ajoute ou remplace des appareils dans la liste (lampes d'un pont Hue autorisé, Nanoleaf avec son jeton). */

@@ -1,0 +1,22 @@
+Une appli pour les gouverner tous. Fini une appli différente pour chaque ruban LED : pilote tes rubans et tes ampoules en Bluetooth et en Wi-Fi, depuis une seule appli simple.
+
+Sans pub. Sans compte. Open source.
+
+Ça marche avec ton ruban ?
+Regarde l'appli que tu utilises aujourd'hui :
+• Bluetooth : duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
+• Wi-Fi : Philips Hue, WLED, Govee (contrôle LAN activé), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
+• Pas avec Smart Life ni Tuya Smart : leur fabricant les verrouille, aucune autre appli ne peut les piloter.
+Un modèle qui manque ? Écris-nous depuis l'appli : on l'ajoute.
+L'appli cherche autour de toi : touche une lumière pour l'ajouter.
+
+Couleurs, blancs et ambiances
+Toutes les couleurs, du blanc chaud au blanc froid, la luminosité d'un glissement de doigt. Des ambiances prêtes à l'emploi (Noël, Halloween, Aurore, Océan…), ou crée les tiennes en peignant ton ruban LED par LED.
+
+Pièces
+Allume une pièce entière d'un geste, ou mets-la en ambiance.
+
+Rien ne quitte ton téléphone
+Pas de pub, pas d'achat, pas d'inscription. L'appli marche sans internet.
+
+Universal LED Strip Remote est une appli indépendante, sans lien avec les fabricants de ces lumières.

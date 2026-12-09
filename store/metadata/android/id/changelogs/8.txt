@@ -1,3 +1,5 @@
+Baru: pengontrol MohuanLED dan Govee lewat Bluetooth
+
 Lebih jelas:
 • Tidak ada lagi tautan ke aplikasi pabrikan: aplikasi ini mengontrol lampumu sendiri
 • Lampu tidak ditemukan atau belum didukung? Tulis ke kami dengan satu ketukan, kami tambahkan

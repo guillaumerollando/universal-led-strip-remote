@@ -1,0 +1,1 @@
+tira,mando,elk-bledom,bledom,hue,wled,govee,yeelight,lifx,bombilla,neón,rgb,luces,tasmota

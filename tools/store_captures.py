@@ -22,13 +22,13 @@ FONT = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
 
 # (capture brute, couleur de la lueur, accroche par langue : « texte|mot mis en valeur »)
 SHOTS = [
-    ("01-accueil", (255, 0, 160), {"fr-FR": "Tous tes rubans LED,|une seule appli", "en-US": "Every LED strip,|one app", "ru-RU": "Все LED-ленты|в одном приложении"}),
-    ("06-wifi-attente", (0, 190, 255), {"fr-FR": "Lumière Wi-Fi neuve ?|Elle la trouve", "en-US": "New Wi-Fi light?|It finds it", "ru-RU": "Новая Wi-Fi лампа?|Приложение найдёт её"}),
-    ("07-wifi-config", (76, 224, 122), {"fr-FR": "Ton Wi-Fi en un scan|de QR code", "en-US": "Your Wi-Fi in one|QR code scan", "ru-RU": "Wi-Fi одним|сканом QR-кода"}),
-    ("05-recherche", (0, 190, 255), {"fr-FR": "Elle trouve tes lumières|toute seule", "en-US": "Finds your lights|on its own", "ru-RU": "Сама находит|твои лампы"}),
-    ("02-ambiances", (140, 60, 255), {"fr-FR": "Des ambiances|qui s'animent", "en-US": "Moods that|come alive", "ru-RU": "Атмосферы,|которые оживают"}),
-    ("03-creer", (255, 120, 0), {"fr-FR": "Peins ton ruban|LED par LED", "en-US": "Paint your strip|LED by LED", "ru-RU": "Рисуй ленту|по одному светодиоду"}),
-    ("04-blancs", (255, 200, 120), {"fr-FR": "Du blanc chaud|au blanc froid", "en-US": "Warm white|to cool white", "ru-RU": "От тёплого белого|до холодного"}),
+    ("01-accueil", (255, 0, 160), {"fr-FR": "Tous tes rubans LED,|une seule appli", "en-US": "Every LED strip,|one app", "ru-RU": "Все LED-ленты|в одном приложении", "es-ES": "Todas tus tiras LED,|una sola app", "de-DE": "Alle LED-Streifen,|eine App", "it-IT": "Tutte le strisce LED,|una sola app", "nl-NL": "Al je ledstrips,|één app", "pt-BR": "Todas as fitas LED|em um só app"}),
+    ("06-wifi-attente", (0, 190, 255), {"fr-FR": "Lumière Wi-Fi neuve ?|Elle la trouve", "en-US": "New Wi-Fi light?|It finds it", "ru-RU": "Новая Wi-Fi лампа?|Приложение найдёт её", "es-ES": "¿Luz Wi-Fi nueva?|La app la encuentra", "de-DE": "Neues WLAN-Licht?|Die App findet es", "it-IT": "Nuova luce Wi-Fi?|L'app la trova", "nl-NL": "Nieuwe wifi-lamp?|De app vindt hem", "pt-BR": "Luz Wi-Fi nova?|O app encontra"}),
+    ("07-wifi-config", (76, 224, 122), {"fr-FR": "Ton Wi-Fi en un scan|de QR code", "en-US": "Your Wi-Fi in one|QR code scan", "ru-RU": "Wi-Fi одним|сканом QR-кода", "es-ES": "Tu Wi-Fi con un escaneo|de código QR", "de-DE": "Dein WLAN per|QR-Code-Scan", "it-IT": "Il tuo Wi-Fi con una|scansione QR", "nl-NL": "Je wifi met één|scan van een QR-code", "pt-BR": "Seu Wi-Fi em uma|leitura de QR code"}),
+    ("05-recherche", (0, 190, 255), {"fr-FR": "Elle trouve tes lumières|toute seule", "en-US": "Finds your lights|on its own", "ru-RU": "Сама находит|твои лампы", "es-ES": "Encuentra tus luces|por sí sola", "de-DE": "Findet deine Lichter|ganz von selbst", "it-IT": "Trova le tue luci|da sola", "nl-NL": "Vindt je lampen|helemaal zelf", "pt-BR": "Encontra suas luzes|sozinho"}),
+    ("02-ambiances", (140, 60, 255), {"fr-FR": "Des ambiances|qui s'animent", "en-US": "Moods that|come alive", "ru-RU": "Атмосферы,|которые оживают", "es-ES": "Ambientes|que cobran vida", "de-DE": "Stimmungen,|die lebendig werden", "it-IT": "Atmosfere|che prendono vita", "nl-NL": "Sferen|die tot leven komen", "pt-BR": "Ambientes|que ganham vida"}),
+    ("03-creer", (255, 120, 0), {"fr-FR": "Peins ton ruban|LED par LED", "en-US": "Paint your strip|LED by LED", "ru-RU": "Рисуй ленту|по одному светодиоду", "es-ES": "Pinta tu tira|LED a LED", "de-DE": "Mal deinen Streifen|LED für LED", "it-IT": "Dipingi la striscia|LED per LED", "nl-NL": "Schilder je strip|led voor led", "pt-BR": "Pinte sua fita|LED por LED"}),
+    ("04-blancs", (255, 200, 120), {"fr-FR": "Du blanc chaud|au blanc froid", "en-US": "Warm white|to cool white", "ru-RU": "От тёплого белого|до холодного", "es-ES": "Del blanco cálido|al blanco frío", "de-DE": "Von Warmweiß|bis Kaltweiß", "it-IT": "Dal bianco caldo|al bianco freddo", "nl-NL": "Van warm wit|tot koel wit", "pt-BR": "Do branco quente|ao branco frio"}),
 ]
 
 
@@ -93,6 +93,22 @@ HERO = {
     "fr-FR": {"title": "Une seule appli|pour toutes tes lumières", "kinds": ["Bluetooth", "Wi-Fi", "Infrarouge"], "free": "Sans pub · Sans compte · Open source"},
     "en-US": {"title": "One app|for all your lights", "kinds": ["Bluetooth", "Wi-Fi", "Infrared"], "free": "No ads · No account · Open source"},
     "ru-RU": {"title": "Одно приложение|для всех твоих ламп", "kinds": ["Bluetooth", "Wi-Fi", "ИК"], "free": "Без рекламы · Без аккаунта · Открытый код"},
+    "es-ES": {"title": "Una sola app|para todas tus luces", "kinds": ["Bluetooth", "Wi-Fi", "Infrarrojos"], "free": "Sin anuncios · Sin cuenta · Código abierto"},
+    "de-DE": {"title": "Eine App|für all deine Lichter", "kinds": ["Bluetooth", "WLAN", "Infrarot"], "free": "Ohne Werbung · Ohne Konto · Open Source"},
+    "it-IT": {"title": "Una sola app|per tutte le tue luci", "kinds": ["Bluetooth", "Wi-Fi", "Infrarossi"], "free": "Senza pubblicità · Senza account · Open source"},
+    "nl-NL": {"title": "Eén app|voor al je lampen", "kinds": ["Bluetooth", "Wifi", "Infrarood"], "free": "Geen advertenties · Geen account · Open source"},
+    "pt-BR": {"title": "Um só app|para todas as suas luzes", "kinds": ["Bluetooth", "Wi-Fi", "Infravermelho"], "free": "Sem anúncios · Sem conta · Código aberto"},
+}
+# Renvoi de l'astérisque du titre : les seules lumières qu'aucune appli tierce ne peut piloter (avis 1★ du 2026-12-07).
+EXCEPT = {
+    "fr-FR": "* sauf Smart Life / Tuya, verrouillées par leur fabricant",
+    "en-US": "* except Smart Life / Tuya, locked by their maker",
+    "ru-RU": "* кроме Smart Life / Tuya: их блокирует производитель",
+    "es-ES": "* salvo Smart Life / Tuya, bloqueadas por su fabricante",
+    "de-DE": "* außer Smart Life / Tuya, vom Hersteller gesperrt",
+    "it-IT": "* tranne Smart Life / Tuya, bloccate dal produttore",
+    "nl-NL": "* behalve Smart Life / Tuya, vergrendeld door de fabrikant",
+    "pt-BR": "* exceto Smart Life / Tuya, bloqueadas pelo fabricante",
 }
 BRANDS = "ELK-BLEDOM · Philips Hue · WLED · Govee · Tasmota · Yeelight · LIFX"
 KIND_COLORS = [(63, 201, 255), (76, 224, 122), (255, 90, 90)]
@@ -133,7 +149,7 @@ def hero(lang: str) -> Image.Image:
     img = Image.new("RGB", (W, H), NIGHT)
     draw = ImageDraw.Draw(img)
     first, second = copy["title"].split("|")
-    for text, y, color in ((first, 170, (245, 245, 247)), (second, 285, AMBER)):
+    for text, y, color in ((first, 170, (245, 245, 247)), (second + "*", 285, AMBER)):
         font = fit_font(draw, text, 104, W - 110)
         draw.text((W / 2, y), text, font=font, fill=color, anchor="mt")
 
@@ -163,6 +179,7 @@ def hero(lang: str) -> Image.Image:
     img.paste(strip, ((W - 360) // 2, 1610))
     draw = ImageDraw.Draw(img)
     draw.text((W / 2, 1690), copy["free"], font=fit_font(draw, copy["free"], 46, W - 120), fill=(245, 245, 247), anchor="mt")
+    draw.text((W / 2, 1810), EXCEPT[lang], font=fit_font(draw, EXCEPT[lang], 32, W - 140), fill=(150, 152, 165), anchor="mt")
     return img
 
 
@@ -185,13 +202,14 @@ def banner(lang: str) -> Image.Image:
 
 
 def main() -> None:
-    for lang in ("fr-FR", "en-US", "ru-RU"):
+    for lang in ("fr-FR", "en-US", "ru-RU", "es-ES", "de-DE", "it-IT", "nl-NL", "pt-BR"):
         (OUT / lang).mkdir(parents=True, exist_ok=True)
         for old in (OUT / lang).glob("0*.png"):
             old.unlink()
         hero(lang).save(OUT / lang / "01.png", optimize=True)
         for n, (name, glow, lines) in enumerate(SHOTS, start=2):
-            # Pas encore de captures brutes dans cette langue (russe) : l'interface reste celle des captures anglaises.
+            # Pas de captures brutes dans cette langue (russe) : l'interface reste celle des captures anglaises.
+            # Les autres langues ont les leurs (émulateur, `ledstrip://dev-seed`, 2026-12-08).
             raw = SRC / lang / f"{name}.png"
             if not raw.exists():
                 raw = SRC / "en-US" / f"{name}.png"

@@ -1,3 +1,5 @@
+Mới: bộ điều khiển MohuanLED và Govee qua Bluetooth
+
 Rõ ràng hơn:
 • Không còn chuyển sang ứng dụng của nhà sản xuất: ứng dụng tự điều khiển đèn của bạn
 • Không tìm thấy đèn hoặc chưa được hỗ trợ? Chạm một lần để viết cho chúng tôi, chúng tôi sẽ thêm

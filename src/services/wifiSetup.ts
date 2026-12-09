@@ -43,6 +43,13 @@ export async function scanWaitingLights(): Promise<WaitingLight[]> {
   return waitingLights(lastNetworks).filter((l) => now - (configured.get(l.ssid) ?? 0) > CONFIGURED_MS);
 }
 
+/** Développement seulement (`ledstrip://dev-seed?wifi=1`) : réseaux Wi-Fi de démonstration autour du téléphone. */
+export function showDemoNetworks(networks: WifiNetwork[]): WaitingLight[] {
+  if (!__DEV__) return [];
+  lastNetworks = networks;
+  return waitingLights(networks);
+}
+
 /** Les Wi-Fi de la maison à proposer, le réseau actuel du téléphone en premier. */
 export function homeChoices(): { networks: WifiNetwork[]; current: string | null } {
   const current = native?.wifiCurrentSsid?.() ?? null;

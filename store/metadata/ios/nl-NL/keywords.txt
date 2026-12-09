@@ -1,0 +1,1 @@
+ledstrip,afstandsbediening,elk-bledom,bledom,hue,wled,govee,yeelight,lifx,lamp,neon,rgb,tasmota

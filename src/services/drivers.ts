@@ -26,6 +26,16 @@ import {
   zenggeWrap,
   HUE_BLE_WHITE,
   hueBleWhite,
+  GOVEE_BLE,
+  goveeBleBrightness,
+  goveeBleColor,
+  goveeBleModel,
+  goveeBlePower,
+  MOHUAN,
+  MOHUAN_EFFECTS,
+  mohuanColor,
+  mohuanEffect,
+  mohuanPower,
 } from '../core/protocols/ble';
 import { MAGIC_HOME_TCP_PORT, MH_QUERY, mhColor, mhEffect, mhNineBytes, mhPower, parseMhState } from '../core/protocols/magicHome';
 import { BUILTIN_AMBIANCES } from '../core/ambiances';
@@ -183,6 +193,26 @@ const zenggeBle: Driver = {
     const e = currentEffect(t, [...LEDNET_PRESETS, ...LEDNET_CATALOG]);
     if (e) await zengge(t, mhEffect(e.code, p));
   },
+};
+
+// MohuanLED et Govee en Bluetooth : protocoles communautaires, à confirmer sur un vrai ruban.
+const mohuan: Driver = {
+  power: (t, on) => sendBle(t.address, MOHUAN, mohuanPower(on)),
+  color: (t, rgb) => sendBle(t.address, MOHUAN, mohuanColor(keepLevel(t, rgb))),
+  brightness: (t, p) => sendBle(t.address, MOHUAN, mohuanColor(dimmed(t, p))),
+  brightnessIsColor: true,
+  effects: () => MOHUAN_EFFECTS,
+  effect: (t, e, s) => sendBle(t.address, MOHUAN, mohuanEffect(e.code, s)),
+  speed: async (t, p) => {
+    const e = currentEffect(t, MOHUAN_EFFECTS);
+    if (e) await sendBle(t.address, MOHUAN, mohuanEffect(e.code, p));
+  },
+};
+
+const goveeBle: Driver = {
+  power: (t, on) => sendBle(t.address, GOVEE_BLE, goveeBlePower(on)),
+  color: (t, rgb) => sendBle(t.address, GOVEE_BLE, goveeBleColor(goveeBleModel(t.rawName), rgb)),
+  brightness: (t, p) => sendBle(t.address, GOVEE_BLE, goveeBleBrightness(goveeBleModel(t.rawName), p)),
 };
 
 const sp110e: Driver = {
@@ -426,6 +456,8 @@ const DRIVERS: Partial<Record<FamilyId, Driver>> = {
   triones,
   'zengge-ble': zenggeBle,
   sp110e,
+  mohuan,
+  govee: goveeBle,
   'hue-ble': hueBle,
   'magichome-wifi': magicHome,
   'govee-lan': goveeLan,

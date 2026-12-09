@@ -1,0 +1,22 @@
+Eine App, sie zu knechten. Schluss mit einer anderen App für jeden LED-Streifen: Steuere deine Streifen und smarten Lampen per Bluetooth und WLAN, mit einer einzigen, einfachen App.
+
+Ohne Werbung. Ohne Konto. Open Source.
+
+Klappt es mit deinem Streifen?
+Schau, welche App du heute nutzt:
+• Bluetooth: duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
+• WLAN: Philips Hue, WLED, Govee (LAN-Steuerung an), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
+• Nicht mit Smart Life oder Tuya Smart: Der Hersteller sperrt sie, keine andere App kann sie steuern.
+Fehlt ein Modell? Schreib uns aus der App: Wir fügen es hinzu.
+Die App sucht in deiner Umgebung: Tippe auf eine Lampe, um sie hinzuzufügen.
+
+Farben, Weißtöne und Stimmungen
+Jede Farbe, Weiß von warm bis kalt, die Helligkeit per Wisch. Fertige Stimmungen (Weihnachten, Halloween, Polarlicht, Ozean…), oder erstelle eigene, indem du deinen Streifen LED für LED bemalst.
+
+Räume
+Schalte einen ganzen Raum mit einer Geste ein oder wähle seine Stimmung mit einem Tippen.
+
+Nichts verlässt dein Handy
+Keine Werbung, keine Käufe, keine Anmeldung. Funktioniert ohne Internet.
+
+Universal LED Strip Remote ist eine unabhängige App und steht in keiner Verbindung zu den Herstellern dieser Lampen.

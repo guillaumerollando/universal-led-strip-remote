@@ -1,0 +1,22 @@
+Um app para a todos governar. Chega de um app diferente para cada fita LED: controle suas fitas e lâmpadas inteligentes por Bluetooth e Wi-Fi, em um só app simples.
+
+Sem anúncios. Sem conta. Código aberto.
+
+Funciona com a sua fita?
+Veja o app que você usa hoje:
+• Bluetooth: duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
+• Wi-Fi: Philips Hue, WLED, Govee (controle LAN ativado), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
+• Não com Smart Life nem Tuya Smart: o fabricante os bloqueia, nenhum outro app consegue controlá-los.
+Falta um modelo? Escreva para nós pelo app: a gente adiciona.
+O app procura ao seu redor: toque em uma luz para adicioná-la.
+
+Cores, brancos e ambientes
+Todas as cores, branco do quente ao frio, brilho com um deslizar de dedo. Ambientes prontos para usar (Natal, Halloween, Aurora, Oceano…), ou crie os seus pintando sua fita LED por LED.
+
+Cômodos
+Acenda um cômodo inteiro com um gesto, ou escolha o ambiente com um toque.
+
+Nada sai do seu celular
+Sem anúncios, sem compras, sem cadastro. Funciona sem internet.
+
+O Universal LED Strip Remote é um app independente, sem ligação com os fabricantes dessas luzes.

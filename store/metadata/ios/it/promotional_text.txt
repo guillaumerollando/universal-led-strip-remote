@@ -1,0 +1,1 @@
+Un’unica app per tutte le tue strisce LED e lampadine, via Bluetooth e Wi-Fi. Senza pubblicità, senza account, open source.

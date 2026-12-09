@@ -4,7 +4,9 @@ import { Text, View } from 'react-native';
 
 import { lang } from '../i18n';
 import { showDemoScan } from '../services/scan';
-import { addRoom, getRooms, saveDevice } from '../services/store';
+import { showDemoNetworks } from '../services/wifiSetup';
+import { addRoom, getRooms, rememberState, saveDevice } from '../services/store';
+import { CREATION_EFFECT_ID } from '../core/protocols/openbeken';
 import { DEFAULTS, encodeCreation, toFullStrip } from '../core/creations';
 import { rainbow } from '../core/motifTools';
 import { kelvinToRgb } from '../core/white';
@@ -12,25 +14,32 @@ import { styles } from '../ui/kit';
 
 /** Noms de démonstration (données de l'utilisateur, pas des textes de l'interface : pas de `t()`). */
 const NAMES = {
-  fr: { salon: 'Salon', chambre: 'Chambre', neon: 'Néon canapé', tv: 'Derrière la télé', ir: 'Néon 220 V', tuya: 'Ruban Wi-Fi', lit: 'Tête de lit', bureau: 'Bureau', wall: 'Néon mural', lamp: 'Lampe de chevet' },
-  en: { salon: 'Living room', chambre: 'Bedroom', neon: 'Sofa neon', tv: 'Behind the TV', ir: 'Ceiling strip', tuya: 'Wi-Fi strip', lit: 'Headboard', bureau: 'Desk', wall: 'Wall neon', lamp: 'Bedside lamp' },
+  fr: { salon: 'Salon', chambre: 'Chambre', neon: 'Néon canapé', tv: 'Derrière la télé', ir: 'Néon 220 V', tuya: 'Ruban Wi-Fi', lit: 'Tête de lit', bureau: 'Bureau', wall: 'Néon mural', lamp: 'Lampe de chevet', coin: 'Coin', box: 'Ma-Box', voisin: 'Voisin', invites: 'Wi-Fi-Invités' },
+  en: { salon: 'Living room', chambre: 'Bedroom', neon: 'Sofa neon', tv: 'Behind the TV', ir: 'Ceiling strip', tuya: 'Wi-Fi strip', lit: 'Headboard', bureau: 'Desk', wall: 'Wall neon', lamp: 'Bedside lamp', coin: 'Corner', box: 'Home', voisin: 'Neighbor', invites: 'Guest-WiFi' },
+  es: { salon: 'Salón', chambre: 'Dormitorio', neon: 'Neón del sofá', tv: 'Detrás de la tele', ir: 'Neón 220 V', tuya: 'Tira Wi-Fi', lit: 'Cabecero', bureau: 'Escritorio', wall: 'Neón de pared', lamp: 'Lámpara de noche', coin: 'Rincón', box: 'MiCasa', voisin: 'Vecino', invites: 'Invitados' },
+  de: { salon: 'Wohnzimmer', chambre: 'Schlafzimmer', neon: 'Sofa-Neon', tv: 'Hinter dem TV', ir: 'Neon 230 V', tuya: 'WLAN-Streifen', lit: 'Kopfteil', bureau: 'Schreibtisch', wall: 'Wand-Neon', lamp: 'Nachttischlampe', coin: 'Ecke', box: 'Zuhause', voisin: 'Nachbar', invites: 'Gäste-WLAN' },
+  it: { salon: 'Soggiorno', chambre: 'Camera', neon: 'Neon divano', tv: 'Dietro la TV', ir: 'Neon 220 V', tuya: 'Striscia Wi-Fi', lit: 'Testiera', bureau: 'Scrivania', wall: 'Neon a parete', lamp: 'Lampada da comodino', coin: 'Angolo', box: 'Casa', voisin: 'Vicino', invites: 'Ospiti' },
+  nl: { salon: 'Woonkamer', chambre: 'Slaapkamer', neon: 'Bankneon', tv: 'Achter de tv', ir: 'Neon 230 V', tuya: 'Wifi-strip', lit: 'Hoofdeinde', bureau: 'Bureau', wall: 'Wandneon', lamp: 'Nachtlampje', coin: 'Hoek', box: 'Thuis', voisin: 'Buren', invites: 'Gasten' },
+  pt: { salon: 'Sala', chambre: 'Quarto', neon: 'Neon do sofá', tv: 'Atrás da TV', ir: 'Neon 220 V', tuya: 'Fita Wi-Fi', lit: 'Cabeceira', bureau: 'Escrivaninha', wall: 'Neon de parede', lamp: 'Abajur', coin: 'Canto', box: 'MinhaCasa', voisin: 'Vizinho', invites: 'Visitantes' },
 };
 
 /**
  * Développement seulement : remplit l'appli de pièces et de rubans de démonstration (allumés, en couleur),
  * pour vérifier l'interface sur l'émulateur, qui n'a ni Bluetooth ni infrarouge, et faire les captures du store.
  * `ledstrip://dev-seed` ; `ledstrip://dev-seed?scan=1` ouvre aussi la recherche avec des résultats de démonstration.
- * Noms en français si le téléphone est en français, en anglais sinon.
+ * `ledstrip://dev-seed?creation=1` ouvre « Créer mon ambiance » sur la création dessinée du néon mural.
+ * `ledstrip://dev-seed?wifi=1` : une lumière Wi-Fi neuve qui attend le Wi-Fi de la maison, et des réseaux autour.
+ * Noms dans la langue de l'appli (fr, en, es, de, it, nl, pt), en anglais sinon.
  */
 export default function DevSeed() {
-  const { scan } = useLocalSearchParams<{ scan?: string }>();
+  const { scan, wifi, creation } = useLocalSearchParams<{ scan?: string; wifi?: string; creation?: string }>();
   useEffect(() => {
     if (!__DEV__) {
       router.replace('/');
       return;
     }
     void (async () => {
-      const n = lang === 'fr' ? NAMES.fr : NAMES.en;
+      const n = lang in NAMES ? NAMES[lang as keyof typeof NAMES] : NAMES.en;
       const salon = getRooms().find((r) => r.name === n.salon) ?? (await addRoom(n.salon));
       const chambre = getRooms().find((r) => r.name === n.chambre) ?? (await addRoom(n.chambre));
       const now = Date.now();
@@ -44,6 +53,30 @@ export default function DevSeed() {
       await saveDevice({ key: 'demo:pixels', name: n.wall, family: 'openbeken', transport: 'wifi', rawName: 'obkDEMO', address: '10.0.2.98', roomId: salon.id, meta: { pixels: '84', length: '84', creation: encodeCreation(drawing) }, state: { on: true, brightness: 100, effect: 'obk-amb:aurora' }, addedAt: now + 6 });
       await saveDevice({ key: 'demo:lamp', name: n.lamp, family: 'hue', transport: 'wifi', rawName: n.lamp, address: '10.0.2.97', roomId: chambre.id, meta: { user: 'demo', light: '1', product: 'Hue color lamp', color: '1', ct: '1' }, state: { on: true, brightness: 75, kelvin: 2700, rgb: kelvinToRgb(2700) }, addedAt: now + 7 });
       await saveDevice({ key: 'demo:tuya', name: n.tuya, family: 'tuya', transport: 'wifi', rawName: 'Appareil Tuya', address: '192.168.1.78', addedAt: now + 5 });
+      if (creation) {
+        // Le néon mural joue la création dessinée : « Créer mon ambiance » s'ouvre dessus.
+        await rememberState('demo:pixels', { effect: CREATION_EFFECT_ID, on: true });
+        router.replace('/');
+        router.push('/motif/demo:pixels');
+        return;
+      }
+      if (wifi) {
+        // Lumière OpenBeken sortie d'usine (son petit réseau) et un ruban déjà ajouté, loin.
+        await saveDevice({ key: 'ble:demo:coin', name: n.coin, family: 'elk-bledom', transport: 'ble', rawName: 'MELK-OA21   92', address: 'demo5', roomId: chambre.id, state: { on: false, rgb: { r: 255, g: 0, b: 140 } }, addedAt: now + 8 });
+        const waiting = showDemoNetworks([
+          { ssid: 'OpenBK7231N_1A2B3C4D', frequency: 2437, level: -42, secure: false },
+          { ssid: n.box, frequency: 2412, level: -50, secure: true },
+          { ssid: `${n.box}-5G`, frequency: 5180, level: -48, secure: true },
+          { ssid: n.voisin, frequency: 2462, level: -71, secure: true },
+          { ssid: n.invites, frequency: 2412, level: -55, secure: true },
+          { ssid: 'Studio', frequency: 2437, level: -78, secure: true },
+          { ssid: `${n.voisin}-2`, frequency: 2462, level: -82, secure: true },
+        ]);
+        showDemoScan([{ key: 'ble:demo:coin', family: 'elk-bledom', confidence: 'sure', transport: 'ble', rawName: 'MELK-OA21   92', address: 'demo5', rssi: -88 }], waiting);
+        router.replace('/');
+        router.push('/add');
+        return;
+      }
       if (scan) {
         showDemoScan([
           { key: 'ble:BE:16:F8:22:0A:31', family: 'elk-bledom', confidence: 'sure', transport: 'ble', rawName: 'ELK-BLEDOM', address: 'BE:16:F8:22:0A:31', rssi: -58 },
@@ -60,8 +93,8 @@ export default function DevSeed() {
         return;
       }
       router.replace('/');
-    })();
-  }, [scan]);
+    })().catch((e: unknown) => console.warn('dev-seed', e));
+  }, [scan, wifi, creation]);
   return (
     <View style={[styles.screen, { alignItems: 'center', justifyContent: 'center' }]}>
       <Text style={styles.text}>Démo…</Text>

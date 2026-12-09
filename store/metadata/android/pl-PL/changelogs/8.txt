@@ -1,3 +1,5 @@
+Nowość: sterowniki MohuanLED i Govee przez Bluetooth
+
 Czytelniej:
 • Koniec z odsyłaniem do aplikacji producenta: aplikacja sama steruje światłami
 • Nie znaleziono światła lub nie jest jeszcze obsługiwane? Napisz do nas jednym dotknięciem, dodamy je

@@ -2,10 +2,13 @@ Una app para gobernarlos a todos. Se acabó tener una app distinta para cada tir
 
 Sin anuncios. Sin cuenta. Código abierto.
 
-💡 Toda tu iluminación, una sola app
-• Bluetooth: la mayoría de los controladores baratos (ELK-BLEDOM, MELK…)
-• Wi-Fi: Philips Hue, Yeelight, LIFX, WLED, Govee, Shelly, Tasmota, Magic Home, Nanoleaf…
-• Infrarrojos: tu móvil se convierte en el mando y encuentra solo los códigos correctos
+💡 ¿Funciona con tu tira?
+Mira la app que usas hoy:
+• Bluetooth: duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
+• Wi-Fi: Philips Hue, WLED, Govee (control LAN activado), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
+• Infrarrojos: la mayoría de las tiras vendidas con un pequeño mando, si tu móvil tiene emisor de infrarrojos
+• No con Smart Life ni Tuya Smart: su fabricante los bloquea, ninguna otra app puede controlarlos.
+¿Falta un modelo? Escríbenos desde la app: lo añadimos.
 La app busca a tu alrededor: toca una luz para añadirla.
 
 📶 ¿Una luz Wi-Fi nueva? Lista en segundos
@@ -19,7 +22,5 @@ Enciende una habitación entera con un gesto, o ponle ambiente desde la pantalla
 
 🔒 Nada sale de tu móvil
 Sin anuncios, sin compras, sin registro. Funciona sin internet.
-
-Tuya / Smart Life: estos dispositivos están bloqueados por su fabricante. La app los reconoce y te explica qué hacer.
 
 Control Remoto para Tiras LED es una app independiente, sin relación con los fabricantes de estas luces.

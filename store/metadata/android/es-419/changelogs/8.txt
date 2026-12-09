@@ -1,3 +1,5 @@
+Nuevo: controladores MohuanLED y Govee por Bluetooth
+
 Más claro:
 • Ya no te enviamos a la app del fabricante: esta app controla tus luces
 • ¿No encuentras tu luz o aún no es compatible? Escríbenos con un toque y la agregamos

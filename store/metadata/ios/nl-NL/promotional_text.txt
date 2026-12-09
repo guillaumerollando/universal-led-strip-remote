@@ -1,0 +1,1 @@
+Eén app voor al je ledstrips en slimme lampen, via Bluetooth en wifi. Geen advertenties, geen account, open source.

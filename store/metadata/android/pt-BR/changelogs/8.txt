@@ -1,3 +1,5 @@
+Novo: controladores MohuanLED e Govee por Bluetooth
+
 Mais claro:
 • Chega de links para o app do fabricante: este app controla suas luzes sozinho
 • Luz não encontrada ou ainda sem suporte? Escreva para nós com um toque e vamos adicioná-la

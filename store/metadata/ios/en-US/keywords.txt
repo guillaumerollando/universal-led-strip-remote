@@ -1,0 +1,1 @@
+elk-bledom,bledom,hue,wled,govee,yeelight,lifx,bulb,neon,rgb,lights,tasmota,controller,magic home

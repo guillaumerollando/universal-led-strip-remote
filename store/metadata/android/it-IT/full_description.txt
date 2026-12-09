@@ -2,10 +2,13 @@ Un’app per domarle tutte. Basta con un’app diversa per ogni striscia LED: co
 
 Senza pubblicità. Senza account. Open source.
 
-💡 Tutta la tua illuminazione, un’unica app
-• Bluetooth: la maggior parte dei controller economici (ELK-BLEDOM, MELK…)
-• Wi-Fi: Philips Hue, Yeelight, LIFX, WLED, Govee, Shelly, Tasmota, Magic Home, Nanoleaf…
-• Infrarossi: il tuo telefono diventa il telecomando e trova da solo i codici giusti
+💡 Funziona con la tua striscia?
+Guarda l’app che usi oggi:
+• Bluetooth: duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
+• Wi-Fi: Philips Hue, WLED, Govee (controllo LAN attivo), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
+• Infrarossi: la maggior parte delle strisce vendute con un piccolo telecomando, se il telefono ha un emettitore IR
+• Non con Smart Life né Tuya Smart: il produttore li blocca, nessun’altra app può comandarli.
+Manca un modello? Scrivici dall’app: lo aggiungiamo.
 L’app cerca intorno a te: tocca una luce per aggiungerla.
 
 📶 Una luce Wi-Fi nuova? Pronta in pochi secondi
@@ -19,7 +22,5 @@ Accendi un’intera stanza con un gesto, o scegli la sua atmosfera direttamente 
 
 🔒 Niente lascia il tuo telefono
 Niente pubblicità, niente acquisti, nessuna registrazione. Funziona senza internet.
-
-Tuya / Smart Life: questi dispositivi sono bloccati dal produttore. L’app li riconosce e ti spiega cosa fare.
 
 Telecomando Striscia LED è un’app indipendente, non affiliata ai produttori di queste luci.

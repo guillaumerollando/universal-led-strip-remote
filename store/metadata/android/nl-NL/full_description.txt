@@ -2,10 +2,13 @@ Eén app om ze allemaal te regeren. Geen aparte app meer voor elke ledstrip: bed
 
 Geen reclame. Geen account. Open source.
 
-💡 Al je verlichting, één app
-• Bluetooth: de meeste goedkope controllers (ELK-BLEDOM, MELK…)
-• Wi-Fi: Philips Hue, Yeelight, LIFX, WLED, Govee, Shelly, Tasmota, Magic Home, Nanoleaf…
-• Infrarood: je telefoon wordt de afstandsbediening en vindt zelf de juiste codes
+💡 Werkt het met jouw strip?
+Kijk welke app je nu gebruikt:
+• Bluetooth: duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
+• Wi-Fi: Philips Hue, WLED, Govee (LAN-bediening aan), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
+• Infrarood: de meeste strips met een kleine afstandsbediening, als je telefoon een IR-zender heeft
+• Niet met Smart Life of Tuya Smart: de fabrikant vergrendelt ze, geen andere app kan ze bedienen.
+Mist er een model? Schrijf ons vanuit de app: we voegen het toe.
 De app zoekt om je heen: tik op een lamp om hem toe te voegen.
 
 📶 Een nieuwe wifi-lamp? Klaar in een paar seconden
@@ -19,7 +22,5 @@ Zet een hele kamer aan met één gebaar, of kies de sfeer direct vanaf je starts
 
 🔒 Niets verlaat je telefoon
 Geen reclame, geen aankopen, geen registratie. Werkt zonder internet.
-
-Tuya / Smart Life: deze apparaten zijn vergrendeld door hun fabrikant. De app herkent ze en vertelt je wat je kunt doen.
 
 Ledstrip afstandsbediening is een onafhankelijke app, niet verbonden met de makers van deze lampen.

@@ -1,3 +1,5 @@
+Nytt: MohuanLED- och Govee-styrenheter via Bluetooth
+
 Tydligare:
 • Inga fler hänvisningar till tillverkarens app: appen styr dina lampor själv
 • Hittas inte lampan eller stöds den inte än? Skriv till oss med ett tryck så lägger vi till den

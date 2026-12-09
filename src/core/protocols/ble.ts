@@ -3,8 +3,8 @@
  * Tout est **à confirmer** sur un vrai appareil (sources : intégrations Home Assistant et projets open source).
  */
 import { rgbToHsv } from '../color';
-import { lednetDelay } from './presets';
-import { checksum, clamp, uuid16, type BleProfile, type Rgb } from './types';
+import { LEDNET_PRESETS, lednetDelay } from './presets';
+import { checksum, clamp, uuid16, type BleProfile, type Effect, type Rgb } from './types';
 import { kelvinToMired } from '../white';
 
 // ── Triones / HappyLighting (noms Triones, QHM-, LEDBlue, Dream~, Flash) ──────────────
@@ -85,4 +85,62 @@ export function hueBleColor(rgb: Rgb): number[] {
   const xx = clamp(x * 0xffff, 0, 0xffff);
   const yy = clamp(y * 0xffff, 0, 0xffff);
   return [xx & 0xff, xx >> 8, yy & 0xff, yy >> 8];
+}
+
+// ── MohuanLED (noms BJ_LED, BJ_LED_M) ─────────────────────────────────────────────────
+// Sources : 8none1/bj_led (Home Assistant), sorae42/homebridge-mohuan-ble, Walkercito/MohuanLED-Bluetooth_LED.
+// Service EEA0, écriture EE01 sans accusé, aucune poignée de main. En-tête 69 96, puis longueur, commande, données.
+// Pas de commande de luminosité : la couleur est ramenée au niveau voulu. À confirmer sur un vrai contrôleur.
+
+export const MOHUAN: BleProfile = { service: uuid16('eea0'), write: uuid16('ee01') };
+
+export const mohuanPower = (on: boolean): number[] => [0x69, 0x96, 0x02, 0x01, on ? 0x01 : 0x00];
+export const mohuanColor = ({ r, g, b }: Rgb): number[] => [0x69, 0x96, 0x05, 0x02, r, g, b];
+/** Vitesse 0-100 % → 0x01 (rapide) à 0x0A (lent). */
+export const mohuanDelay = (percent: number): number => clamp(10 - (percent / 100) * 9, 1, 10);
+/** Effet intégré (0x00 à 0x15). */
+export const mohuanEffect = (code: number, speedPercent = 55): number[] => [0x69, 0x96, 0x03, 0x03, code, mohuanDelay(speedPercent)];
+
+/**
+ * Les effets communs (mêmes identifiants et libellés que ceux de Magic Home / Triones, déjà traduits), avec les
+ * codes du contrôleur Mohuan : 0B fondu arc-en-ciel, 01 / 03 / 07 fondus rouge / bleu / blanc, 08 / 09 fondus
+ * croisés, 0C stroboscope couleurs, 13 stroboscope blanc, 14 saut de couleurs.
+ */
+const MOHUAN_CODES: Record<string, number> = {
+  fade7: 0x0b, 'fade-red': 0x01, 'fade-blue': 0x03, 'fade-white': 0x07, 'fade-rg': 0x08, 'fade-rb': 0x09,
+  blink7: 0x0c, 'blink-white': 0x13, jump7: 0x14,
+};
+export const MOHUAN_EFFECTS: Effect[] = LEDNET_PRESETS.filter((e) => e.id in MOHUAN_CODES).map((e) => ({ ...e, code: MOHUAN_CODES[e.id] }));
+
+// ── Govee en Bluetooth (noms ihoment_H6xxx, Govee_H6xxx, GBK_H6xxx, Minger_H6xxx) ────────────
+// Sources : Beshelmek/govee_ble_lights, wez/govee-py, chvolkmann/govee_btled, lasswellt/govee-homeassistant.
+// Écriture 00010203-…-2b11 sans accusé. Trame de 20 octets : 33, commande, données, zéros, XOR des 19 premiers.
+// Les modèles récents à session chiffrée ignorent ces trames sans erreur. Tout est à confirmer sur un vrai ruban.
+
+export const GOVEE_BLE: BleProfile = {
+  service: '00010203-0405-0607-0809-0a0b0c0d1910',
+  write: '00010203-0405-0607-0809-0a0b0c0d2b11',
+};
+
+export function goveeBleFrame(cmd: number, data: number[]): number[] {
+  const body = [0x33, cmd, ...data];
+  while (body.length < 19) body.push(0);
+  return [...body.slice(0, 19), body.slice(0, 19).reduce((a, b) => a ^ b, 0)];
+}
+
+/** Le modèle (« H6199 ») dans le nom Bluetooth, en majuscules. */
+export const goveeBleModel = (name: string): string => /H[0-9A-F]{4}/i.exec(name)?.[0].toUpperCase() ?? '';
+
+const GOVEE_SEGMENTS = new Set(['H6053', 'H6072', 'H6102', 'H6199']);
+const GOVEE_MODE_D = new Set(['H613B', 'H613D', 'H617E', 'H6058', 'H615B', 'H6052']);
+const GOVEE_PERCENT = new Set(['H613B', 'H613D', 'H617E', 'H6058', 'H6102', 'H6072']);
+
+export const goveeBlePower = (on: boolean): number[] => goveeBleFrame(0x01, [on ? 0x01 : 0x00]);
+/** Luminosité : 0-100 sur quelques modèles, 0-255 sur les autres (d'après wez/govee-py). */
+export const goveeBleBrightness = (model: string, percent: number): number[] =>
+  goveeBleFrame(0x04, [GOVEE_PERCENT.has(model) ? clamp(percent, 0, 100) : clamp((percent / 100) * 255, 0, 255)]);
+/** Couleur : mode 0x15 (segments) sur les rubans RGBIC listés, 0x0D sur d'autres, 0x02 par défaut. */
+export function goveeBleColor(model: string, { r, g, b }: Rgb): number[] {
+  if (GOVEE_SEGMENTS.has(model)) return goveeBleFrame(0x05, [0x15, 0x01, r, g, b, 0, 0, 0, 0, 0, 0xff, 0x7f]);
+  return goveeBleFrame(0x05, [GOVEE_MODE_D.has(model) ? 0x0d : 0x02, r, g, b]);
 }

@@ -1,0 +1,1 @@
+striscia,telecomando,elk-bledom,bledom,hue,wled,govee,yeelight,lifx,lampadina,neon,rgb,luci,tasmota

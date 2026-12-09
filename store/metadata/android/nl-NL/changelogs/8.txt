@@ -1,3 +1,5 @@
+Nieuw: MohuanLED- en Govee-controllers via Bluetooth
+
 Duidelijker:
 • Geen verwijzingen meer naar de app van de fabrikant: deze app bedient je lampen zelf
 • Lamp niet gevonden of nog niet ondersteund? Schrijf ons met één tik en we voegen hem toe

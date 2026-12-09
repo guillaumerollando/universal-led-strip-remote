@@ -1,0 +1,22 @@
+Un’app per domarle tutte. Basta con un’app diversa per ogni striscia LED: comanda le tue strisce e le tue lampadine smart via Bluetooth e Wi-Fi, da un’unica app semplice.
+
+Senza pubblicità. Senza account. Open source.
+
+Funziona con la tua striscia?
+Guarda l’app che usi oggi:
+• Bluetooth: duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
+• Wi-Fi: Philips Hue, WLED, Govee (controllo LAN attivo), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
+• Non con Smart Life né Tuya Smart: il produttore li blocca, nessun’altra app può comandarli.
+Manca un modello? Scrivici dall’app: lo aggiungiamo.
+L’app cerca intorno a te: tocca una luce per aggiungerla.
+
+Colori, bianchi e atmosfere
+Tutti i colori, il bianco dal caldo al freddo, la luminosità con uno scorrimento. Atmosfere pronte all’uso (Natale, Halloween, Aurora, Oceano…), o crea le tue dipingendo la striscia LED per LED.
+
+Stanze
+Accendi un’intera stanza con un gesto, o scegli la sua atmosfera con un tocco.
+
+Niente lascia il tuo telefono
+Niente pubblicità, niente acquisti, nessuna registrazione. Funziona senza internet.
+
+Universal LED Strip Remote è un’app indipendente, non affiliata ai produttori di queste luci.

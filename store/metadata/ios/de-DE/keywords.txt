@@ -1,0 +1,1 @@
+streifen,fernbedienung,elk-bledom,bledom,hue,wled,govee,yeelight,lifx,lampe,neon,rgb,licht,tasmota

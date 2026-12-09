@@ -1,0 +1,3 @@
+Daha net:
+• Artık üretici uygulamasına yönlendirme yok: uygulama ışıklarını kendisi kontrol eder
+• Işık bulunamadı veya henüz desteklenmiyor mu? Tek dokunuşla bize yaz, ekleyelim

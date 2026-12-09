@@ -1,0 +1,3 @@
+Mai clar:
+• Gata cu trimiterile către aplicația producătorului: aplicația îți controlează singură luminile
+• Lumina nu e găsită sau nu e încă acceptată? Scrie-ne cu o atingere și o adăugăm

@@ -1,0 +1,3 @@
+Klarer:
+• Keine Verweise mehr auf die Hersteller-App: Die App steuert deine Leuchten selbst
+• Leuchte nicht gefunden oder noch nicht unterstützt? Schreib uns mit einem Tipp, wir fügen sie hinzu

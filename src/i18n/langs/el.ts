@@ -408,4 +408,6 @@ export const EL: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Έλεγξε ότι το Bluetooth είναι ενεργό.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Ταινία με τηλεχειριστήριο; Πρόσθεσέ τη παρακάτω, με υπέρυθρες.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Ταινία με τηλεχειριστήριο υπερύθρων: χρειάζεται κινητό με πομπό υπερύθρων, και αυτό δεν έχει.",
+  "Demander qu’il soit géré": "Ζήτησε να υποστηριχθεί",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Η ταινία σου δεν εμφανίζεται; Γράψε μας και θα την προσθέσουμε.",
 };

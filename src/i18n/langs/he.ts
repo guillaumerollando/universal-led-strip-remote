@@ -406,4 +406,6 @@ export const HE: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "בדוק שה-Bluetooth פועל.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "רצועה עם שלט? הוסף אותה למטה, באינפרא-אדום.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "רצועה עם שלט אינפרא-אדום: צריך טלפון עם משדר אינפרא-אדום, ולטלפון הזה אין.",
+  "Demander qu’il soit géré": "בקשו שנתמוך בו",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "הרצועה שלך לא מופיעה? כתבו לנו ונוסיף אותה.",
 };

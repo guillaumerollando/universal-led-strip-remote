@@ -400,4 +400,6 @@ export const ID: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Pastikan Bluetooth menyala.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Strip dengan remote? Tambahkan di bawah, lewat inframerah.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Strip dengan remote inframerah: perlu ponsel dengan pemancar inframerah, dan ponsel ini tidak punya.",
+  "Demander qu’il soit géré": "Minta agar didukung",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Strip kamu tidak muncul? Tulis ke kami, kami akan menambahkannya.",
 };

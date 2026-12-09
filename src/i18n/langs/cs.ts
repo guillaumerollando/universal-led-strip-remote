@@ -400,4 +400,6 @@ export const CS: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Zkontroluj, že je Bluetooth zapnutý.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Pásek s ovladačem? Přidej ho níže, přes infračervený přenos.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Pásek s infračerveným ovladačem: potřebuje telefon s infračerveným vysílačem a tento ho nemá.",
+  "Demander qu’il soit géré": "Požádat o podporu",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Váš pásek se nezobrazuje? Napište nám a přidáme ho.",
 };

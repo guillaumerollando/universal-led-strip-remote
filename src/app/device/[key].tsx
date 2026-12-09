@@ -6,6 +6,7 @@ import { Linking, Platform, Pressable, Text, View } from 'react-native';
 import { FAMILIES, storeSearchUrl } from '../../core/families';
 import { ambiancesFor, canColor, canDim, canWhite, canPower, catalogFor, effectsFor, irRemoteOf, lightColors, setPower, type Target } from '../../services/control';
 import { hasIrEmitter } from '../../services/ir';
+import { reportProblem } from '../../services/report';
 import { foundDevice } from '../../services/scan';
 import { rememberState, useSavedDevice } from '../../services/store';
 import { AmbiancesPanel } from '../../ui/AmbiancesPanel';
@@ -124,8 +125,11 @@ export default function DeviceScreen() {
           </Muted>
           <View style={styles.row}>
             {hasIrEmitter() && <Button label={t('Ajouter en infrarouge')} onPress={() => router.push('/ir-new')} style={{ flex: 1 }} />}
-            {family.apps[0] && (
+            {family.closed && family.apps[0] ? (
               <Button label={family.apps[0].name} variant="secondary" onPress={() => void Linking.openURL(storeSearchUrl(family.apps[0], Platform.OS))} style={{ flex: 1 }} />
+            ) : (
+              // Pas encore géré (avis 1★ du 2026-12-07 : « il faut installer d'autres applis ») : on demande à l'ajouter.
+              <Button label={t('Demander qu’il soit géré')} variant="secondary" onPress={() => void reportProblem(`${t('Pas encore géré')} : ${family.label} · ${title}`)} style={{ flex: 1 }} />
             )}
           </View>
         </View>
@@ -187,10 +191,6 @@ export default function DeviceScreen() {
         </>
       )}
 
-
-      {saved && canPower(device) && family.apps[0] && (
-        <Button label={t('Ouvrir avec {app}', { app: family.apps[0].name })} variant="ghost" onPress={() => void Linking.openURL(storeSearchUrl(family.apps[0], Platform.OS))} />
-      )}
       {saved && <DeviceOptions device={saved} visible={options} onClose={() => setOptions(false)} onForgotten={() => router.back()} />}
     </Screen>
   );

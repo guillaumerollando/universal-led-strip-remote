@@ -8,6 +8,7 @@ import { FAMILIES } from '../core/families';
 import { hasBlePermissions } from '../services/ble';
 import { canPower } from '../services/control';
 import { hasIrEmitter } from '../services/ir';
+import { reportProblem } from '../services/report';
 import { findNewWifiLights, stopScan, useScan } from '../services/scan';
 import type { WaitingLight } from '../services/wifiSetup';
 import { useSavedDevices, type SavedDevice } from '../services/store';
@@ -142,6 +143,9 @@ function NothingFound({ onRetry }: { onRetry: () => void }) {
         ))}
       </View>
       <Button label={t('Réessayer')} onPress={onRetry} />
+      <Pressable accessibilityRole="link" hitSlop={10} onPress={() => void reportProblem(t('Rien trouvé pour l’instant.'))} style={{ alignSelf: 'center', paddingVertical: space.sm }}>
+        <Text style={[styles.muted, { textAlign: 'center', textDecorationLine: 'underline' }]}>{t('Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.')}</Text>
+      </Pressable>
     </View>
   );
 }
@@ -185,7 +189,6 @@ function WaitingRow({ light }: { light: WaitingLight }) {
 function FoundRow({ device, saved, quiet }: { device: DetectedDevice; saved?: SavedDevice; quiet?: boolean }) {
   const signal = signalText(device.rssi);
   const family = FAMILIES[device.family];
-  const app = family.apps[0];
   const product = productName(device);
   const kind = stripKind(device);
   // Marque connue : son nom ; sinon ce que c'est (« Ruban à pixels », « Ruban Bluetooth »). Le nom propre de
@@ -196,7 +199,7 @@ function FoundRow({ device, saved, quiet }: { device: DetectedDevice; saved?: Sa
     if (saved || quiet) router.push({ pathname: '/device/[key]', params: { key: device.key } });
     else router.push({ pathname: '/new/[key]', params: { key: device.key } });
   };
-  const action = saved ? t('déjà ajouté') : quiet ? (app ? t('Via {app}', { app: app.name }) : '') : family.pairing && !canPower(device) ? t('Relier') : t('Ajouter');
+  const action = saved ? t('déjà ajouté') : quiet ? (family.closed ? '' : t('Pas encore géré')) : family.pairing && !canPower(device) ? t('Relier') : t('Ajouter');
 
   return (
     <Pressable

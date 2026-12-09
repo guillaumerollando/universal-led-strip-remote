@@ -400,4 +400,6 @@ export const TH: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "ตรวจสอบว่าเปิด Bluetooth แล้ว",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "ไฟเส้นที่มีรีโมต? เพิ่มด้านล่างด้วยอินฟราเรด",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "ไฟเส้นที่ใช้รีโมตอินฟราเรด: ต้องใช้โทรศัพท์ที่มีตัวส่งอินฟราเรด และเครื่องนี้ไม่มี",
+  "Demander qu’il soit géré": "ขอให้รองรับ",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "ไม่เห็นไฟเส้นของคุณ? เขียนถึงเรา เราจะเพิ่มให้",
 };

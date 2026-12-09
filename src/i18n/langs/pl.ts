@@ -401,4 +401,6 @@ export const PL: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Sprawdź, czy Bluetooth jest włączony.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Taśma z pilotem? Dodaj ją niżej, przez podczerwień.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Taśma z pilotem na podczerwień: potrzebny jest telefon z nadajnikiem podczerwieni, a ten go nie ma.",
+  "Demander qu’il soit géré": "Poproś o obsługę",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Twoja taśma się nie pojawia? Napisz do nas, a ją dodamy.",
 };

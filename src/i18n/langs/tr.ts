@@ -408,4 +408,6 @@ export const TR: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Bluetooth'un açık olduğunu kontrol et.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Kumandalı şerit mi? Aşağıdan kızılötesi olarak ekle.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Kızılötesi kumandalı şerit: kızılötesi vericili bir telefon gerekir, bu telefonda yok.",
+  "Demander qu’il soit géré": "Desteklenmesini iste",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Şeridin görünmüyor mu? Bize yaz, ekleyelim.",
 };

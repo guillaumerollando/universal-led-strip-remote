@@ -401,4 +401,6 @@ export const SV: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Kontrollera att Bluetooth är på.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Slinga med fjärrkontroll? Lägg till den längre ner, via infrarött.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Slinga med infraröd fjärrkontroll: det krävs en telefon med IR-sändare, och den här har ingen.",
+  "Demander qu’il soit géré": "Be om stöd",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Syns inte din slinga? Skriv till oss så lägger vi till den.",
 };

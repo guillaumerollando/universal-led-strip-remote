@@ -404,4 +404,6 @@ export const EN: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Check that Bluetooth is on.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Strip with a remote? Add it below, as an infrared light.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Strip with an infrared remote: it needs a phone with an IR blaster, and this one has none.",
+  "Demander qu’il soit géré": "Ask us to support it",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Strip not showing up? Write to us: we'll add it.",
 };

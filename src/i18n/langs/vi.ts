@@ -400,4 +400,6 @@ export const VI: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Kiểm tra Bluetooth đã bật.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Dải đèn có điều khiển? Thêm nó ở bên dưới, bằng hồng ngoại.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Dải đèn có điều khiển hồng ngoại: cần điện thoại có bộ phát hồng ngoại, và máy này không có.",
+  "Demander qu’il soit géré": "Yêu cầu hỗ trợ",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Không thấy dải đèn của bạn? Hãy viết cho chúng tôi, chúng tôi sẽ thêm vào.",
 };

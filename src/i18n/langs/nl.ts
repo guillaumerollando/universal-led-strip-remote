@@ -401,4 +401,6 @@ export const NL: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Controleer of bluetooth aanstaat.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Strip met afstandsbediening? Voeg hem hieronder toe, via infrarood.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Strip met infrarood-afstandsbediening: daarvoor is een telefoon met infraroodzender nodig, en deze heeft er geen.",
+  "Demander qu’il soit géré": "Vraag om ondersteuning",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Verschijnt je strip niet? Schrijf ons: we voegen hem toe.",
 };

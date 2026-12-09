@@ -400,4 +400,6 @@ export const ES: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Comprueba que el Bluetooth está activado.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "¿Tira con mando? Añádela más abajo, por infrarrojos.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Tira con mando infrarrojo: hace falta un teléfono con emisor de infrarrojos, y este no tiene.",
+  "Demander qu’il soit géré": "Pedir que sea compatible",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "¿No aparece tu tira? Escríbenos y la añadimos.",
 };

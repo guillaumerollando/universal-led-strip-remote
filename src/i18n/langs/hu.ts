@@ -400,4 +400,6 @@ export const HU: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Ellenőrizd, hogy be van-e kapcsolva a Bluetooth.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Távirányítós szalag? Add hozzá lent, infravörösen.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Infravörös távirányítós szalag: infravörös adóval rendelkező telefon kell hozzá, és ennek nincs.",
+  "Demander qu’il soit géré": "Támogatás kérése",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Nem jelenik meg a szalagod? Írj nekünk, és hozzáadjuk.",
 };

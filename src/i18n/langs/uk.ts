@@ -400,4 +400,6 @@ export const UK: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Перевірте, що Bluetooth увімкнено.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Стрічка з пультом? Додайте її нижче, через ІЧ.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Стрічка з ІЧ-пультом: потрібен телефон з ІЧ-передавачем, а в цьому його немає.",
+  "Demander qu’il soit géré": "Попросити додати підтримку",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Вашої стрічки немає в списку? Напишіть нам — ми її додамо.",
 };

@@ -400,4 +400,6 @@ export const KO: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Bluetooth가 켜져 있는지 확인하세요.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "리모컨이 있는 스트립인가요? 아래에서 적외선으로 추가하세요.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "적외선 리모컨 스트립: 적외선 송신기가 있는 휴대폰이 필요한데, 이 휴대폰에는 없습니다.",
+  "Demander qu’il soit géré": "지원 요청하기",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "스트립이 보이지 않나요? 알려 주시면 추가할게요.",
 };

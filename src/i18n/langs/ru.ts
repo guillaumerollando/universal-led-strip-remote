@@ -400,4 +400,6 @@ export const RU: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Проверьте, что Bluetooth включён.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Лента с пультом? Добавьте её ниже, через ИК.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Лента с ИК-пультом: нужен телефон с ИК-передатчиком, а в этом его нет.",
+  "Demander qu’il soit géré": "Попросить добавить поддержку",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Вашей ленты нет в списке? Напишите нам — мы её добавим.",
 };

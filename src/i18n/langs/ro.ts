@@ -400,4 +400,6 @@ export const RO: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Verifică dacă Bluetooth-ul este pornit.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "Bandă cu telecomandă? Adaug-o mai jos, prin infraroșu.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Bandă cu telecomandă cu infraroșu: e nevoie de un telefon cu emițător infraroșu, iar acesta nu are.",
+  "Demander qu’il soit géré": "Cere să fie acceptat",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Banda ta nu apare? Scrie-ne și o adăugăm.",
 };

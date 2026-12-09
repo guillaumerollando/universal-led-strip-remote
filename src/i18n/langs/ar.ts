@@ -407,4 +407,6 @@ export const AR: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "تأكد من تشغيل البلوتوث.",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "شريط بجهاز تحكم؟ أضفه في الأسفل بالأشعة تحت الحمراء.",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "شريط بجهاز تحكم بالأشعة تحت الحمراء: يلزم هاتف فيه باعث أشعة تحت حمراء، وهذا الهاتف ليس فيه.",
+  "Demander qu’il soit géré": "اطلب منا دعمه",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "شريطك لا يظهر؟ راسلنا وسنضيفه.",
 };

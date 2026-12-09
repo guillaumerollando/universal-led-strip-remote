@@ -87,11 +87,7 @@ export function DeviceTile({ device, nearby }: { device: SavedDevice; nearby?: b
         </View>
         {controllable ? (
           <PowerButton on={on} rgb={device.state?.rgb} palette={palette} onPress={toggle} busy={busy} label={t(on ? '{name} : éteindre' : '{name} : allumer', { name: device.name })} />
-        ) : (
-          <Text style={[kit.muted, { maxWidth: 110, textAlign: 'right' }]}>
-            {family.apps[0] ? t('Via {app}', { app: family.apps[0].name }) : ''}
-          </Text>
-        )}
+        ) : null}
       </View>
       {controllable &&
         (on && canDim(device) ? (

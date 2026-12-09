@@ -400,4 +400,6 @@ export const HI: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "देखें कि Bluetooth चालू है।",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "रिमोट वाली स्ट्रिप? उसे नीचे इन्फ्रारेड से जोड़ें।",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "इन्फ्रारेड रिमोट वाली स्ट्रिप: इसके लिए इन्फ्रारेड एमिटर वाला फ़ोन चाहिए, और इस फ़ोन में नहीं है।",
+  "Demander qu’il soit géré": "इसे जोड़ने का अनुरोध करें",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "आपकी स्ट्रिप नहीं दिख रही? हमें लिखें, हम इसे जोड़ देंगे।",
 };

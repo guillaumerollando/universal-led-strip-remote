@@ -400,4 +400,6 @@ export const ZH_HANT: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "檢查藍牙是否已開啟。",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "附遙控器的燈條？在下方透過紅外線新增。",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "紅外線遙控燈條：需要有紅外線發射器的手機，而這支手機沒有。",
+  "Demander qu’il soit géré": "請求支援",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "找不到你的燈條？寫信告訴我們，我們會加入支援。",
 };

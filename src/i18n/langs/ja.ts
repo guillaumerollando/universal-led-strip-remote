@@ -400,4 +400,6 @@ export const JA: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "Bluetooth がオンになっているか確認してください。",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "リモコン付きのテープライト？下の赤外線から追加してください。",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "赤外線リモコンのテープライト：赤外線送信機付きのスマホが必要ですが、このスマホにはありません。",
+  "Demander qu’il soit géré": "対応をリクエスト",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "テープライトが表示されない？ご連絡ください。対応します。",
 };

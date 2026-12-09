@@ -400,4 +400,6 @@ export const ZH_HANS: Record<string, string> = {
   "Vérifie que le Bluetooth est activé.": "检查蓝牙是否已开启。",
   "Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.": "带遥控器的灯带？在下方通过红外添加。",
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "红外遥控灯带：需要带红外发射器的手机，而这部手机没有。",
+  "Demander qu’il soit géré": "请求支持",
+  "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "找不到你的灯带？写信告诉我们，我们会添加支持。",
 };

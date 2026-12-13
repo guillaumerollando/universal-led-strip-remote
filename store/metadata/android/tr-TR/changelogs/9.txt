@@ -1,0 +1,1 @@
+Düzeltildi: bazı ELK-BLEDOM Bluetooth ışıkları tepki vermiyordu. Artık açılıyor, renk ve parlaklık değiştiriyorlar.

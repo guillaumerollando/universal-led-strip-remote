@@ -1,0 +1,1 @@
+Javítva: néhány ELK-BLEDOM Bluetooth-os lámpa nem reagált. Most bekapcsolnak, és változik a színük és a fényerejük.

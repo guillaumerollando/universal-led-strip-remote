@@ -1,0 +1,1 @@
+Diperbaiki: beberapa lampu Bluetooth ELK-BLEDOM tidak merespons. Sekarang lampu menyala serta berganti warna dan kecerahan.

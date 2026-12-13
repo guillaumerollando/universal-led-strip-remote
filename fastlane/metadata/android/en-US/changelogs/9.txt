@@ -1,0 +1,1 @@
+Fixed: some ELK-BLEDOM Bluetooth lights didn't respond. They now turn on and change color and brightness.

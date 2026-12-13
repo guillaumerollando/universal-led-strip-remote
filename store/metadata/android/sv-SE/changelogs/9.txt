@@ -1,0 +1,1 @@
+Åtgärdat: vissa ELK-BLEDOM Bluetooth-lampor reagerade inte. Nu tänds de och byter färg och ljusstyrka.

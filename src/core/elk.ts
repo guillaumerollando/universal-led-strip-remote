@@ -60,6 +60,37 @@ export function elkBrightness(model: ElkModel, percent: number): number[] {
   return model === 'elk' ? [0x7e, 0x00, 0x01, p, 0x00, 0x00, 0x00, 0x00, 0xef] : [0x7e, 0x04, 0x01, p, 0x01, 0xff, 0x02, 0x01, 0xef];
 }
 
+// ── ELK-BLEDOM « nouvelle puce » ───────────────────────────────────────────────────────
+/*
+ * Certains contrôleurs s'annoncent exactement « ELK-BLEDOM » mais ignorent les trames `7e 00 …` : autre puce (service
+ * de mise à jour 5833ff01 en plus, adresse en FF:FF:…, appli Lotus Lantern). Ils n'obéissent qu'à `7e 04 04` (marche),
+ * `7e 07 05 03 … 0a` (couleur) et `7e 04 01 … 01 ff 02 01` (luminosité). Sources : elkbledom, issues #111 et #129,
+ * entrée « ELK-BLEDOM handle 13 » de models.json (2026-02). Le nom ne permet pas de les distinguer : pour la variante
+ * `elk`, on envoie les deux jeux à la suite ; chaque contrôleur ignore celui qu'il ne comprend pas (vu dans #111).
+ * Signalé par un utilisateur le 2026-12-13 (« la lumière ne réagit pas », ELK-BLEDOM, 1.3.4).
+ */
+
+function elkAltPower(on: boolean): number[] {
+  return on ? [0x7e, 0x04, 0x04, 0xf0, 0x00, 0x01, 0xff, 0x00, 0xef] : [0x7e, 0x04, 0x04, 0x00, 0x00, 0x00, 0xff, 0x00, 0xef];
+}
+function elkAltColor({ r, g, b }: Rgb): number[] {
+  return [0x7e, 0x07, 0x05, 0x03, byte(r), byte(g), byte(b), 0x0a, 0xef];
+}
+function elkAltBrightness(percent: number): number[] {
+  return [0x7e, 0x04, 0x01, pct(percent), 0x01, 0xff, 0x02, 0x01, 0xef];
+}
+
+/** Trames à envoyer pour allumer/éteindre (deux pour la variante `elk`, voir plus haut). */
+export function elkPowerFrames(model: ElkModel, on: boolean): number[][] {
+  return model === 'elk' ? [elkPower(model, on), elkAltPower(on)] : [elkPower(model, on)];
+}
+export function elkColorFrames(model: ElkModel, rgb: Rgb): number[][] {
+  return model === 'elk' ? [elkColor(model, rgb), elkAltColor(rgb)] : [elkColor(model, rgb)];
+}
+export function elkBrightnessFrames(model: ElkModel, percent: number): number[][] {
+  return model === 'elk' ? [elkBrightness(model, percent), elkAltBrightness(percent)] : [elkBrightness(model, percent)];
+}
+
 // ── Effets ───────────────────────────────────────────────────────────────
 
 export interface ElkEffect {

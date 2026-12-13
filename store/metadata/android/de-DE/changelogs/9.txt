@@ -1,0 +1,1 @@
+Behoben: Einige ELK-BLEDOM-Bluetooth-Lichter reagierten nicht. Jetzt schalten sie sich ein und ändern Farbe und Helligkeit.

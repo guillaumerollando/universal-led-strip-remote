@@ -3,7 +3,7 @@
  * fabrique les trames ; ici on les envoie par le bon canal (Bluetooth, HTTP, TCP, UDP).
  * `control.ts` reste la seule porte d'entrée pour l'interface.
  */
-import { elkBrightness, elkColor, elkEffect, elkEffects, elkPower, elkSpeed, type ElkModel } from '../core/elk';
+import { elkBrightnessFrames, elkColor, elkColorFrames, elkEffect, elkEffects, elkPowerFrames, elkSpeed, type ElkModel } from '../core/elk';
 import type { FamilyId } from '../core/families';
 import { elkModel } from '../core/identify';
 import {
@@ -145,9 +145,9 @@ const currentEffect = (t: DriverTarget, list: Effect[]): Effect | undefined => l
 
 const elkOf = (t: DriverTarget): ElkModel => elkModel(t.rawName);
 const elk: Driver = {
-  power: (t, on) => sendElk(t.address, elkOf(t), elkPower(elkOf(t), on)),
-  color: (t, rgb) => sendElk(t.address, elkOf(t), elkColor(elkOf(t), rgb)),
-  brightness: (t, p) => sendElk(t.address, elkOf(t), elkBrightness(elkOf(t), p)),
+  power: (t, on) => sendElk(t.address, elkOf(t), ...elkPowerFrames(elkOf(t), on)),
+  color: (t, rgb) => sendElk(t.address, elkOf(t), ...elkColorFrames(elkOf(t), rgb)),
+  brightness: (t, p) => sendElk(t.address, elkOf(t), ...elkBrightnessFrames(elkOf(t), p)),
   effects: (t) => elkEffects(elkOf(t)),
   catalog: (t) => (elkOf(t) === 'melk' ? MELK_CATALOG : ELK_CATALOG),
   effect: (t, e) => sendElk(t.address, elkOf(t), elkEffect(elkOf(t), e.code)),

@@ -1,0 +1,1 @@
+Opgelost: sommige ELK-BLEDOM Bluetooth-lampen reageerden niet. Ze gaan nu aan en veranderen van kleur en helderheid.

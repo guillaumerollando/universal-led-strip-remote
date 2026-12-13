@@ -1,0 +1,1 @@
+Corregido: algunas luces Bluetooth ELK-BLEDOM no respondían. Ahora se encienden y cambian de color y brillo.

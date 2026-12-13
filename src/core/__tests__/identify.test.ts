@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { elkColor, elkEffect, elkEffects, elkInit, elkPower, elkSpeed } from '../elk';
+import { elkBrightnessFrames, elkColor, elkColorFrames, elkEffect, elkEffects, elkInit, elkPower, elkPowerFrames, elkSpeed } from '../elk';
 import { identifyBle, parseGoveeReply, parseMagicHomeReply, tuyaFromBroadcast } from '../identify';
 
 const hex = (bytes: number[]) => bytes.map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -78,5 +78,19 @@ describe('protocole ELK', () => {
 
   it('borne les couleurs', () => {
     expect(hex(elkColor('elk', { r: 300, g: -4, b: 127.6 }))).toBe('7e000503ff008000ef');
+  });
+});
+
+describe('ELK-BLEDOM : deux jeux de trames', () => {
+  it('envoie aussi la variante « nouvelle puce » (elkbledom #111) pour un ELK-BLEDOM', () => {
+    expect(elkPowerFrames('elk', true).map(hex)).toEqual(['7e0004f00001ff00ef', '7e0404f00001ff00ef']);
+    expect(elkPowerFrames('elk', false).map(hex)).toEqual(['7e0004000000ff00ef', '7e0404000000ff00ef']);
+    expect(elkColorFrames('elk', { r: 255, g: 0, b: 128 }).map(hex)).toEqual(['7e000503ff008000ef', '7e070503ff00800aef']);
+    expect(elkBrightnessFrames('elk', 50).map(hex)).toEqual(['7e00013200000000ef', '7e04013201ff0201ef']);
+  });
+  it('ne change rien pour MELK et BLEDOB', () => {
+    expect(elkPowerFrames('melk', true).map(hex)).toEqual(['7e0404f00001ff00ef']);
+    expect(elkColorFrames('bledob', { r: 1, g: 2, b: 3 })).toHaveLength(1);
+    expect(elkBrightnessFrames('melk', 10)).toHaveLength(1);
   });
 });

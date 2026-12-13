@@ -1,1 +1,2 @@
-Opraveno: některá světla ELK-BLEDOM s Bluetooth nereagovala. Nyní se zapnou a mění barvu i jas.
+• Hledání přes Bluetooth najde světla spolehlivěji a poradí, co dělat, když telefon nic nevidí
+• Opraveno: některá světla ELK-BLEDOM s Bluetooth nereagovala. Nyní se zapnou a mění barvu i jas.

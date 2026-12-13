@@ -402,4 +402,8 @@ export const JA: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "赤外線リモコンのテープライト：赤外線送信機付きのスマホが必要ですが、このスマホにはありません。",
   "Demander qu’il soit géré": "対応をリクエスト",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "テープライトが表示されない？ご連絡ください。対応します。",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "テープライト純正のアプリを閉じてください。接続中はテープライトが見えません。",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "スマートフォンから Bluetooth 機器が一つも見えません。位置情報をオンにして、もう一度お試しください。",
+  "Activer la localisation": "位置情報をオンにする",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "スマートフォンから Bluetooth 機器が一つも見えません。Bluetooth をオフにして再度オンにし、もう一度お試しください。",
 };

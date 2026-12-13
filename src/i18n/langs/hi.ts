@@ -402,4 +402,8 @@ export const HI: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "इन्फ्रारेड रिमोट वाली स्ट्रिप: इसके लिए इन्फ्रारेड एमिटर वाला फ़ोन चाहिए, और इस फ़ोन में नहीं है।",
   "Demander qu’il soit géré": "इसे जोड़ने का अनुरोध करें",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "आपकी स्ट्रिप नहीं दिख रही? हमें लिखें, हम इसे जोड़ देंगे।",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "रिबन का मूल ऐप बंद करें: जब तक वह जुड़ा है, रिबन दिखाई नहीं देगा।",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "आपका फ़ोन कोई Bluetooth डिवाइस नहीं देख पा रहा। लोकेशन चालू करें और फिर से कोशिश करें।",
+  "Activer la localisation": "लोकेशन चालू करें",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "आपका फ़ोन कोई Bluetooth डिवाइस नहीं देख पा रहा। Bluetooth बंद करके फिर चालू करें और फिर से कोशिश करें।",
 };

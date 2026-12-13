@@ -410,4 +410,8 @@ export const EL: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Ταινία με τηλεχειριστήριο υπερύθρων: χρειάζεται κινητό με πομπό υπερύθρων, και αυτό δεν έχει.",
   "Demander qu’il soit géré": "Ζήτησε να υποστηριχθεί",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Η ταινία σου δεν εμφανίζεται; Γράψε μας και θα την προσθέσουμε.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Κλείσε την αρχική εφαρμογή της ταινίας: όσο είναι συνδεδεμένη, η ταινία μένει αόρατη.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Το τηλέφωνό σου δεν βλέπει καμία συσκευή Bluetooth. Ενεργοποίησε την τοποθεσία και δοκίμασε ξανά.",
+  "Activer la localisation": "Ενεργοποίηση τοποθεσίας",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Το τηλέφωνό σου δεν βλέπει καμία συσκευή Bluetooth. Απενεργοποίησε και ενεργοποίησε ξανά το Bluetooth και δοκίμασε ξανά.",
 };

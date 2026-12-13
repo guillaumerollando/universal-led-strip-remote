@@ -402,4 +402,8 @@ export const ES: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Tira con mando infrarrojo: hace falta un teléfono con emisor de infrarrojos, y este no tiene.",
   "Demander qu’il soit géré": "Pedir que sea compatible",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "¿No aparece tu tira? Escríbenos y la añadimos.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Cierra la app original de la tira: mientras esté conectada, la tira no se ve.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Tu teléfono no ve ningún dispositivo Bluetooth. Activa la ubicación y vuelve a intentarlo.",
+  "Activer la localisation": "Activar la ubicación",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Tu teléfono no ve ningún dispositivo Bluetooth. Apaga y enciende el Bluetooth y vuelve a intentarlo.",
 };

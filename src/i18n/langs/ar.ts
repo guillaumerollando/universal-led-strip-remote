@@ -409,4 +409,8 @@ export const AR: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "شريط بجهاز تحكم بالأشعة تحت الحمراء: يلزم هاتف فيه باعث أشعة تحت حمراء، وهذا الهاتف ليس فيه.",
   "Demander qu’il soit géré": "اطلب منا دعمه",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "شريطك لا يظهر؟ راسلنا وسنضيفه.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "أغلق التطبيق الأصلي للشريط: ما دام متصلاً به يبقى الشريط غير مرئي.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "هاتفك لا يرى أي جهاز بلوتوث. فعّل الموقع ثم أعد المحاولة.",
+  "Activer la localisation": "تفعيل الموقع",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "هاتفك لا يرى أي جهاز بلوتوث. أطفئ البلوتوث ثم شغّله، ثم أعد المحاولة.",
 };

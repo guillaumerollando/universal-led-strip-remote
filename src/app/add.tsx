@@ -1,16 +1,16 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, Pressable, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, Text, View } from 'react-native';
 
 import type { DetectedDevice } from '../core/identify';
 import { productName, ownName, stripKind } from '../core/describe';
 import { FAMILIES } from '../core/families';
-import { hasBlePermissions } from '../services/ble';
+import { hasBlePermissions, lastBleScan } from '../services/ble';
 import { canPower } from '../services/control';
 import { hasIrEmitter } from '../services/ir';
 import { reportProblem } from '../services/report';
 import { findNewWifiLights, stopScan, useScan } from '../services/scan';
-import type { WaitingLight } from '../services/wifiSetup';
+import { locationNeededButOff, type WaitingLight } from '../services/wifiSetup';
 import { useSavedDevices, type SavedDevice } from '../services/store';
 import { Button, Muted, Screen, SectionTitle, styles } from '../ui/kit';
 import { kindLabel, signalText } from '../ui/labels';
@@ -125,9 +125,15 @@ export default function AddScreen() {
 
 /** Rien trouvé : trois conseils courts plutôt qu'un cul-de-sac, et on recommence. */
 function NothingFound({ onRetry }: { onRetry: () => void }) {
+  // Aucun appareil Bluetooth vu du tout (même pas un casque ou une montre) : la recherche est bloquée par le téléphone,
+  // souvent la localisation éteinte sur certains Android (vivo, Xiaomi…). Retours « rien trouvé » du 2026-12-11 et 12.
+  const ble = lastBleScan();
+  const blind = Platform.OS === 'android' && ble.ran && !ble.error && ble.devices.size === 0;
+  const locationOff = blind && locationNeededButOff();
   const tips = [
     t('Allume le ruban et reste à côté.'),
-    t('Vérifie que le Bluetooth est activé.'),
+    ...(blind ? [] : [t('Vérifie que le Bluetooth est activé.')]),
+    t('Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.'),
     hasIrEmitter()
       ? t('Ruban à télécommande ? Ajoute-le plus bas, en infrarouge.')
       : t('Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.'),
@@ -142,6 +148,16 @@ function NothingFound({ onRetry }: { onRetry: () => void }) {
           </View>
         ))}
       </View>
+      {blind && (
+        <Text style={[styles.text, { color: colors.warn }]}>
+          {locationOff
+            ? t('Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.')
+            : t('Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.')}
+        </Text>
+      )}
+      {locationOff && (
+        <Button label={t('Activer la localisation')} variant="secondary" onPress={() => void Linking.sendIntent('android.settings.LOCATION_SOURCE_SETTINGS').catch(() => Linking.openSettings())} />
+      )}
       <Button label={t('Réessayer')} onPress={onRetry} />
       <Pressable accessibilityRole="link" hitSlop={10} onPress={() => void reportProblem(t('Rien trouvé pour l’instant.'))} style={{ alignSelf: 'center', paddingVertical: space.sm }}>
         <Text style={[styles.muted, { textAlign: 'center', textDecorationLine: 'underline' }]}>{t('Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.')}</Text>

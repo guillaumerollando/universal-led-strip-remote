@@ -402,4 +402,8 @@ export const RU: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Лента с ИК-пультом: нужен телефон с ИК-передатчиком, а в этом его нет.",
   "Demander qu’il soit géré": "Попросить добавить поддержку",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Вашей ленты нет в списке? Напишите нам — мы её добавим.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Закройте родное приложение ленты: пока оно подключено, лента невидима.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Телефон не видит ни одного Bluetooth-устройства. Включите геолокацию и попробуйте снова.",
+  "Activer la localisation": "Включить геолокацию",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Телефон не видит ни одного Bluetooth-устройства. Выключите и снова включите Bluetooth, затем попробуйте снова.",
 };

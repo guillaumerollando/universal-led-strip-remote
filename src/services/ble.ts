@@ -1,6 +1,6 @@
 import { Buffer } from 'buffer';
 import { PermissionsAndroid, Platform } from 'react-native';
-import { BleManager, State } from 'react-native-ble-plx';
+import { BleManager, ScanMode, State } from 'react-native-ble-plx';
 
 import { ELK_SERVICE, ELK_WRITE_CHAR, elkInit, type ElkModel } from '../core/elk';
 import { identifyBle, type DetectedDevice } from '../core/identify';
@@ -59,6 +59,17 @@ export async function isBluetoothOn(): Promise<boolean> {
   });
 }
 
+/** Ce que la dernière recherche Bluetooth a vu (pour le rapport de bug et l'aide « rien trouvé »). */
+export interface BleScanStats {
+  ran: boolean;
+  /** Tous les appareils Bluetooth vus, LED ou non : 0 = la recherche est bloquée par le téléphone. */
+  devices: Set<string>;
+  names: Set<string>;
+  error?: string;
+}
+let bleStats: BleScanStats = { ran: false, devices: new Set(), names: new Set() };
+export const lastBleScan = (): BleScanStats => bleStats;
+
 /**
  * Scanne le Bluetooth pendant `durationMs` et signale chaque contrôleur LED reconnu.
  * Renvoie une fonction d'arrêt anticipé.
@@ -66,14 +77,22 @@ export async function isBluetoothOn(): Promise<boolean> {
 export function scanBle(onDevice: (device: DetectedDevice) => void, durationMs: number, onError: (message: string) => void): () => void {
   const ble = getManager();
   const seen = new Set<string>();
+  bleStats = { ran: true, devices: new Set(), names: new Set(), error: undefined };
+  const stats = bleStats;
   ble
-    .startDeviceScan(null, { allowDuplicates: false }, (error, device) => {
+    // Mode « réactif » : par défaut Android n'écoute que ~10 % du temps (économie d'énergie) et un contrôleur loin
+    // ou discret peut ne jamais apparaître en 12 s (retours « rien trouvé » du 2026-12-11 et 12).
+    .startDeviceScan(null, { allowDuplicates: false, scanMode: ScanMode.LowLatency }, (error, device) => {
       if (error) {
+        stats.error = error.message;
         onError(error.message);
         return;
       }
       if (!device) return;
-      const found = identifyBle({ id: device.id, name: device.localName ?? device.name, rssi: device.rssi, serviceUUIDs: device.serviceUUIDs });
+      const name = device.localName ?? device.name;
+      stats.devices.add(device.id);
+      if (name && stats.names.size < 30) stats.names.add(name.trim());
+      const found = identifyBle({ id: device.id, name, rssi: device.rssi, serviceUUIDs: device.serviceUUIDs });
       if (found && !seen.has(found.key)) {
         seen.add(found.key);
         onDevice(found);

@@ -1,1 +1,2 @@
-Diperbaiki: beberapa lampu Bluetooth ELK-BLEDOM tidak merespons. Sekarang lampu menyala serta berganti warna dan kecerahan.
+• Pencarian Bluetooth lebih andal menemukan lampu, dan menjelaskan apa yang harus dilakukan jika ponsel tidak melihat apa pun
+• Diperbaiki: beberapa lampu Bluetooth ELK-BLEDOM tidak merespons. Sekarang lampu menyala serta berganti warna dan kecerahan.

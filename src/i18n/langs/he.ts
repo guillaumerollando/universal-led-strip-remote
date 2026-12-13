@@ -408,4 +408,8 @@ export const HE: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "רצועה עם שלט אינפרא-אדום: צריך טלפון עם משדר אינפרא-אדום, ולטלפון הזה אין.",
   "Demander qu’il soit géré": "בקשו שנתמוך בו",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "הרצועה שלך לא מופיעה? כתבו לנו ונוסיף אותה.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "סגור את האפליקציה המקורית של הרצועה: כל עוד היא מחוברת, הרצועה לא נראית.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "הטלפון לא רואה אף מכשיר Bluetooth. הפעל את המיקום ונסה שוב.",
+  "Activer la localisation": "הפעלת המיקום",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "הטלפון לא רואה אף מכשיר Bluetooth. כבה והדלק את ה-Bluetooth ונסה שוב.",
 };

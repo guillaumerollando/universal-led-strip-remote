@@ -402,4 +402,8 @@ export const TH: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "ไฟเส้นที่ใช้รีโมตอินฟราเรด: ต้องใช้โทรศัพท์ที่มีตัวส่งอินฟราเรด และเครื่องนี้ไม่มี",
   "Demander qu’il soit géré": "ขอให้รองรับ",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "ไม่เห็นไฟเส้นของคุณ? เขียนถึงเรา เราจะเพิ่มให้",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "ปิดแอปเดิมของไฟเส้น: ระหว่างที่แอปนั้นเชื่อมต่ออยู่ ไฟเส้นจะมองไม่เห็น",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "โทรศัพท์มองไม่เห็นอุปกรณ์บลูทูธเลย เปิดตำแหน่งแล้วลองอีกครั้ง",
+  "Activer la localisation": "เปิดตำแหน่ง",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "โทรศัพท์มองไม่เห็นอุปกรณ์บลูทูธเลย ปิดแล้วเปิดบลูทูธใหม่ แล้วลองอีกครั้ง",
 };

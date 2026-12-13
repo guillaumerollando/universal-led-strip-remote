@@ -1,1 +1,2 @@
-Åtgärdat: vissa ELK-BLEDOM Bluetooth-lampor reagerade inte. Nu tänds de och byter färg och ljusstyrka.
+• Bluetooth-sökningen hittar lampor säkrare och förklarar vad du ska göra när telefonen inte ser något
+• Åtgärdat: vissa ELK-BLEDOM Bluetooth-lampor reagerade inte. Nu tänds de och byter färg och ljusstyrka.

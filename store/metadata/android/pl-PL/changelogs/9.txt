@@ -1,1 +1,2 @@
-Poprawiono: niektóre światła Bluetooth ELK-BLEDOM nie reagowały. Teraz włączają się i zmieniają kolor oraz jasność.
+• Wyszukiwanie Bluetooth lepiej znajduje światła i podpowiada, co zrobić, gdy telefon nic nie widzi
+• Poprawiono: niektóre światła Bluetooth ELK-BLEDOM nie reagowały. Teraz włączają się i zmieniają kolor oraz jasność.

@@ -402,4 +402,8 @@ export const PT: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Fita com controle infravermelho: é preciso um celular com emissor infravermelho, e este não tem.",
   "Demander qu’il soit géré": "Pedir suporte",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Sua fita não aparece? Escreva para nós: vamos adicioná-la.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Feche o app original da fita: enquanto ele estiver conectado, a fita fica invisível.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Seu telefone não vê nenhum aparelho Bluetooth. Ative a localização e tente de novo.",
+  "Activer la localisation": "Ativar a localização",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Seu telefone não vê nenhum aparelho Bluetooth. Desligue e ligue o Bluetooth e tente de novo.",
 };

@@ -403,4 +403,8 @@ export const PL: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Taśma z pilotem na podczerwień: potrzebny jest telefon z nadajnikiem podczerwieni, a ten go nie ma.",
   "Demander qu’il soit géré": "Poproś o obsługę",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Twoja taśma się nie pojawia? Napisz do nas, a ją dodamy.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Zamknij oryginalną aplikację taśmy: dopóki jest połączona, taśma pozostaje niewidoczna.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Telefon nie widzi żadnego urządzenia Bluetooth. Włącz lokalizację i spróbuj ponownie.",
+  "Activer la localisation": "Włącz lokalizację",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Telefon nie widzi żadnego urządzenia Bluetooth. Wyłącz i włącz Bluetooth, a potem spróbuj ponownie.",
 };

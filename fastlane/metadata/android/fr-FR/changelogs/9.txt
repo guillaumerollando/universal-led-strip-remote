@@ -1,1 +1,2 @@
-Corrigé : certaines lumières Bluetooth ELK-BLEDOM ne réagissaient pas. Elles s'allument, changent de couleur et de luminosité.
+• La recherche Bluetooth trouve mieux les lumières, et explique quoi faire quand le téléphone ne voit rien
+• Corrigé : certaines lumières Bluetooth ELK-BLEDOM ne réagissaient pas. Elles s'allument, changent de couleur et de luminosité.

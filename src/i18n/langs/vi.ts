@@ -402,4 +402,8 @@ export const VI: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Dải đèn có điều khiển hồng ngoại: cần điện thoại có bộ phát hồng ngoại, và máy này không có.",
   "Demander qu’il soit géré": "Yêu cầu hỗ trợ",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Không thấy dải đèn của bạn? Hãy viết cho chúng tôi, chúng tôi sẽ thêm vào.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Đóng ứng dụng gốc của dải đèn: khi ứng dụng đó đang kết nối, dải đèn sẽ không hiện.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Điện thoại không thấy thiết bị Bluetooth nào. Hãy bật vị trí rồi thử lại.",
+  "Activer la localisation": "Bật vị trí",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Điện thoại không thấy thiết bị Bluetooth nào. Hãy tắt rồi bật lại Bluetooth, sau đó thử lại.",
 };

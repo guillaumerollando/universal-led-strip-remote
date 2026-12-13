@@ -402,4 +402,8 @@ export const HU: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Infravörös távirányítós szalag: infravörös adóval rendelkező telefon kell hozzá, és ennek nincs.",
   "Demander qu’il soit géré": "Támogatás kérése",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Nem jelenik meg a szalagod? Írj nekünk, és hozzáadjuk.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Zárd be a szalag eredeti alkalmazását: amíg csatlakozik, a szalag láthatatlan marad.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "A telefon egyetlen Bluetooth-eszközt sem lát. Kapcsold be a helymeghatározást, majd próbáld újra.",
+  "Activer la localisation": "Helymeghatározás bekapcsolása",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "A telefon egyetlen Bluetooth-eszközt sem lát. Kapcsold ki és be a Bluetooth-t, majd próbáld újra.",
 };

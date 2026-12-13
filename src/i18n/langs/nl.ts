@@ -403,4 +403,8 @@ export const NL: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Strip met infrarood-afstandsbediening: daarvoor is een telefoon met infraroodzender nodig, en deze heeft er geen.",
   "Demander qu’il soit géré": "Vraag om ondersteuning",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Verschijnt je strip niet? Schrijf ons: we voegen hem toe.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Sluit de originele app van de strip: zolang die verbonden is, blijft de strip onzichtbaar.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Je telefoon ziet geen enkel Bluetooth-apparaat. Zet locatie aan en probeer het opnieuw.",
+  "Activer la localisation": "Locatie aanzetten",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Je telefoon ziet geen enkel Bluetooth-apparaat. Zet Bluetooth uit en weer aan en probeer het opnieuw.",
 };

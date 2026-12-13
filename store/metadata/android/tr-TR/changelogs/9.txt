@@ -1,1 +1,2 @@
-Düzeltildi: bazı ELK-BLEDOM Bluetooth ışıkları tepki vermiyordu. Artık açılıyor, renk ve parlaklık değiştiriyorlar.
+• Bluetooth araması ışıkları daha güvenilir buluyor ve telefon hiçbir şey görmediğinde ne yapılacağını anlatıyor
+• Düzeltildi: bazı ELK-BLEDOM Bluetooth ışıkları tepki vermiyordu. Artık açılıyor, renk ve parlaklık değiştiriyorlar.

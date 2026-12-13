@@ -402,4 +402,8 @@ export const ZH_HANS: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "红外遥控灯带：需要带红外发射器的手机，而这部手机没有。",
   "Demander qu’il soit géré": "请求支持",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "找不到你的灯带？写信告诉我们，我们会添加支持。",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "关闭灯带原厂应用：它保持连接时，灯带无法被发现。",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "手机看不到任何蓝牙设备。请打开定位，然后重试。",
+  "Activer la localisation": "打开定位",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "手机看不到任何蓝牙设备。请关闭再打开蓝牙，然后重试。",
 };

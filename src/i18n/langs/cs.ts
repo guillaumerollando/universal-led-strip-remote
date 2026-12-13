@@ -402,4 +402,8 @@ export const CS: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Pásek s infračerveným ovladačem: potřebuje telefon s infračerveným vysílačem a tento ho nemá.",
   "Demander qu’il soit géré": "Požádat o podporu",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Váš pásek se nezobrazuje? Napište nám a přidáme ho.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Zavři původní aplikaci pásku: dokud je připojená, pásek zůstává neviditelný.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Telefon nevidí žádné zařízení Bluetooth. Zapni polohu a zkus to znovu.",
+  "Activer la localisation": "Zapnout polohu",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Telefon nevidí žádné zařízení Bluetooth. Vypni a znovu zapni Bluetooth a zkus to znovu.",
 };

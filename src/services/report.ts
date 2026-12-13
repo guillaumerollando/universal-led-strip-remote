@@ -5,6 +5,8 @@ import native from '../../modules/led-strip-native/src';
 import { FAMILIES } from '../core/families';
 import { lang, t } from '../i18n';
 import { getDevices } from './store';
+import { hasBlePermissions, isBluetoothOn, lastBleScan } from './ble';
+import { locationNeededButOff } from './wifiSetup';
 import { showDialog } from '../ui/Dialog';
 
 /**
@@ -19,6 +21,8 @@ export async function reportProblem(screen?: string): Promise<boolean> {
   const android = Platform.constants as { Release?: string; Brand?: string; Model?: string };
   const devices = getDevices();
   const lights = [...new Set(devices.map((d) => FAMILIES[d.family]?.label ?? d.family))].join(', ') || '—';
+  const blePerm = await hasBlePermissions().catch(() => undefined);
+  const bleOn = await isBluetoothOn().catch(() => undefined);
   const subject = `[Bug] Universal LED Strip Remote ${version}`;
   const body = [
     t('Décris ce qui s’est passé :'),
@@ -32,12 +36,26 @@ export async function reportProblem(screen?: string): Promise<boolean> {
     `${t('Langue')} : ${lang}`,
     ...(screen ? [`${t('Écran')} : ${screen}`] : []),
     `${t('Lumières')} : ${devices.length} (${lights})`,
+    `Bluetooth : ${blePerm === false ? 'not allowed' : blePerm ? 'allowed' : '—'}, ${bleOn === false ? 'off' : bleOn ? 'on' : '—'}`,
+    ...diagnostics(),
   ].join('\n');
   const url = `mailto:${SUPPORT_MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   return Linking.openURL(url).then(
     () => true,
     () => false,
   );
+}
+
+/**
+ * Ce qu'a vu la dernière recherche Bluetooth : sans ça, un « rien trouvé » ne se diagnostique pas (retours du
+ * 2026-12-11 et 12 : message vide, 0 lumière). Noms d'appareils Bluetooth seulement (ce que tout le monde autour voit).
+ */
+function diagnostics(): string[] {
+  const ble = lastBleScan();
+  const lines = [`Location : ${locationNeededButOff() ? 'off' : 'on/—'}`];
+  if (!ble.ran) return [...lines, 'Bluetooth scan : —'];
+  const names = [...ble.names].slice(0, 15).join(', ') || '—';
+  return [...lines, `Bluetooth scan : ${ble.devices.size} ${ble.error ? `(${ble.error})` : ''}`.trim(), `Bluetooth names : ${names}`];
 }
 
 let asking = false;

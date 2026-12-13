@@ -402,4 +402,8 @@ export const IT: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Striscia con telecomando a infrarossi: serve un telefono con emettitore a infrarossi, e questo non ce l’ha.",
   "Demander qu’il soit géré": "Chiedi di supportarlo",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "La tua striscia non compare? Scrivici: la aggiungiamo.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Chiudi l'app originale della striscia: finché è connessa, la striscia resta invisibile.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Il telefono non vede nessun dispositivo Bluetooth. Attiva la posizione e riprova.",
+  "Activer la localisation": "Attiva la posizione",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Il telefono non vede nessun dispositivo Bluetooth. Spegni e riaccendi il Bluetooth e riprova.",
 };

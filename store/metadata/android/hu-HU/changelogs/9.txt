@@ -1,1 +1,2 @@
-Javítva: néhány ELK-BLEDOM Bluetooth-os lámpa nem reagált. Most bekapcsolnak, és változik a színük és a fényerejük.
+• A Bluetooth-keresés megbízhatóbban találja meg a lámpákat, és elmondja, mit tegyél, ha a telefon semmit sem lát
+• Javítva: néhány ELK-BLEDOM Bluetooth-os lámpa nem reagált. Most bekapcsolnak, és változik a színük és a fényerejük.

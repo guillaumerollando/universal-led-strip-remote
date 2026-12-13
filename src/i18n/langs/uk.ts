@@ -402,4 +402,8 @@ export const UK: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Стрічка з ІЧ-пультом: потрібен телефон з ІЧ-передавачем, а в цьому його немає.",
   "Demander qu’il soit géré": "Попросити додати підтримку",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Вашої стрічки немає в списку? Напишіть нам — ми її додамо.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Закрийте рідний застосунок стрічки: поки він підключений, стрічку не видно.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Телефон не бачить жодного Bluetooth-пристрою. Увімкніть геолокацію і спробуйте знову.",
+  "Activer la localisation": "Увімкнути геолокацію",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Телефон не бачить жодного Bluetooth-пристрою. Вимкніть і знову увімкніть Bluetooth, потім спробуйте знову.",
 };

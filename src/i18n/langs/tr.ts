@@ -410,4 +410,8 @@ export const TR: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Kızılötesi kumandalı şerit: kızılötesi vericili bir telefon gerekir, bu telefonda yok.",
   "Demander qu’il soit géré": "Desteklenmesini iste",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Şeridin görünmüyor mu? Bize yaz, ekleyelim.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Şeridin kendi uygulamasını kapat: o bağlıyken şerit görünmez kalır.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Telefonun hiçbir Bluetooth cihazı görmüyor. Konumu aç ve tekrar dene.",
+  "Activer la localisation": "Konumu aç",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Telefonun hiçbir Bluetooth cihazı görmüyor. Bluetooth'u kapatıp yeniden aç ve tekrar dene.",
 };

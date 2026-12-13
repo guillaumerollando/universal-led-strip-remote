@@ -1,1 +1,2 @@
-Corrigido: algumas luzes Bluetooth ELK-BLEDOM não respondiam. Agora acendem e mudam de cor e brilho.
+• A pesquisa Bluetooth encontra as luzes com mais fiabilidade e explica o que fazer quando o telemóvel não vê nada
+• Corrigido: algumas luzes Bluetooth ELK-BLEDOM não respondiam. Agora acendem e mudam de cor e brilho.

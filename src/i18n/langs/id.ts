@@ -402,4 +402,8 @@ export const ID: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Strip dengan remote inframerah: perlu ponsel dengan pemancar inframerah, dan ponsel ini tidak punya.",
   "Demander qu’il soit géré": "Minta agar didukung",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Strip kamu tidak muncul? Tulis ke kami, kami akan menambahkannya.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Tutup aplikasi asli lampu: selama masih terhubung, lampu tidak akan terlihat.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Ponsel Anda tidak melihat perangkat Bluetooth apa pun. Aktifkan lokasi, lalu coba lagi.",
+  "Activer la localisation": "Aktifkan lokasi",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Ponsel Anda tidak melihat perangkat Bluetooth apa pun. Matikan lalu nyalakan Bluetooth, lalu coba lagi.",
 };

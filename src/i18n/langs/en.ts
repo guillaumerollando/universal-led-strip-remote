@@ -406,4 +406,8 @@ export const EN: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Strip with an infrared remote: it needs a phone with an IR blaster, and this one has none.",
   "Demander qu’il soit géré": "Ask us to support it",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Strip not showing up? Write to us: we'll add it.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Close the strip's own app: while it's connected, the strip stays invisible.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Your phone can't see any Bluetooth device. Turn on location, then try again.",
+  "Activer la localisation": "Turn on location",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Your phone can't see any Bluetooth device. Turn Bluetooth off and on again, then try again.",
 };

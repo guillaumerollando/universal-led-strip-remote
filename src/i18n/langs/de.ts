@@ -403,4 +403,8 @@ export const DE: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Streifen mit Infrarot-Fernbedienung: Dafür braucht es ein Handy mit Infrarotsender, und dieses hat keinen.",
   "Demander qu’il soit géré": "Unterstützung anfragen",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Dein Streifen taucht nicht auf? Schreib uns, wir fügen ihn hinzu.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Schließe die Original-App des Streifens: Solange sie verbunden ist, bleibt der Streifen unsichtbar.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Dein Handy sieht kein Bluetooth-Gerät. Schalte den Standort ein und versuche es erneut.",
+  "Activer la localisation": "Standort einschalten",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Dein Handy sieht kein Bluetooth-Gerät. Schalte Bluetooth aus und wieder ein und versuche es erneut.",
 };

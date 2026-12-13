@@ -1,1 +1,2 @@
-Remediat: unele lumini Bluetooth ELK-BLEDOM nu reacționau. Acum se aprind și își schimbă culoarea și luminozitatea.
+• Căutarea Bluetooth găsește luminile mai sigur și explică ce să faci când telefonul nu vede nimic
+• Remediat: unele lumini Bluetooth ELK-BLEDOM nu reacționau. Acum se aprind și își schimbă culoarea și luminozitatea.

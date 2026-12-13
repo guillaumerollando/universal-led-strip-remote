@@ -402,4 +402,8 @@ export const RO: Record<string, string> = {
   "Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.": "Bandă cu telecomandă cu infraroșu: e nevoie de un telefon cu emițător infraroșu, iar acesta nu are.",
   "Demander qu’il soit géré": "Cere să fie acceptat",
   "Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.": "Banda ta nu apare? Scrie-ne și o adăugăm.",
+  "Ferme l’appli d’origine du ruban : tant qu’elle est connectée, il reste invisible.": "Închide aplicația originală a benzii: cât timp e conectată, banda rămâne invizibilă.",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Telefonul nu vede niciun dispozitiv Bluetooth. Pornește locația, apoi încearcă din nou.",
+  "Activer la localisation": "Pornește locația",
+  "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Telefonul nu vede niciun dispozitiv Bluetooth. Oprește și pornește din nou Bluetooth-ul, apoi încearcă din nou.",
 };

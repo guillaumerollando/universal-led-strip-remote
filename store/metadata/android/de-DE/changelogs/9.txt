@@ -1,1 +1,2 @@
-Behoben: Einige ELK-BLEDOM-Bluetooth-Lichter reagierten nicht. Jetzt schalten sie sich ein und ändern Farbe und Helligkeit.
+• Die Bluetooth-Suche findet Lichter zuverlässiger und erklärt, was zu tun ist, wenn das Handy nichts sieht
+• Behoben: Einige ELK-BLEDOM-Bluetooth-Lichter reagierten nicht. Jetzt schalten sie sich ein und ändern Farbe und Helligkeit.

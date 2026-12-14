@@ -17,7 +17,8 @@ import {
 import { decodeBroadcast } from '../core/tuya/local';
 import { MAGIC_HOME_TCP_PORT, MH_QUERY, parseMhState } from '../core/protocols/magicHome';
 import { tcp } from './net';
-import { fromKasa, fromLifx, fromMdns, fromWiz, fromYeelight } from '../core/discover';
+import { fromKasa, fromLifx, fromMdns, fromTwinkly, fromWiz, fromYeelight } from '../core/discover';
+import { parseTwinklyReply, TWINKLY_PORT, TWINKLY_PROBE } from '../core/protocols/twinkly';
 import { parseWizReply, WIZ_PORT, WIZ_PROBE, WIZ_SYSTEM_CONFIG } from '../core/protocols/wiz';
 import { KASA_PORT, KASA_PROBE, kasaEncrypt, parseKasaReply } from '../core/protocols/kasa';
 import { MDNS_ADDRESS, MDNS_PORT, MDNS_SERVICES, mdnsDevices, mdnsQuery, parseMdns } from '../core/mdns';
@@ -260,6 +261,28 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
         void subnetBroadcast().then((subnet) => {
           if (stopped) return;
           for (const t of ['255.255.255.255', ...(subnet ? [subnet] : [])]) kasa.send(kasaProbe, undefined, undefined, KASA_PORT, t);
+        });
+      }, delay),
+    );
+  }
+
+  // Twinkly : 0x01 « discover » en broadcast sur 5555 (xled-docs).
+  const twinkly = openRaw(0, (bytes, from) => {
+    const r = parseTwinklyReply(bytes);
+    if (r) report(fromTwinkly(r.name, from.address));
+  });
+  sockets.push(twinkly);
+  for (const delay of [500, 2500]) {
+    timers.push(
+      setTimeout(() => {
+        try {
+          twinkly.setBroadcast(true);
+        } catch {
+          // pas encore liée
+        }
+        void subnetBroadcast().then((subnet) => {
+          if (stopped) return;
+          for (const t of ['255.255.255.255', ...(subnet ? [subnet] : [])]) twinkly.send(Buffer.from(TWINKLY_PROBE), undefined, undefined, TWINKLY_PORT, t);
         });
       }, delay),
     );

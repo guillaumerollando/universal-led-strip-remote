@@ -15,7 +15,10 @@ export async function http(ip: string, call: HttpCall, timeoutMs = 4000): Promis
     const res = await fetch(`http://${ip}${call.port ? `:${call.port}` : ''}${call.path}`, {
       method: call.method,
       // Un texte part tel quel (fichier écrit dans un ruban OpenBeken), le reste en JSON.
-      headers: call.body === undefined ? undefined : { 'Content-Type': typeof call.body === 'string' ? 'text/plain' : 'application/json' },
+      headers: {
+        ...(call.body === undefined ? {} : { 'Content-Type': typeof call.body === 'string' ? 'text/plain' : 'application/json' }),
+        ...call.headers,
+      },
       body: call.body === undefined ? undefined : typeof call.body === 'string' ? call.body : JSON.stringify(call.body),
       signal: controller.signal,
     });

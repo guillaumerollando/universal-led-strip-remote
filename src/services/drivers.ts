@@ -63,6 +63,7 @@ import { AMBIANCE_EFFECT_PREFIX, CREATION_EFFECT_ID, COLORED_ANIMS, decodeMotif,
 import { LEDNET_PRESETS } from '../core/protocols/presets';
 import { ELK_CATALOG, LEDNET_CATALOG, MELK_CATALOG } from '../core/effectCatalog';
 import { dim, uuid16, type BleProfile, type Effect, type Rgb } from '../core/protocols/types';
+import { twinklyBrightness, twinklyColor, twinklyGestalt, twinklyLogin, twinklyMode, twinklyVerify } from '../core/protocols/twinkly';
 import { WIZ_PORT, wizBrightness, wizColor, wizPower, wizWhite } from '../core/protocols/wiz';
 import { KASA_PORT, kasaBrightness, kasaColor, kasaPower, kasaTcpFrame, kasaWhite } from '../core/protocols/kasa';
 import { LIFX_PORT, lifxColor, lifxPower, lifxWhite, macBytes, yeelightBrightness, yeelightColor, yeelightOk, yeelightPower, yeelightWhite } from '../core/protocols/udp';
@@ -535,6 +536,42 @@ const kasaDriver: Driver = {
   hasColor: (t) => t.meta?.color !== '0',
 };
 
+/** Twinkly : version d'API et jeton par adresse, gardés en mémoire (le jeton dure ~4 h ; renouvelé avant). */
+const twinklySessions = new Map<string, { api: 1 | 2; token: string; until: number }>();
+async function twinklySession(t: DriverTarget): Promise<{ api: 1 | 2; token: string }> {
+  const known = twinklySessions.get(t.address);
+  if (known && known.until > Date.now()) return known;
+  const api: 1 | 2 = (await http(t.address, twinklyGestalt(1), 2500).then(() => true, () => false)) ? 1 : 2;
+  const challenge = btoa(String.fromCharCode(...Array.from({ length: 32 }, () => Math.floor(Math.random() * 256))));
+  const login = (await http(t.address, twinklyLogin(api, challenge))) as { authentication_token?: string; authentication_token_expires_in?: number };
+  if (!login?.authentication_token) throw new Error(tr('Pas de réponse : vérifie qu’il est allumé et sur le même Wi-Fi.'));
+  await http(t.address, twinklyVerify(api, login.authentication_token));
+  const session = { api, token: login.authentication_token, until: Date.now() + Math.max(60, (login.authentication_token_expires_in ?? 14400) - 300) * 1000 };
+  twinklySessions.set(t.address, session);
+  return session;
+}
+/** Une commande Twinkly ; si le jeton a expiré entre-temps (401), on en refait un et on réessaie une fois. */
+async function twinklyDo(t: DriverTarget, calls: (s: { api: 1 | 2; token: string }) => HttpCall[]): Promise<void> {
+  for (let attempt = 0; ; attempt++) {
+    const s = await twinklySession(t);
+    try {
+      for (const call of calls(s)) await http(t.address, call);
+      return;
+    } catch (e) {
+      twinklySessions.delete(t.address);
+      if (attempt) throw e;
+    }
+  }
+}
+const twinklyDriver: Driver = {
+  // Rallumer : la couleur choisie dans l'appli, sinon l'animation enregistrée dans la guirlande (comme ttls).
+  power: (t, on) => twinklyDo(t, (s) => [twinklyMode(s.api, s.token, on ? (t.state?.rgb ? 'color' : 'movie') : 'off')]),
+  // API v1 : la couleur puis le mode ; v2 : l'inverse (ttls, set_static_colour).
+  color: (t, rgb) =>
+    twinklyDo(t, (s) => (s.api === 1 ? [twinklyColor(1, s.token, rgb), twinklyMode(1, s.token, 'color')] : [twinklyMode(2, s.token, 'color'), twinklyColor(2, s.token, rgb)])),
+  brightness: (t, p) => twinklyDo(t, (s) => [twinklyBrightness(s.api, s.token, p)]),
+};
+
 const lifxMac = (t: DriverTarget): number[] => macBytes(t.meta?.mac ?? '');
 const lifx: Driver = {
   power: (t, on) => udpSend(t.address, LIFX_PORT, lifxPower(lifxMac(t), on)),
@@ -594,6 +631,7 @@ const DRIVERS: Partial<Record<FamilyId, Driver>> = {
   yeelight,
   lifx,
   wiz: wizDriver,
+  twinkly: twinklyDriver,
   kasa: kasaDriver,
   nanoleaf,
   elgato,

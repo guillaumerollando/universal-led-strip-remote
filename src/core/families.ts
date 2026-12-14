@@ -31,6 +31,7 @@ export type FamilyId =
   | 'lifx'
   | 'wiz'
   | 'kasa'
+  | 'twinkly'
   | 'nanoleaf'
   | 'elgato'
   | 'hue-bridge'
@@ -280,6 +281,15 @@ export const FAMILIES: Record<FamilyId, Family> = {
     capabilities: FULL,
     note: 'Rubans et ampoules Kasa au protocole local historique (XOR, port 9999, python-kasa). Les Tapo et Kasa récents (KLAP) demandent le compte TP-Link.',
     brand: 'TP-Link Kasa',
+  },
+  twinkly: {
+    id: 'twinkly',
+    label: 'Twinkly',
+    transport: 'wifi',
+    apps: [{ name: 'Twinkly', playQuery: 'Twinkly' }],
+    capabilities: FULL,
+    note: 'Guirlandes Twinkly : découverte UDP 5555, API locale « xled » avec jeton sans secret (xled-docs, ttls).',
+    brand: 'Twinkly',
   },
   nanoleaf: {
     id: 'nanoleaf',

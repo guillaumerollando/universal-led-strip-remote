@@ -85,6 +85,8 @@ export function lightKind(d: Describable & { transport?: string }): LightKind {
       return d.meta?.pixels ? 'strip' : /bulb|ampoule|lamp/.test(model) ? 'bulb' : stripLike ? 'strip' : 'light';
     case 'wiz':
       return d.meta?.strip ? 'strip' : 'bulb';
+    case 'twinkly':
+      return 'light';
     case 'kasa':
       return d.meta?.strip === '1' ? 'strip' : 'bulb';
     case 'magichome-wifi':

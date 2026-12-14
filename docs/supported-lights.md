@@ -46,6 +46,7 @@ These controllers accept a single Bluetooth connection: close the maker app befo
 | Elgato Light Strip | mDNS `_elg._tcp` | to confirm |
 | Magic Home / Zengge Wi-Fi | UDP 48899 | to confirm |
 | WiZ (incl. Philips Smart LED Wi-Fi) | UDP 38899 broadcast | to confirm; recent “pro” firmware rejects unsigned commands |
+| Twinkly | UDP 5555 broadcast, local “xled” API | to confirm |
 | TP-Link Kasa (KL4xx strips, KL1xx bulbs) | UDP 9999 broadcast (legacy protocol) | to confirm; KLAP firmware and Tapo need the TP-Link account, not supported |
 | Tuya / Smart Life (stock firmware) | UDP 6666 / 6667 announcements | recognized only, see below |
 

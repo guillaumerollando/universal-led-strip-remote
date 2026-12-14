@@ -3,6 +3,7 @@ import { fromKasa, fromWiz } from '../discover';
 import { productName, lightKind } from '../describe';
 import { KASA_PROBE, kasaColor, kasaDecrypt, kasaEncrypt, kasaPower, kasaTcpFrame, parseKasaReply } from '../protocols/kasa';
 import { parseWizReply, wizBrightness, wizColor, wizPower } from '../protocols/wiz';
+import { parseTwinklyReply, twinklyBrightness, twinklyMode } from '../protocols/twinkly';
 
 describe('WiZ', () => {
   it('lit la réponse à la découverte et le nom du module', () => {
@@ -41,5 +42,18 @@ describe('Kasa', () => {
   it('parle au bon service selon ruban ou ampoule', () => {
     expect(JSON.parse(kasaPower(true, true))).toEqual({ 'smartlife.iot.lightStrip': { set_light_state: { on_off: 1 } } });
     expect(Object.keys(JSON.parse(kasaColor(false, { r: 255, g: 0, b: 0 })))).toEqual(['smartlife.iot.smartbulb.lightingservice']);
+  });
+});
+
+describe('Twinkly', () => {
+  it('lit la réponse à la découverte (IP à l’envers, « OK », nom)', () => {
+    const bytes = [5, 1, 168, 192, 0x4f, 0x4b, ...Array.from('Twinkly_ABC123', (c) => c.charCodeAt(0)), 0];
+    expect(parseTwinklyReply(bytes)).toEqual({ ip: '192.168.1.5', name: 'Twinkly_ABC123' });
+    expect(parseTwinklyReply([1, 2, 3])).toBeNull();
+  });
+  it('passe le jeton et l’URL de la bonne version d’API', () => {
+    expect(twinklyMode(2, 'tok', 'off')).toMatchObject({ path: '/xled/v2/application/mode', body: { mode: 'off' }, headers: { 'X-Auth-Token': 'tok' } });
+    expect(twinklyMode(1, 'tok', 'color').path).toBe('/xled/v1/led/mode');
+    expect(twinklyBrightness(1, 'tok', 50).body).toEqual({ type: 'A', value: 50 });
   });
 });

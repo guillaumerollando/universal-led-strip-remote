@@ -11,6 +11,8 @@ export interface HttpCall {
   body?: unknown;
   /** Port, si ce n'est pas 80. */
   port?: number;
+  /** En-têtes en plus (jeton Twinkly…). */
+  headers?: Record<string, string>;
 }
 
 /** Comment écrire à un contrôleur Bluetooth : service, caractéristique, trames d'ouverture. */

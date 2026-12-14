@@ -67,3 +67,6 @@ export const fromWiz = (mac: string, ip: string, moduleName?: string, signed?: b
 /** Lumière Kasa qui a répondu à la découverte (UDP 9999). */
 export const fromKasa = (k: KasaInfo, ip: string): DetectedDevice =>
   wifi(`wifi:kasa:${k.id || ip}`, 'kasa', k.alias, ip, { model: k.model, meta: { strip: k.strip ? '1' : '0', color: k.color ? '1' : '0' } });
+
+/** Guirlande Twinkly qui a répondu à la découverte (UDP 5555) ; son nom (« Twinkly_ABC123 ») est unique. */
+export const fromTwinkly = (name: string, ip: string): DetectedDevice => wifi(`wifi:twinkly:${name}`, 'twinkly', name, ip);

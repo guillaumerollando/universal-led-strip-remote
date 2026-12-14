@@ -10,7 +10,16 @@ import { kelvinToMired } from '../white';
 // ── Triones / HappyLighting (noms Triones, QHM-, LEDBlue, Dream~, Flash) ──────────────
 // Source : ha-triones, « Magic Blue » (Arduino). Service FFD5, écriture FFD9.
 
-export const TRIONES: BleProfile = { service: uuid16('ffd5'), write: uuid16('ffd9') };
+export const TRIONES: BleProfile = {
+  service: uuid16('ffd5'),
+  write: uuid16('ffd9'),
+  // Certains modèles (Magic Blue, QHM) n'ont que FFE5/FFE9 (sysofwan/ha-triones, Bluetooth-Devices/led-ble).
+  alternatives: [
+    { service: uuid16('ffe5'), write: uuid16('ffe9') },
+    { service: uuid16('ffd0'), write: uuid16('ffd4') },
+  ],
+  gapMs: 100,
+};
 
 export const trionesPower = (on: boolean): number[] => [0xcc, on ? 0x23 : 0x24, 0x33];
 export const trionesColor = ({ r, g, b }: Rgb): number[] => [0x56, r, g, b, 0x00, 0xf0, 0xaa];
@@ -21,7 +30,15 @@ export const trionesEffect = (code: number, speedPercent = 55): number[] => [0xb
 // Source : flux_led / led-ble. Service FFFF, écriture FF01. Les messages Magic Home (voir `magicHome.ts`)
 // sont emballés dans une enveloppe : 00, compteur, 80 00, longueur sur 2 octets, longueur + 1, 0B, message.
 
-export const ZENGGE: BleProfile = { service: uuid16('ffff'), write: uuid16('ff01') };
+// Pause : « do not follow this up with a 0x3B … the second write lands ~1ms later … cancels the colour change »
+// (8none1/lednetwf_ble, device.py).
+export const ZENGGE: BleProfile = { service: uuid16('ffff'), write: uuid16('ff01'), gapMs: 150 };
+
+/** Marche / arrêt des Zengge récents (0x3B 23/24 ; lednetwf_ble : « products that are not in the database keep 0x3B »). */
+export function zenggePower(on: boolean): number[] {
+  const body = [0x3b, on ? 0x23 : 0x24, 0, 0, 0, 0, 0, 0, 0, 0x32, 0, 0];
+  return [...body, checksum(body)];
+}
 
 export function zenggeWrap(inner: number[], counter: number): number[] {
   const len = inner.length;
@@ -31,14 +48,17 @@ export function zenggeWrap(inner: number[], counter: number): number[] {
 /** Couleur en teinte / saturation / valeur (contrôleurs Zengge récents, commande 0x3B). À confirmer. */
 export function zenggeHsv(rgb: Rgb): number[] {
   const { h, s, v } = rgbToHsv(rgb);
-  const body = [0x3b, 0xa1, clamp(h / 2, 0, 180), clamp(s * 100, 0, 100), clamp(v * 100, 0, 100), 0, 0, 0, 0, 0, 0, 0];
+  // Teinte sur 9 bits : les 8 de poids fort, puis le dernier en tête de l'octet de saturation (lednetwf_ble, 0x3B).
+  const hue = clamp(h, 0, 359);
+  const body = [0x3b, 0xa1, hue >> 1, ((hue & 1) << 7) | clamp(s * 100, 0, 100), clamp(v * 100, 0, 100), 0, 0, 0, 0, 0, 0, 0];
   return [...body, checksum(body)];
 }
 
 // ── SP110E et cousins (rubans à pixels, noms SP1xxE) ──────────────────────────────────
 // Source : SP110E-HASS, sp110e (npm). Service FFE0, écriture FFE1, commandes de 4 octets [a, b, c, code].
 
-export const SP110E: BleProfile = { service: uuid16('ffe0'), write: uuid16('ffe1') };
+// uniled écrit avec accusé (« Do not use! » pour l'écriture sans) et attend 0,4 s entre deux commandes (device.py).
+export const SP110E: BleProfile = { service: uuid16('ffe0'), write: uuid16('ffe1'), withResponse: true, gapMs: 400 };
 
 export const sp110ePower = (on: boolean): number[] => [0x00, 0x00, 0x00, on ? 0xaa : 0xab];
 export const sp110eColor = ({ r, g, b }: Rgb): number[] => [r, g, b, 0x1e];
@@ -143,4 +163,65 @@ export const goveeBleBrightness = (model: string, percent: number): number[] =>
 export function goveeBleColor(model: string, { r, g, b }: Rgb): number[] {
   if (GOVEE_SEGMENTS.has(model)) return goveeBleFrame(0x05, [0x15, 0x01, r, g, b, 0, 0, 0, 0, 0, 0xff, 0x7f]);
   return goveeBleFrame(0x05, [GOVEE_MODE_D.has(model) ? 0x0d : 0x02, r, g, b]);
+}
+
+// ── SP107E (« LED Chord ») ────────────────────────────────────────────────────────────
+// Source : monty68/uniled, lib/ble/led_chord.py. Mêmes trames de 4 octets que le SP110E, autres codes.
+
+export const sp107ePower = (on: boolean): number[] => [0x00, 0x00, 0x00, on ? 0xaa : 0xbb];
+/** Couleur fixe : on repasse d'abord en effet « statique » (0xB5), sinon la couleur ne s'affiche pas pendant un effet. */
+export const sp107eColor = ({ r, g, b }: Rgb): number[][] => [[0xb5, 0x00, 0x00, 0x08], [r, g, b, 0x0c]];
+export const sp107eBrightness = (percent: number): number[] => [clamp((percent / 100) * 255, 0, 255), 0x00, 0x00, 0x0a];
+
+// ── BanlanX SP6xxE ────────────────────────────────────────────────────────────────────
+// Source : monty68/uniled, lib/ble/banlanx2.py (SP611E, SP617E, SP620E, SP621E) et banlanx3.py (SP613E, SP614E,
+// SP623E, SP624E). Même service FFE0/FFE1 que le SP110E, écriture avec accusé, 0,4 s entre deux commandes.
+
+export type BanlanxVersion = 2 | 3;
+export const banlanxVersion = (name: string): BanlanxVersion | null =>
+  /^SP6(11|17|20|21)E/i.test(name) ? 2 : /^SP6(13|14|23|24)E/i.test(name) ? 3 : null;
+const level255 = (percent: number): number => clamp((percent / 100) * 255, 0, 255);
+export const banlanxPower = (v: BanlanxVersion, on: boolean): number[] => (v === 2 ? [0xa0, 0x62, 0x01, on ? 1 : 0] : [0x0f, 0x01, on ? 1 : 0]);
+/** Couleur : d'abord l'effet « couleur unie », puis la couleur avec sa luminosité. */
+export const banlanxColor = (v: BanlanxVersion, { r, g, b }: Rgb, percent: number): number[][] =>
+  v === 2
+    ? [[0xa0, 0x63, 0x01, 0xbe], [0xa0, 0x69, 0x04, r, g, b, level255(percent)]]
+    : [[0x15, 0x01, 0x63], [0x13, 0x04, r, g, b, level255(percent)]];
+export const banlanxBrightness = (v: BanlanxVersion, percent: number): number[] =>
+  v === 2 ? [0xa0, 0x66, 0x01, level255(percent)] : [0x12, 0x01, level255(percent)];
+
+// ── Keepsmile « nouvelle puce » (noms KS03~…) ─────────────────────────────────────────
+// Source : themooer1/cheshire, hal/compilers/ks03_new. Service AFD0, écriture AFD1. Luminosité 0-254.
+
+export const KEEPSMILE: BleProfile = { service: uuid16('afd0'), write: uuid16('afd1'), gapMs: 100 };
+export const keepsmilePower = (on: boolean): number[] => [0x5b, on ? 0xf0 : 0x0f, 0x00, 0xb5];
+export const keepsmileColor = ({ r, g, b }: Rgb, percent: number): number[] => [0x5a, 0x00, 0x01, r, g, b, 0x00, clamp((percent / 100) * 254, 0, 254), 0x00, 0xa5];
+
+// ── Contrôleurs sur « Nordic UART » (6e400001…) ───────────────────────────────────────
+// HiLighting L7161 / L7183 (8none1/hilighting_homeassistant), DMRRBA (elkbledom, models.json), Moonside
+// (laurenzse/Moonside-Lamp-BLE-Control, commandes en texte, écriture avec accusé).
+
+const NUS_SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+const NUS_WRITE = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+export const NUS: BleProfile = { service: NUS_SERVICE, write: NUS_WRITE, gapMs: 100 };
+export const NUS_ACK: BleProfile = { ...NUS, withResponse: true };
+
+export type NusKind = 'hilighting' | 'dmrrba' | 'moonside';
+export const nusKind = (name: string): NusKind => (/^MOONSIDE/i.test(name) ? 'moonside' : /^DMRRBA/i.test(name) ? 'dmrrba' : 'hilighting');
+const ascii = (text: string): number[] => Array.from(text, (c) => c.charCodeAt(0));
+const pad3 = (n: number): string => String(clamp(n, 0, 999)).padStart(3, '0');
+
+export function nusPower(kind: NusKind, on: boolean): number[] {
+  if (kind === 'moonside') return ascii(on ? 'LEDON' : 'LEDOFF');
+  return [kind === 'dmrrba' ? 0x5a : 0x55, 0x01, 0x02, on ? 1 : 0];
+}
+export function nusColor(kind: NusKind, { r, g, b }: Rgb): number[] {
+  if (kind === 'moonside') return ascii(`COLOR${pad3(r)}${pad3(g)}${pad3(b)}`);
+  return [kind === 'dmrrba' ? 0x5a : 0x55, 0x07, 0x01, r, g, b];
+}
+export function nusBrightness(kind: NusKind, percent: number): number[] {
+  if (kind === 'moonside') return ascii(`BRIGH${pad3((percent / 100) * 120)}`);
+  if (kind === 'dmrrba') return [0x5a, 0x03, 0x01, clamp(percent, 0, 100), 0x00];
+  // HiLighting : 16 niveaux (0-15).
+  return [0x55, 0x03, 0x01, 0xff, clamp((percent / 100) * 15, 0, 15)];
 }

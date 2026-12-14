@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { elkBrightnessFrames, elkColor, elkColorFrames, elkEffect, elkEffects, elkInit, elkPower, elkPowerFrames, elkSpeed } from '../elk';
-import { identifyBle, parseGoveeReply, parseMagicHomeReply, tuyaFromBroadcast } from '../identify';
+import { ELK_NEW_CHIP_SERVICE, elkBrightness, elkBrightnessFrames, elkColor, elkColorFrames, elkEffect, elkEffects, elkInit, elkPower, elkPowerFrames, elkSpeed, resolveElk } from '../elk';
+import { elkModel, identifyBle, parseGoveeReply, parseMagicHomeReply, tuyaFromBroadcast } from '../identify';
 
 const hex = (bytes: number[]) => bytes.map((b) => b.toString(16).padStart(2, '0')).join('');
 
@@ -92,5 +92,71 @@ describe('ELK-BLEDOM : deux jeux de trames', () => {
     expect(elkPowerFrames('melk', true).map(hex)).toEqual(['7e0404f00001ff00ef']);
     expect(elkColorFrames('bledob', { r: 1, g: 2, b: 3 })).toHaveLength(1);
     expect(elkBrightnessFrames('melk', 10)).toHaveLength(1);
+  });
+});
+
+describe('variantes ELK (models.json d’elkbledom)', () => {
+  it('choisit la variante d’après le nom, du plus précis au plus vague', () => {
+    expect(elkModel('MELK-OA21   92')).toBe('melk');
+    expect(elkModel('MELK-OF21')).toBe('melk-of21');
+    expect(elkModel('MELK-OG10W')).toBe('melk-og10');
+    expect(elkModel('MELK-OC10')).toBe('melk-ox');
+    expect(elkModel('ELK-BLEDDM')).toBe('bleddm');
+    expect(elkModel('ELK-BULB2')).toBe('bulb2');
+    expect(elkModel('ELK-BULB')).toBe('bulb');
+    expect(elkModel('ELK-BTCW')).toBe('btcw');
+    expect(elkModel('KS03-12AB')).toBe('ks03');
+    expect(elkModel('JACKYLED')).toBe('jacky');
+    expect(elkModel('LEDDMX-00-1234')).toBe('xrocker');
+    expect(elkModel('ELK-BLEDOM   ')).toBe('elk');
+  });
+
+  it('reconnaît la nouvelle puce ELK-BLEDOM à son service de mise à jour', () => {
+    expect(resolveElk('elk', new Set([ELK_NEW_CHIP_SERVICE]))).toBe('elk13');
+    expect(resolveElk('elk', new Set())).toBe('elk');
+    expect(resolveElk('melk', new Set([ELK_NEW_CHIP_SERVICE]))).toBe('melk');
+    expect(elkPowerFrames('elk13', true).map(hex)).toEqual(['7e0404f00001ff00ef']);
+    expect(hex(elkEffect('elk13', 0x88))).toBe('7e07038803ffff00ef');
+  });
+
+  it('reprend les trames sourcées des autres variantes', () => {
+    expect(hex(elkColor('bledob', { r: 1, g: 2, b: 3 }))).toBe('7e0705030102030aef');
+    expect(hex(elkEffect('bledob', 0x88))).toBe('7e07038803ffff00ef');
+    expect(hex(elkBrightness('bleddm', 50))).toBe('7e040132ff00ff00ef');
+    expect(hex(elkPower('bulb2', false))).toBe('7e00040100000000ef');
+    expect(hex(elkPower('melk-og10', true))).toBe('7e0704ff00010201ef');
+    expect(hex(elkPower('melk-og10', false))).toBe('7e07040000000200ef');
+    expect(elkInit('melk-of21')).toHaveLength(2);
+    expect(hex(elkColor('jacky', { r: 1, g: 2, b: 3 }))).toBe('7e07050301030200ef');
+    expect(elkColorFrames('xrocker', { r: 1, g: 2, b: 3 }).map(hex)).toEqual(['7bff0503010203ffbf', '7bff0701020300ffbf']);
+    expect(elkColorFrames('btcw', { r: 1, g: 2, b: 3 })).toEqual([]);
+    expect(elkEffects('melk-ox').map((e) => e.code)).toContain(16);
+    expect(elkPowerFrames('ledble', true).map(hex)).toEqual(['7e00040100000000ef', '7eff0401ffffffffef']);
+  });
+});
+
+describe('reconnaissance par nom et par données', () => {
+  const adv = (name: string | null, extra: object = {}) => identifyBle({ id: 'AA', name, ...extra });
+  it('sépare SP110E, SP107E et BanlanX', () => {
+    expect(adv('SP110E')?.family).toBe('sp110e');
+    expect(adv('SP107E')?.family).toBe('sp107e');
+    expect(adv('SP621E')?.family).toBe('banlanx');
+    expect(adv('SP601E')).toBeNull();
+  });
+  it('reconnaît un BanlanX renommé à ses données de fabricant', () => {
+    expect(adv('Salon', { manufacturer: [0x53, 0x50, 0x0d, 0x00] })).toMatchObject({ family: 'banlanx', model: 'v2' });
+    expect(adv(null, { manufacturer: [0x53, 0x50, 0x09, 0x00] })).toMatchObject({ family: 'banlanx', model: 'v3' });
+  });
+  it('reconnaît une lampe Govee sans nom', () => {
+    expect(adv(null, { serviceUUIDs: ['00010203-0405-0607-0809-0a0b0c0d2b11'] })?.family).toBe('govee');
+  });
+  it('ajoute les préfixes manquants', () => {
+    expect(adv('KS03~A1B2')?.family).toBe('keepsmile');
+    expect(adv('KS03-A1B2')?.family).toBe('elk-bledom');
+    expect(adv('LEDBLE-01-9201')?.family).toBe('zengge-ble');
+    expect(adv('IOTWF123')?.family).toBe('zengge-ble');
+    expect(adv('LD-0003')?.family).toBe('triones');
+    expect(adv('MOONSIDE-S1')?.family).toBe('nus-led');
+    expect(adv('XSL-0001')?.family).toBe('elk-bledom');
   });
 });

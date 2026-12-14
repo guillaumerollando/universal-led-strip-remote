@@ -413,4 +413,5 @@ export const AR: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "هاتفك لا يرى أي جهاز بلوتوث. فعّل الموقع ثم أعد المحاولة.",
   "Activer la localisation": "تفعيل الموقع",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "هاتفك لا يرى أي جهاز بلوتوث. أطفئ البلوتوث ثم شغّله، ثم أعد المحاولة.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "في تطبيق Hue، اجعل المصباح قابلاً للاكتشاف (الإعدادات › المساعدات الصوتية)، ثم أعد المحاولة.",
 };

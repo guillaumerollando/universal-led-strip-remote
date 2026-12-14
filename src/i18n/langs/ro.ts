@@ -406,4 +406,5 @@ export const RO: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Telefonul nu vede niciun dispozitiv Bluetooth. Pornește locația, apoi încearcă din nou.",
   "Activer la localisation": "Pornește locația",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Telefonul nu vede niciun dispozitiv Bluetooth. Oprește și pornește din nou Bluetooth-ul, apoi încearcă din nou.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "În aplicația Hue, fă lampa vizibilă (Setări › Asistenți vocali), apoi încearcă din nou.",
 };

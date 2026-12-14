@@ -406,4 +406,5 @@ export const JA: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "スマートフォンから Bluetooth 機器が一つも見えません。位置情報をオンにして、もう一度お試しください。",
   "Activer la localisation": "位置情報をオンにする",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "スマートフォンから Bluetooth 機器が一つも見えません。Bluetooth をオフにして再度オンにし、もう一度お試しください。",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "Hue アプリでランプを検出可能にして（設定 › 音声アシスタント）、もう一度お試しください。",
 };

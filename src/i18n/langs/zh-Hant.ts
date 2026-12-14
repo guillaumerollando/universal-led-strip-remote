@@ -406,4 +406,5 @@ export const ZH_HANT: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "手機看不到任何藍牙裝置。請開啟定位，然後重試。",
   "Activer la localisation": "開啟定位",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "手機看不到任何藍牙裝置。請關閉再開啟藍牙，然後重試。",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "在 Hue App 中讓燈可被發現（設定 › 語音助理），然後再試一次。",
 };

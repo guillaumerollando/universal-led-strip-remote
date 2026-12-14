@@ -2,7 +2,7 @@ import { Buffer } from 'buffer';
 import { PermissionsAndroid, Platform } from 'react-native';
 import { BleManager, ScanMode, State } from 'react-native-ble-plx';
 
-import { ELK_SERVICE, ELK_WRITE_CHAR, elkInit, type ElkModel } from '../core/elk';
+import { ELK_SPECS, elkInit, resolveElk, type ElkModel } from '../core/elk';
 import { identifyBle, type DetectedDevice } from '../core/identify';
 import type { BleProfile } from '../core/protocols/types';
 import { withTimeout } from '../core/timeout';
@@ -92,7 +92,8 @@ export function scanBle(onDevice: (device: DetectedDevice) => void, durationMs: 
       const name = device.localName ?? device.name;
       stats.devices.add(device.id);
       if (name && stats.names.size < 30) stats.names.add(name.trim());
-      const found = identifyBle({ id: device.id, name, rssi: device.rssi, serviceUUIDs: device.serviceUUIDs });
+      const manufacturer = device.manufacturerData ? [...Buffer.from(device.manufacturerData, 'base64')] : null;
+      const found = identifyBle({ id: device.id, name, rssi: device.rssi, serviceUUIDs: device.serviceUUIDs, manufacturer });
       if (found && !seen.has(found.key)) {
         seen.add(found.key);
         onDevice(found);
@@ -108,9 +109,32 @@ export function scanBle(onDevice: (device: DetectedDevice) => void, durationMs: 
 
 // ── Envoi de trames (toutes familles) ────────────────────────────────────────────
 
+/** Ce qu'on sait d'un contrôleur une fois connecté : ses services et ce que permet chaque caractéristique. */
+export interface BleLink {
+  /** UUID longs, en minuscules. */
+  services: Set<string>;
+  /** `service|caractéristique` → modes d'écriture permis. */
+  chars: Map<string, { withResponse: boolean; withoutResponse: boolean }>;
+}
+
 /** Connexions ouvertes, gardées un moment pour enchaîner les réglages sans se reconnecter. */
-type Session = { ready: Promise<void>; idle?: ReturnType<typeof setTimeout>; off?: { remove: () => void } };
+type Session = {
+  ready: Promise<BleLink>;
+  idle?: ReturnType<typeof setTimeout>;
+  off?: { remove: () => void };
+  /** Profils dont les trames d'ouverture sont déjà parties sur cette connexion. */
+  opened: Set<string>;
+  /** Fin de la dernière écriture et pause demandée après elle (contrôleurs qui perdent les trames trop rapprochées). */
+  lastWrite: number;
+  lastGap: number;
+  /** Envois en file : deux réglages rapprochés ne s'entremêlent pas. */
+  queue: Promise<void>;
+};
 const sessions = new Map<string, Session>();
+/** Ce qu'a montré la dernière connexion (pour le rapport de bug : services de l'appareil, erreur). */
+let lastLink: { name?: string; services: string[]; error?: string } | undefined;
+export const lastBleLink = (): typeof lastLink => lastLink;
+
 /** Ferme une session : seulement si c'est toujours elle (une ancienne déconnexion ne doit pas effacer la nouvelle). */
 function endSession(address: string, session: Session): void {
   if (session.idle) clearTimeout(session.idle);
@@ -119,7 +143,8 @@ function endSession(address: string, session: Session): void {
 }
 const IDLE_MS = 20_000;
 /** Au-delà, le ruban est considéré injoignable (connexion et envoi compris). */
-const SEND_TIMEOUT_MS = 12_000;
+const SEND_TIMEOUT_MS = 18_000;
+const pause = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 function scheduleDisconnect(address: string): void {
   const session = sessions.get(address);
@@ -131,46 +156,126 @@ function scheduleDisconnect(address: string): void {
   }, IDLE_MS);
 }
 
-async function writeRaw(address: string, profile: BleProfile, bytes: number[]): Promise<void> {
-  const data = Buffer.from(bytes).toString('base64');
-  const ble = getManager();
-  if (profile.withResponse) await ble.writeCharacteristicWithResponseForDevice(address, profile.service, profile.write, data);
-  else await ble.writeCharacteristicWithoutResponseForDevice(address, profile.service, profile.write, data);
+const charKey = (service: string, write: string): string => `${service.toLowerCase()}|${write.toLowerCase()}`;
+
+/** Le couple service / caractéristique du profil qui existe vraiment sur l'appareil (ou le premier, à défaut). */
+function target(link: BleLink, profile: BleProfile): { service: string; write: string } {
+  const all = [{ service: profile.service, write: profile.write }, ...(profile.alternatives ?? [])];
+  return all.find((c) => link.chars.has(charKey(c.service, c.write))) ?? all[0];
 }
 
-async function connect(address: string, profile: BleProfile, session: Session): Promise<void> {
+async function writeRaw(address: string, link: BleLink, profile: BleProfile, bytes: number[]): Promise<void> {
+  const { service, write } = target(link, profile);
+  const data = Buffer.from(bytes).toString('base64');
   const ble = getManager();
-  await ble.connectToDevice(address, { timeout: 10_000 });
+  // Le profil donne la préférence ; l'appareil dit ce qu'il accepte vraiment (elkbledom #111, #114, #173).
+  const modes = link.chars.get(charKey(service, write));
+  const withResponse = modes ? (profile.withResponse ? modes.withResponse || !modes.withoutResponse : !modes.withoutResponse) : !!profile.withResponse;
+  if (withResponse) await ble.writeCharacteristicWithResponseForDevice(address, service, write, data);
+  else await ble.writeCharacteristicWithoutResponseForDevice(address, service, write, data);
+}
+
+async function discover(address: string): Promise<BleLink> {
+  const ble = getManager();
   await ble.discoverAllServicesAndCharacteristicsForDevice(address);
-  for (const frame of profile.init ?? []) await writeRaw(address, profile, frame);
-  // Un seul écouteur par connexion, retiré avec elle (avant : un de plus à chaque reconnexion).
-  session.off = ble.onDeviceDisconnected(address, () => endSession(address, session));
+  const link: BleLink = { services: new Set(), chars: new Map() };
+  for (const service of await ble.servicesForDevice(address)) {
+    const uuid = service.uuid.toLowerCase();
+    link.services.add(uuid);
+    for (const c of await ble.characteristicsForDevice(address, service.uuid).catch(() => [])) {
+      link.chars.set(charKey(uuid, c.uuid), { withResponse: c.isWritableWithResponse, withoutResponse: c.isWritableWithoutResponse });
+    }
+  }
+  return link;
 }
 
 /**
- * Envoie des trames à un contrôleur Bluetooth, en se connectant si besoin.
+ * Connexion avec un second essai : sur Android, l'erreur 133 au premier essai est fréquente, et le cache des services
+ * peut garder ceux d'un ancien appareil (led-ble et elkbledom réessaient et vident ce cache).
+ */
+async function connect(address: string, session: Session): Promise<BleLink> {
+  const ble = getManager();
+  let link: BleLink | undefined;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const device = await ble.connectToDevice(address, {
+        timeout: 6_000,
+        // Les trames Zengge 0x3B font 21 octets, plus que la taille par défaut (20) sur Android ≤ 13. Au second essai,
+        // on s'en passe : un contrôleur qui répondrait mal à cette demande ferait échouer toute la connexion.
+        requestMTU: attempt === 0 ? 185 : undefined,
+        refreshGatt: attempt > 0 ? 'OnConnected' : undefined,
+      });
+      link = await discover(address);
+      lastLink = { name: device.localName ?? device.name ?? undefined, services: [...link.services].map(shortUuid) };
+      break;
+    } catch (e) {
+      await ble.cancelDeviceConnection(address).catch(() => undefined);
+      if (attempt >= 1) {
+        lastLink = { services: [], error: (e as Error)?.message };
+        throw e;
+      }
+      await pause(400);
+    }
+  }
+  // Un seul écouteur par connexion, retiré avec elle.
+  session.off = ble.onDeviceDisconnected(address, () => endSession(address, session));
+  return link;
+}
+
+/** UUID court (« fff0 ») pour les UUID Bluetooth standard, sinon le début de l'UUID long. */
+const shortUuid = (u: string): string => (/^0000[0-9a-f]{4}-0000-1000-8000-00805f9b34fb$/.test(u) ? u.slice(4, 8) : u.slice(0, 8));
+
+async function writeAll(address: string, session: Session, link: BleLink, profile: BleProfile, frames: number[][]): Promise<void> {
+  const key = charKey(profile.service, profile.write);
+  if (profile.init?.length && !session.opened.has(key)) {
+    session.opened.add(key);
+    for (const frame of profile.init) {
+      await writeOne(address, session, link, profile, frame, profile.initGapMs ?? profile.gapMs ?? 0);
+    }
+  }
+  for (const frame of frames) await writeOne(address, session, link, profile, frame, profile.gapMs ?? 0);
+}
+
+async function writeOne(address: string, session: Session, link: BleLink, profile: BleProfile, frame: number[], gapAfter: number): Promise<void> {
+  const wait = session.lastWrite + session.lastGap - Date.now();
+  if (wait > 0) await pause(wait);
+  await writeRaw(address, link, profile, frame);
+  session.lastWrite = Date.now();
+  session.lastGap = gapAfter;
+}
+
+/** Ce qu'il faut envoyer, choisi d'après les services trouvés à la connexion. */
+export type BlePlan = { profile: BleProfile; frames: number[][] };
+
+/**
+ * Envoie des trames à un contrôleur Bluetooth, en se connectant si besoin. `plan` choisit le protocole une fois les
+ * services connus (même nom, protocoles différents : LEDBLE, ELK « nouvelle puce »…).
  * Ces contrôleurs n'acceptent qu'une connexion : si l'appli d'origine est ouverte, ça échoue.
  */
-export async function sendBle(address: string, profile: BleProfile, ...frames: number[][]): Promise<void> {
+export async function sendBlePlan(address: string, plan: (link: BleLink) => BlePlan): Promise<void> {
   let session = sessions.get(address);
   // Un envoi commence : la déconnexion pour inactivité ne doit pas tomber au milieu.
   if (session?.idle) clearTimeout(session.idle);
   if (!session) {
-    const fresh: Session = { ready: Promise.resolve() };
-    fresh.ready = connect(address, profile, fresh);
+    const fresh: Session = { ready: Promise.resolve({ services: new Set(), chars: new Map() }), opened: new Set(), lastWrite: 0, lastGap: 0, queue: Promise.resolve() };
+    fresh.ready = connect(address, fresh);
     sessions.set(address, fresh);
     session = fresh;
   }
-  const ready = session.ready;
+  const s = session;
   const send = async (): Promise<void> => {
-    await ready;
-    for (const f of frames) await writeRaw(address, profile, f);
+    const link = await s.ready;
+    const { profile, frames } = plan(link);
+    await writeAll(address, s, link, profile, frames);
   };
+  const run = s.queue.then(send, send);
+  s.queue = run.catch(() => undefined);
   try {
-    await withTimeout(send(), SEND_TIMEOUT_MS);
-  } catch {
+    await withTimeout(run, SEND_TIMEOUT_MS);
+  } catch (e) {
+    if (lastLink && !lastLink.error) lastLink.error = (e as Error)?.message;
     // Les messages de la pile Bluetooth sont techniques et en anglais : on dit simplement quoi faire.
-    endSession(address, session);
+    endSession(address, s);
     void getManager().cancelDeviceConnection(address).catch(() => undefined);
     const off = (await getManager().state().catch(() => undefined)) === State.PoweredOff;
     throw new Error(off ? t('Active le Bluetooth du téléphone.') : t('Rapproche-toi du ruban et ferme ses autres applis.'));
@@ -178,8 +283,18 @@ export async function sendBle(address: string, profile: BleProfile, ...frames: n
   scheduleDisconnect(address);
 }
 
-/** Profil d'un contrôleur ELK-BLEDOM (service FFF0, trames d'ouverture selon la variante). */
-const elkProfile = (model: ElkModel): BleProfile => ({ service: ELK_SERVICE, write: ELK_WRITE_CHAR, init: elkInit(model) });
+export const sendBle = (address: string, profile: BleProfile, ...frames: number[][]): Promise<void> =>
+  sendBlePlan(address, () => ({ profile, frames }));
 
-export const sendElk = (address: string, model: ElkModel, ...frames: number[][]): Promise<void> =>
-  sendBle(address, elkProfile(model), ...frames);
+/** Profil d'un contrôleur de la famille ELK (service, trames d'ouverture et pauses selon la variante). */
+export const elkProfile = (model: ElkModel): BleProfile => {
+  const spec = ELK_SPECS[model];
+  return { service: spec.service, write: spec.write, init: elkInit(model), initGapMs: spec.initGapMs, gapMs: spec.gapMs };
+};
+
+/** Envoie à un contrôleur ELK : la variante exacte est fixée une fois les services connus (« nouvelle puce »). */
+export const sendElk = (address: string, model: ElkModel, frames: (model: ElkModel) => number[][]): Promise<void> =>
+  sendBlePlan(address, (link) => {
+    const m = resolveElk(model, link.services);
+    return { profile: elkProfile(m), frames: frames(m) };
+  });

@@ -406,4 +406,5 @@ export const HI: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "आपका फ़ोन कोई Bluetooth डिवाइस नहीं देख पा रहा। लोकेशन चालू करें और फिर से कोशिश करें।",
   "Activer la localisation": "लोकेशन चालू करें",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "आपका फ़ोन कोई Bluetooth डिवाइस नहीं देख पा रहा। Bluetooth बंद करके फिर चालू करें और फिर से कोशिश करें।",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "Hue ऐप में लैंप को दृश्यमान बनाएँ (सेटिंग्स › वॉइस असिस्टेंट), फिर दोबारा कोशिश करें।",
 };

@@ -406,4 +406,5 @@ export const HU: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "A telefon egyetlen Bluetooth-eszközt sem lát. Kapcsold be a helymeghatározást, majd próbáld újra.",
   "Activer la localisation": "Helymeghatározás bekapcsolása",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "A telefon egyetlen Bluetooth-eszközt sem lát. Kapcsold ki és be a Bluetooth-t, majd próbáld újra.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "A Hue appban tedd láthatóvá a lámpát (Beállítások › Hangasszisztensek), majd próbáld újra.",
 };

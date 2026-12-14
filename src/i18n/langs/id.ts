@@ -406,4 +406,5 @@ export const ID: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Ponsel Anda tidak melihat perangkat Bluetooth apa pun. Aktifkan lokasi, lalu coba lagi.",
   "Activer la localisation": "Aktifkan lokasi",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Ponsel Anda tidak melihat perangkat Bluetooth apa pun. Matikan lalu nyalakan Bluetooth, lalu coba lagi.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "Di aplikasi Hue, buat lampu dapat ditemukan (Pengaturan › Asisten suara), lalu coba lagi.",
 };

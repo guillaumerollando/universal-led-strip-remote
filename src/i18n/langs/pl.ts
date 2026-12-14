@@ -407,4 +407,5 @@ export const PL: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Telefon nie widzi żadnego urządzenia Bluetooth. Włącz lokalizację i spróbuj ponownie.",
   "Activer la localisation": "Włącz lokalizację",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Telefon nie widzi żadnego urządzenia Bluetooth. Wyłącz i włącz Bluetooth, a potem spróbuj ponownie.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "W aplikacji Hue ustaw lampę jako widoczną (Ustawienia › Asystenci głosowi) i spróbuj ponownie.",
 };

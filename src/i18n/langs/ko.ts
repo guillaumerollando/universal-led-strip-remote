@@ -406,4 +406,5 @@ export const KO: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "휴대폰에서 블루투스 기기가 하나도 보이지 않습니다. 위치를 켜고 다시 시도하세요.",
   "Activer la localisation": "위치 켜기",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "휴대폰에서 블루투스 기기가 하나도 보이지 않습니다. 블루투스를 껐다 켠 뒤 다시 시도하세요.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "Hue 앱에서 램프를 검색 가능하게 설정한 뒤(설정 › 음성 비서) 다시 시도하세요.",
 };

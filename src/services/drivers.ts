@@ -3,7 +3,7 @@
  * fabrique les trames ; ici on les envoie par le bon canal (Bluetooth, HTTP, TCP, UDP).
  * `control.ts` reste la seule porte d'entrée pour l'interface.
  */
-import { elkBrightnessFrames, elkColor, elkColorFrames, elkEffect, elkEffects, elkPowerFrames, elkSpeed, type ElkModel } from '../core/elk';
+import { classicEffectCode, ELK_SPECS, elkBrightnessFrames, elkColorFrames, elkEffectFrames, elkEffects, elkHasColor, elkPowerFrames, elkSpeedFrames, type ElkModel } from '../core/elk';
 import type { FamilyId } from '../core/families';
 import { elkModel } from '../core/identify';
 import {
@@ -23,7 +23,25 @@ import {
   trionesPower,
   ZENGGE,
   zenggeHsv,
+  zenggePower,
   zenggeWrap,
+  sp107eBrightness,
+  sp107eColor,
+  sp107ePower,
+  banlanxBrightness,
+  banlanxColor,
+  banlanxPower,
+  banlanxVersion,
+  type BanlanxVersion,
+  KEEPSMILE,
+  keepsmileColor,
+  keepsmilePower,
+  NUS,
+  NUS_ACK,
+  nusBrightness,
+  nusColor,
+  nusKind,
+  nusPower,
   HUE_BLE_WHITE,
   hueBleWhite,
   GOVEE_BLE,
@@ -44,7 +62,7 @@ import { creationScript, decodeCreation, type Creation } from '../core/creations
 import { AMBIANCE_EFFECT_PREFIX, CREATION_EFFECT_ID, COLORED_ANIMS, decodeMotif, MOTIF_EFFECT_ID, OBK_ANIMS, OBK_START_MOTIF, type Motif } from '../core/protocols/openbeken';
 import { LEDNET_PRESETS } from '../core/protocols/presets';
 import { ELK_CATALOG, LEDNET_CATALOG, MELK_CATALOG } from '../core/effectCatalog';
-import { dim, type Effect, type Rgb } from '../core/protocols/types';
+import { dim, uuid16, type BleProfile, type Effect, type Rgb } from '../core/protocols/types';
 import { LIFX_PORT, lifxColor, lifxPower, lifxWhite, macBytes, yeelightBrightness, yeelightColor, yeelightOk, yeelightPower, yeelightWhite } from '../core/protocols/udp';
 import {
   elgatoBrightness,
@@ -83,7 +101,7 @@ import {
   tasmotaWhite,
 } from '../core/protocols/wifi';
 import type { HttpCall } from '../core/protocols/types';
-import { sendBle, sendElk } from './ble';
+import { elkProfile, sendBle, sendBlePlan, sendElk, type BleLink } from './ble';
 import { exclusive, obkAnim, obkRun, obkScript, obkScriptNow, obkStopEffectsNow } from './openbeken';
 import { bytesToText, http, readEvents, tcp, udpSend } from './net';
 import type { LightState } from './store';
@@ -145,21 +163,21 @@ const currentEffect = (t: DriverTarget, list: Effect[]): Effect | undefined => l
 
 const elkOf = (t: DriverTarget): ElkModel => elkModel(t.rawName);
 const elk: Driver = {
-  power: (t, on) => sendElk(t.address, elkOf(t), ...elkPowerFrames(elkOf(t), on)),
-  color: (t, rgb) => sendElk(t.address, elkOf(t), ...elkColorFrames(elkOf(t), rgb)),
-  brightness: (t, p) => sendElk(t.address, elkOf(t), ...elkBrightnessFrames(elkOf(t), p)),
+  power: (t, on) => sendElk(t.address, elkOf(t), (m) => elkPowerFrames(m, on)),
+  color: (t, rgb) => sendElk(t.address, elkOf(t), (m) => elkColorFrames(m, rgb)),
+  brightness: (t, p) => sendElk(t.address, elkOf(t), (m) => elkBrightnessFrames(m, p)),
+  hasColor: (t) => elkHasColor(elkOf(t)),
   effects: (t) => elkEffects(elkOf(t)),
-  catalog: (t) => (elkOf(t) === 'melk' ? MELK_CATALOG : ELK_CATALOG),
-  effect: (t, e) => sendElk(t.address, elkOf(t), elkEffect(elkOf(t), e.code)),
-  speed: (t, p) => sendElk(t.address, elkOf(t), elkSpeed(elkOf(t), p)),
-  // MELK : les ambiances choisies parmi ses effets intégrés (couleurs fixes) ; les ELK classiques n'en ont pas.
+  catalog: (t) => (elkOf(t) === 'melk' ? MELK_CATALOG : ELK_SPECS[elkOf(t)].effects === 'classic' ? ELK_CATALOG : []),
+  effect: (t, e) => sendElk(t.address, elkOf(t), (m) => elkEffectFrames(m, e.code)),
+  speed: (t, p) => sendElk(t.address, elkOf(t), (m) => elkSpeedFrames(m, p)),
+  // MELK-OA21 : les ambiances choisies parmi ses effets intégrés (couleurs fixes) ; les autres n'en ont pas.
   ambiances: (t) => (elkOf(t) === 'melk' ? BUILTIN_AMBIANCES.filter((a) => a.melk).map((a) => a.id) : []),
   ambiance: async (t, id) => {
     const m = elkOf(t) === 'melk' ? BUILTIN_AMBIANCES.find((a) => a.id === id)?.melk : undefined;
     if (!m) return;
-    if ('color' in m) return sendElk(t.address, 'melk', elkColor('melk', m.color));
-    await sendElk(t.address, 'melk', elkSpeed('melk', m.speed));
-    await sendElk(t.address, 'melk', elkEffect('melk', m.effect));
+    if ('color' in m) return sendElk(t.address, 'melk', (v) => elkColorFrames(v, m.color));
+    await sendElk(t.address, 'melk', (v) => [...elkSpeedFrames(v, m.speed), ...elkEffectFrames(v, m.effect)]);
   },
 };
 
@@ -177,21 +195,63 @@ const triones: Driver = {
   },
 };
 
+/**
+ * Zengge et les noms ambigus (LEDBLE, BLE-LED, AP-) : le même nom cache trois protocoles selon les contrôleurs
+ * (led-ble, elkbledom, ledble-ledlamp). On choisit d'après les services trouvés à la connexion :
+ * FFFF → Zengge (messages emballés) ; FFD5 / FFE5 → trames Triones ; FFE0 seul → trames ELK sur FFE1.
+ */
+type ZenggeWay = 'zengge' | 'triones' | 'elk';
+const zenggeWay = (link: BleLink): ZenggeWay => {
+  const has = (short: string): boolean => link.services.has(uuid16(short));
+  if (has('ffff') || link.services.size === 0) return 'zengge';
+  if (has('ffd5') || has('ffe5') || has('ffd0')) return 'triones';
+  if (has('ffe0')) return 'elk';
+  return 'zengge';
+};
 let zenggeCounter = 0;
-const zengge = (t: DriverTarget, ...inner: number[][]): Promise<void> =>
-  sendBle(t.address, ZENGGE, ...inner.map((m) => zenggeWrap(m, ++zenggeCounter)));
+const wrap = (...inner: number[][]): number[][] => inner.map((m) => zenggeWrap(m, ++zenggeCounter));
+interface ZenggeFrames {
+  zengge: () => number[][];
+  triones: () => number[][];
+  elk: () => number[][];
+}
+const zenggeSend = (t: DriverTarget, f: ZenggeFrames): Promise<void> =>
+  sendBlePlan(t.address, (link) => {
+    const way = zenggeWay(link);
+    if (way === 'triones') return { profile: TRIONES, frames: f.triones() };
+    if (way === 'elk') return { profile: elkProfile('ledble'), frames: f.elk() };
+    return { profile: ZENGGE, frames: f.zengge() };
+  });
+const zenggeColor = (t: DriverTarget, rgb: Rgb): Promise<void> =>
+  zenggeSend(t, {
+    // Deux formes de couleur, espacées : les anciens modèles comprennent 0x31 (9 octets), les récents 0x3B.
+    zengge: () => wrap(mhColor(rgb, true), zenggeHsv(rgb)),
+    triones: () => [trionesColor(rgb)],
+    elk: () => elkColorFrames('ledble', rgb),
+  });
+const zenggeEffect = (t: DriverTarget, e: Effect, s: number): Promise<void> =>
+  zenggeSend(t, {
+    zengge: () => wrap(mhEffect(e.code, s)),
+    triones: () => [trionesEffect(e.code, s)],
+    elk: () => [...elkEffectFrames('ledble', classicEffectCode(e.id) ?? e.code), ...elkSpeedFrames('ledble', s)],
+  });
 const zenggeBle: Driver = {
-  power: (t, on) => zengge(t, mhPower(on)),
-  // Deux formes de couleur : les anciens modèles comprennent 0x31, les récents 0x3B (à confirmer).
-  color: (t, rgb) => zengge(t, mhColor(keepLevel(t, rgb)), zenggeHsv(keepLevel(t, rgb))),
-  brightness: (t, p) => zengge(t, mhColor(dimmed(t, p)), zenggeHsv(dimmed(t, p))),
+  power: (t, on) =>
+    zenggeSend(t, {
+      // 0x71 pour les anciens, 0x3B pour les récents (lednetwf_ble) : les deux, espacés.
+      zengge: () => wrap(mhPower(on), zenggePower(on)),
+      triones: () => [trionesPower(on)],
+      elk: () => elkPowerFrames('ledble', on),
+    }),
+  color: (t, rgb) => zenggeColor(t, keepLevel(t, rgb)),
+  brightness: (t, p) => zenggeColor(t, dimmed(t, p)),
   brightnessIsColor: true,
   effects: () => LEDNET_PRESETS,
   catalog: () => LEDNET_CATALOG,
-  effect: (t, e, s) => zengge(t, mhEffect(e.code, s)),
+  effect: (t, e, s) => zenggeEffect(t, e, s),
   speed: async (t, p) => {
     const e = currentEffect(t, [...LEDNET_PRESETS, ...LEDNET_CATALOG]);
-    if (e) await zengge(t, mhEffect(e.code, p));
+    if (e) await zenggeEffect(t, e, p);
   },
 };
 
@@ -221,11 +281,46 @@ const sp110e: Driver = {
   brightness: (t, p) => sendBle(t.address, SP110E, sp110eBrightness(p)),
 };
 
+const sp107e: Driver = {
+  power: (t, on) => sendBle(t.address, SP110E, sp107ePower(on)),
+  color: (t, rgb) => sendBle(t.address, SP110E, ...sp107eColor(rgb)),
+  brightness: (t, p) => sendBle(t.address, SP110E, sp107eBrightness(p)),
+};
+
+const banlanxOf = (t: DriverTarget): BanlanxVersion => (t.model === 'v3' ? 3 : t.model === 'v2' ? 2 : banlanxVersion(t.rawName) ?? 2);
+const banlanx: Driver = {
+  power: (t, on) => sendBle(t.address, SP110E, banlanxPower(banlanxOf(t), on)),
+  color: (t, rgb) => sendBle(t.address, SP110E, ...banlanxColor(banlanxOf(t), rgb, t.state?.brightness ?? 100)),
+  brightness: (t, p) => sendBle(t.address, SP110E, banlanxBrightness(banlanxOf(t), p)),
+};
+
+const keepsmile: Driver = {
+  power: (t, on) => sendBle(t.address, KEEPSMILE, keepsmilePower(on)),
+  color: (t, rgb) => sendBle(t.address, KEEPSMILE, keepsmileColor(rgb, t.state?.brightness ?? 100)),
+  brightness: (t, p) => sendBle(t.address, KEEPSMILE, keepsmileColor(t.state?.rgb ?? WHITE, p)),
+};
+
+const nusProfile = (t: DriverTarget): BleProfile => (nusKind(t.rawName) === 'moonside' ? NUS_ACK : NUS);
+const nusLed: Driver = {
+  power: (t, on) => sendBle(t.address, nusProfile(t), nusPower(nusKind(t.rawName), on)),
+  color: (t, rgb) => sendBle(t.address, nusProfile(t), nusColor(nusKind(t.rawName), rgb)),
+  brightness: (t, p) => sendBle(t.address, nusProfile(t), nusBrightness(nusKind(t.rawName), p)),
+};
+
+/**
+ * Hue en Bluetooth : la lampe n'accepte un téléphone qu'en mode « visible » (HueBLE, usage.rst ; diyHue appaire
+ * d'abord). Un échec veut presque toujours dire ça, pas « trop loin ».
+ */
+const hueSend = (address: string, profile: BleProfile, frame: number[]): Promise<void> =>
+  sendBle(address, profile, frame).catch((e: Error) => {
+    if (e.message === tr('Active le Bluetooth du téléphone.')) throw e;
+    throw new Error(tr('Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.'));
+  });
 const hueBle: Driver = {
-  white: (t, k) => sendBle(t.address, HUE_BLE_WHITE, hueBleWhite(k)),
-  power: (t, on) => sendBle(t.address, HUE_BLE_POWER, hueBlePower(on)),
-  color: (t, rgb) => sendBle(t.address, HUE_BLE_COLOR, hueBleColor(rgb)),
-  brightness: (t, p) => sendBle(t.address, HUE_BLE_BRIGHTNESS, hueBleBrightness(p)),
+  white: (t, k) => hueSend(t.address, HUE_BLE_WHITE, hueBleWhite(k)),
+  power: (t, on) => hueSend(t.address, HUE_BLE_POWER, hueBlePower(on)),
+  color: (t, rgb) => hueSend(t.address, HUE_BLE_COLOR, hueBleColor(rgb)),
+  brightness: (t, p) => hueSend(t.address, HUE_BLE_BRIGHTNESS, hueBleBrightness(p)),
 };
 
 // ── Wi-Fi ──────────────────────────────────────────────────────────────────────────
@@ -459,6 +554,10 @@ const DRIVERS: Partial<Record<FamilyId, Driver>> = {
   mohuan,
   govee: goveeBle,
   'hue-ble': hueBle,
+  sp107e,
+  banlanx,
+  keepsmile,
+  'nus-led': nusLed,
   'magichome-wifi': magicHome,
   'govee-lan': goveeLan,
   wled,

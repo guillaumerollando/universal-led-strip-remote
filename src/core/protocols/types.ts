@@ -21,6 +21,15 @@ export interface BleProfile {
   withResponse?: boolean;
   /** Trames à envoyer juste après la connexion. */
   init?: number[][];
+  /** Pause après chaque trame d'ouverture (ms). */
+  initGapMs?: number;
+  /**
+   * Pause minimale entre deux trames (ms) : beaucoup de ces contrôleurs perdent une trame qui arrive trop vite après
+   * la précédente (elkbledom #157, uniled, lednetwf_ble).
+   */
+  gapMs?: number;
+  /** Autres couples service / caractéristique à essayer si le premier n'existe pas sur l'appareil. */
+  alternatives?: { service: string; write: string }[];
 }
 
 /** UUID Bluetooth 16 bits → forme longue. */

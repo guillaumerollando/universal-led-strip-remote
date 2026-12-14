@@ -16,6 +16,10 @@ export type FamilyId =
   | 'mohuan'
   | 'govee'
   | 'hue-ble'
+  | 'sp107e'
+  | 'banlanx'
+  | 'keepsmile'
+  | 'nus-led'
   | 'magichome-wifi'
   | 'govee-lan'
   | 'wled'
@@ -138,6 +142,41 @@ export const FAMILIES: Record<FamilyId, Family> = {
     capabilities: FULL,
     note: 'Lampe Hue récente en Bluetooth (service FE0F de Signify). Demande un appairage Android.',
     brand: 'Philips Hue',
+  },
+  sp107e: {
+    id: 'sp107e',
+    label: 'SP107E',
+    transport: 'ble',
+    apps: [{ name: 'LED Chord', playQuery: 'LED Chord SP107E' }],
+    capabilities: FULL,
+    note: 'Contrôleur pour rubans à pixels et matrices (protocole de monty68/uniled, led_chord.py).',
+  },
+  banlanx: {
+    id: 'banlanx',
+    label: 'BanlanX SP6xxE',
+    transport: 'ble',
+    apps: [{ name: 'BanlanX', playQuery: 'BanlanX' }],
+    capabilities: FULL,
+    note: 'Contrôleurs SP611E, SP617E, SP620E, SP621E, SP613E, SP614E, SP623E, SP624E (monty68/uniled), aussi reconnus à leurs données de fabricant (0x5053).',
+  },
+  keepsmile: {
+    id: 'keepsmile',
+    label: 'Keepsmile (KS03~)',
+    transport: 'ble',
+    apps: [{ name: 'Keepsmile', playQuery: 'Keepsmile' }],
+    capabilities: FULL,
+    note: 'Nouvelle puce Keepsmile / Tenmiro (service AFD0, protocole de themooer1/cheshire). Les KS03- anciens sont des ELK.',
+  },
+  'nus-led': {
+    id: 'nus-led',
+    label: 'Lampe Bluetooth (UART)',
+    transport: 'ble',
+    apps: [
+      { name: 'HiLighting', playQuery: 'HiLighting' },
+      { name: 'Moonside', playQuery: 'Moonside Lighting' },
+    ],
+    capabilities: FULL,
+    note: 'Lampes HiLighting (L7161, L7183), DMRRBA et Moonside, sur le service « Nordic UART ».',
   },
   'magichome-wifi': {
     id: 'magichome-wifi',

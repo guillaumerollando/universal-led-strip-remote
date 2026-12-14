@@ -406,4 +406,5 @@ export const RU: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Телефон не видит ни одного Bluetooth-устройства. Включите геолокацию и попробуйте снова.",
   "Activer la localisation": "Включить геолокацию",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Телефон не видит ни одного Bluetooth-устройства. Выключите и снова включите Bluetooth, затем попробуйте снова.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "В приложении Hue сделайте лампу видимой (Настройки › Голосовые помощники) и попробуйте снова.",
 };

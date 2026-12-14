@@ -406,4 +406,5 @@ export const VI: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Điện thoại không thấy thiết bị Bluetooth nào. Hãy bật vị trí rồi thử lại.",
   "Activer la localisation": "Bật vị trí",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Điện thoại không thấy thiết bị Bluetooth nào. Hãy tắt rồi bật lại Bluetooth, sau đó thử lại.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "Trong ứng dụng Hue, đặt đèn ở chế độ hiển thị (Cài đặt › Trợ lý giọng nói), rồi thử lại.",
 };

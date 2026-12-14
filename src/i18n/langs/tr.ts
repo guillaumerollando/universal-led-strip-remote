@@ -414,4 +414,5 @@ export const TR: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Telefonun hiçbir Bluetooth cihazı görmüyor. Konumu aç ve tekrar dene.",
   "Activer la localisation": "Konumu aç",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Telefonun hiçbir Bluetooth cihazı görmüyor. Bluetooth'u kapatıp yeniden aç ve tekrar dene.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "Hue uygulamasında lambayı görünür yap (Ayarlar › Sesli asistanlar), sonra tekrar dene.",
 };

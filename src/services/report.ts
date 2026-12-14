@@ -5,7 +5,7 @@ import native from '../../modules/led-strip-native/src';
 import { FAMILIES } from '../core/families';
 import { lang, t } from '../i18n';
 import { getDevices } from './store';
-import { hasBlePermissions, isBluetoothOn, lastBleScan } from './ble';
+import { hasBlePermissions, isBluetoothOn, lastBleLink, lastBleScan } from './ble';
 import { locationNeededButOff } from './wifiSetup';
 import { showDialog } from '../ui/Dialog';
 
@@ -52,7 +52,12 @@ export async function reportProblem(screen?: string): Promise<boolean> {
  */
 function diagnostics(): string[] {
   const ble = lastBleScan();
-  const lines = [`Location : ${locationNeededButOff() ? 'off' : 'on/—'}`];
+  const link = lastBleLink();
+  const lines = [
+    `Location : ${locationNeededButOff() ? 'off' : 'on/—'}`,
+    // Services du dernier contrôleur joint : disent quel protocole il parle (même nom, puces différentes).
+    ...(link ? [`Bluetooth link : ${link.name ?? '?'} [${link.services.join(' ')}]${link.error ? ` (${link.error.slice(0, 80)})` : ''}`] : []),
+  ];
   if (!ble.ran) return [...lines, 'Bluetooth scan : —'];
   const names = [...ble.names].slice(0, 15).join(', ') || '—';
   return [...lines, `Bluetooth scan : ${ble.devices.size} ${ble.error ? `(${ble.error})` : ''}`.trim(), `Bluetooth names : ${names}`];

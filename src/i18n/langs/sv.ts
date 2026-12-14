@@ -407,4 +407,5 @@ export const SV: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Telefonen ser ingen Bluetooth-enhet. Slå på plats och försök igen.",
   "Activer la localisation": "Slå på plats",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Telefonen ser ingen Bluetooth-enhet. Stäng av och slå på Bluetooth igen och försök sedan igen.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "Gör lampan synlig i Hue-appen (Inställningar › Röstassistenter) och försök igen.",
 };

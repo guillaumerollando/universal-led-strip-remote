@@ -406,4 +406,5 @@ export const CS: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Telefon nevidí žádné zařízení Bluetooth. Zapni polohu a zkus to znovu.",
   "Activer la localisation": "Zapnout polohu",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Telefon nevidí žádné zařízení Bluetooth. Vypni a znovu zapni Bluetooth a zkus to znovu.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "V aplikaci Hue nastav lampu jako viditelnou (Nastavení › Hlasoví asistenti) a zkus to znovu.",
 };

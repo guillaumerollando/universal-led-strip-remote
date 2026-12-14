@@ -407,4 +407,5 @@ export const NL: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Je telefoon ziet geen enkel Bluetooth-apparaat. Zet locatie aan en probeer het opnieuw.",
   "Activer la localisation": "Locatie aanzetten",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Je telefoon ziet geen enkel Bluetooth-apparaat. Zet Bluetooth uit en weer aan en probeer het opnieuw.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "Maak de lamp zichtbaar in de Hue-app (Instellingen › Spraakassistenten) en probeer het opnieuw.",
 };

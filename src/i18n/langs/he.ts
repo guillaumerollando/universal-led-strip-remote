@@ -412,4 +412,5 @@ export const HE: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "הטלפון לא רואה אף מכשיר Bluetooth. הפעל את המיקום ונסה שוב.",
   "Activer la localisation": "הפעלת המיקום",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "הטלפון לא רואה אף מכשיר Bluetooth. כבה והדלק את ה-Bluetooth ונסה שוב.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "באפליקציית Hue, הפוך את המנורה לגלויה (הגדרות › עוזרים קוליים) ונסה שוב.",
 };

@@ -406,4 +406,5 @@ export const TH: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "โทรศัพท์มองไม่เห็นอุปกรณ์บลูทูธเลย เปิดตำแหน่งแล้วลองอีกครั้ง",
   "Activer la localisation": "เปิดตำแหน่ง",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "โทรศัพท์มองไม่เห็นอุปกรณ์บลูทูธเลย ปิดแล้วเปิดบลูทูธใหม่ แล้วลองอีกครั้ง",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "ในแอป Hue ให้ตั้งค่าโคมไฟให้มองเห็นได้ (การตั้งค่า › ผู้ช่วยเสียง) แล้วลองอีกครั้ง",
 };

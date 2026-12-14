@@ -414,4 +414,5 @@ export const EL: Record<string, string> = {
   "Ton téléphone ne voit aucun appareil Bluetooth. Active la localisation, puis réessaie.": "Το τηλέφωνό σου δεν βλέπει καμία συσκευή Bluetooth. Ενεργοποίησε την τοποθεσία και δοκίμασε ξανά.",
   "Activer la localisation": "Ενεργοποίηση τοποθεσίας",
   "Ton téléphone ne voit aucun appareil Bluetooth. Éteins puis rallume le Bluetooth, puis réessaie.": "Το τηλέφωνό σου δεν βλέπει καμία συσκευή Bluetooth. Απενεργοποίησε και ενεργοποίησε ξανά το Bluetooth και δοκίμασε ξανά.",
+  "Dans l’appli Hue, rends la lampe visible (Réglages › Assistants vocaux), puis réessaie.": "Στην εφαρμογή Hue, κάνε τη λάμπα ορατή (Ρυθμίσεις › Φωνητικοί βοηθοί) και δοκίμασε ξανά.",
 };

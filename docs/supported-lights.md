@@ -11,13 +11,21 @@ the issues.
 
 | Controller | Bluetooth names | Usual maker app | Status |
 |---|---|---|---|
-| ELK-BLEDOM / ELK-BLEDOB / MELK | `ELK-…`, `MELK…` | duoCo Strip, Lotus Lamp X, Keepsmile, Lotus Lantern | ✅ on/off, color, brightness |
-| Triones / Magic Blue | `Triones…`, `QHM-…`, `LEDBlue…`, `Dream~…`, `Flash…` | HappyLighting | to confirm |
-| Zengge / Magic Home Bluetooth | `LEDnetWF…`, `ZENGGE…`, `LEDBLE…`, `BLE-LED…` | Zengge, Magic Home Pro, LED Chord | to confirm |
-| SP110E and SP1xxE (pixel strips) | `SP110E`, `SP1xxE` | LED Hue, BanlanX | to confirm |
-| Philips Hue Bluetooth | service `FE0F` | Philips Hue | to confirm (needs Android pairing) |
-| Govee | `ihoment_…`, `Govee_…`, `GBK_…`, `Minger_…` | Govee Home | recognized; driven over Wi-Fi when “LAN control” is on |
-| Mohuan | `BJ_LED…` | MohuanLED | recognized only (undocumented protocol) |
+| ELK-BLEDOM / ELK-BLEDOB / MELK | `ELK-…`, `ELK_…`, `ELK~…`, `MELK…`, `MODELX…`, `XSL-…`, `LED LIGHT STRIP`, `KS03-…`, `KS04-…` | duoCo Strip, Lotus Lamp X, Keepsmile, Lotus Lantern | ✅ on/off, color, brightness (MELK-OA21, ELK-BLEDOB); other variants from elkbledom's `models.json` to confirm |
+| ELK-like on FFE1 | `LEDBLE…` (when it has no Zengge service), `LED-…`, `JACKYLED…`, `XROCKER…`, `LEDDMX…` | LED Lamp, Lotus Lantern | to confirm |
+| Triones / Magic Blue | `Triones…`, `QHM-…`, `LEDBlue…`, `Dream~…`, `Flash…`, `LD-0003`, `Trick-…` (service FFD5 or FFE5) | HappyLighting | to confirm |
+| Zengge / Magic Home Bluetooth | `LEDnetWF…`, `ZENGGE…`, `IOTWF…`, `IOTB…`, `LEDBLE…`, `BLE-LED…`, `AP-…` | Zengge, Magic Home Pro | to confirm |
+| SP110E (pixel strips) | `SP108E`–`SP119E` | LED Hue | to confirm |
+| SP107E (pixel strips) | `SP107E` | LED Chord | to confirm |
+| BanlanX SP6xxE | `SP611E`, `SP613E`, `SP614E`, `SP617E`, `SP620E`, `SP621E`, `SP623E`, `SP624E`, or manufacturer data `0x5053` | BanlanX | to confirm |
+| Keepsmile (new chip) | `KS03~…` | Keepsmile | to confirm |
+| HiLighting, DMRRBA, Moonside | `L7161`, `L7183`, `DMRRBA…`, `MOONSIDE…` | HiLighting, Moonside | to confirm |
+| Philips Hue Bluetooth | service `FE0F` | Philips Hue | to confirm (make the lamp discoverable in the Hue app first) |
+| Govee | `ihoment_…`, `Govee_…`, `GBK_…`, `Minger_…`, or service `…2b11` | Govee Home | to confirm; also driven over Wi-Fi when “LAN control” is on |
+| Mohuan | `BJ_LED…` | MohuanLED | to confirm |
+
+When the same name hides several protocols (`LEDBLE`, ELK-BLEDOM “new chip”), the app picks the protocol from the
+services the controller exposes once connected.
 
 These controllers accept a single Bluetooth connection: close the maker app before using this one.
 
@@ -37,6 +45,8 @@ These controllers accept a single Bluetooth connection: close the maker app befo
 | Nanoleaf | mDNS `_nanoleafapi._tcp` (hold the power button 5-7 s once) | to confirm |
 | Elgato Light Strip | mDNS `_elg._tcp` | to confirm |
 | Magic Home / Zengge Wi-Fi | UDP 48899 | to confirm |
+| WiZ (incl. Philips Smart LED Wi-Fi) | UDP 38899 broadcast | to confirm; recent “pro” firmware rejects unsigned commands |
+| TP-Link Kasa (KL4xx strips, KL1xx bulbs) | UDP 9999 broadcast (legacy protocol) | to confirm; KLAP firmware and Tapo need the TP-Link account, not supported |
 | Tuya / Smart Life (stock firmware) | UDP 6666 / 6667 announcements | recognized only, see below |
 
 Any of them can also be added by IP address (“Add by IP address” at the bottom of the search screen).

@@ -24,7 +24,7 @@ const tasmotaMeta = (s: { ct: boolean }): Record<string, string> => (s.ct ? { ct
 export function classifyProbe(ip: string, a: ProbeAnswers): DetectedDevice | null {
   const base = { confidence: 'sure' as const, transport: 'wifi' as const, address: ip };
   const wled = parseWledInfo(a.wled);
-  if (wled) return { ...base, key: `wifi:wled:${ip}`, family: 'wled', rawName: wled.name };
+  if (wled) return { ...base, key: `wifi:wled:${(wled.mac || ip).toUpperCase()}`, family: 'wled', rawName: wled.name };
   const shelly = parseShellyInfo(a.shelly);
   if (shelly) return { ...base, key: `wifi:shelly:${ip}`, family: 'shelly', rawName: shelly.model, model: shelly.model, meta: { shelly: shelly.kind } };
   const tasmota = parseTasmotaStatus(a.tasmota);

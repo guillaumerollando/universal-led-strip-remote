@@ -15,6 +15,8 @@ import {
   type DetectedDevice,
 } from '../core/identify';
 import { decodeBroadcast } from '../core/tuya/local';
+import { MAGIC_HOME_TCP_PORT, MH_QUERY, parseMhState } from '../core/protocols/magicHome';
+import { tcp } from './net';
 import { fromLifx, fromMdns, fromYeelight } from '../core/discover';
 import { MDNS_ADDRESS, MDNS_PORT, MDNS_SERVICES, mdnsDevices, mdnsQuery, parseMdns } from '../core/mdns';
 import {
@@ -96,23 +98,40 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
   /** Arrêtée : plus aucun envoi ni minuteur (des réponses asynchrones peuvent arriver après). */
   let stopped = false;
 
-  sockets.push(
-    open(0, (text, from) => report(parseMagicHomeReply(text, from.address)), (s) => {
-      s.setBroadcast(true);
-      void subnetBroadcast().then((subnet) => {
-        if (stopped) return;
-        const targets = ['255.255.255.255', ...(subnet ? [subnet] : [])];
-        // Trois envois espacés : l'UDP se perd facilement en Wi-Fi.
-        for (const delay of [0, 1000, 2500]) {
-          timers.push(
-            setTimeout(() => {
-              for (const t of targets) s.send(MAGIC_HOME_PROBE, undefined, undefined, MAGIC_HOME_PORT, t);
-            }, delay),
-          );
-        }
-      });
-    }),
-  );
+  // Magic Home : les anciens contrôleurs ne répondent qu'à une sonde partie du port 48899 (flux_led, scanner.py :
+  // « Legacy devices require source port to be the discovery port ») ; six envois (« at least 6 for 0xA1 models »).
+  const onMagicHome = (text: string, from: RemoteInfo): void => {
+    const d = parseMagicHomeReply(text, from.address);
+    if (!d) return;
+    // Un pont MiLight iBox répond au même message (modèle « HF-LPB100 ») : on vérifie qu'il parle Magic Home.
+    if (d.model === 'HF-LPB100') {
+      void tcp(d.address, MAGIC_HOME_TCP_PORT, MH_QUERY, 14)
+        .then((reply) => {
+          if (parseMhState(reply)) report(d);
+        })
+        .catch(() => undefined);
+      return;
+    }
+    report(d);
+  };
+  for (const port of [MAGIC_HOME_PORT, 0]) {
+    sockets.push(
+      open(port, onMagicHome, (s) => {
+        s.setBroadcast(true);
+        void subnetBroadcast().then((subnet) => {
+          if (stopped) return;
+          const targets = ['255.255.255.255', ...(subnet ? [subnet] : [])];
+          for (const delay of [0, 400, 1000, 2000, 3500, 5500]) {
+            timers.push(
+              setTimeout(() => {
+                for (const t of targets) s.send(MAGIC_HOME_PROBE, undefined, undefined, MAGIC_HOME_PORT, t);
+              }, delay),
+            );
+          }
+        });
+      }),
+    );
+  }
 
   for (const port of TUYA_PORTS) {
     sockets.push(
@@ -128,7 +147,12 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
       const sender = dgram.createSocket({ type: 'udp4' });
       sockets.push(sender);
       sender.on('error', () => undefined);
-      sender.bind(0, () => sender.send(GOVEE_PROBE, undefined, undefined, GOVEE_SCAN_PORT, GOVEE_MULTICAST));
+      // Plusieurs envois : l'UDP se perd (govee-local-api relance toutes les 10 s).
+      sender.bind(0, () => {
+        for (const delay of [0, 2000, 5000]) {
+          timers.push(setTimeout(() => sender.send(GOVEE_PROBE, undefined, undefined, GOVEE_SCAN_PORT, GOVEE_MULTICAST), delay));
+        }
+      });
     }),
   );
 
@@ -170,16 +194,20 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
     }
   });
   sockets.push(lifx);
-  timers.push(
-    setTimeout(() => {
-      try {
-        lifx.setBroadcast(true);
-      } catch {
-        // pas encore liée
+  const lifxProbe = (): void => {
+    try {
+      lifx.setBroadcast(true);
+    } catch {
+      // pas encore liée
+    }
+    void subnetBroadcast().then((subnet) => {
+      if (stopped) return;
+      for (const t of ['255.255.255.255', ...(subnet ? [subnet] : [])]) {
+        lifx.send(Buffer.from(lifxFrame(LIFX_TYPE.GetService)), undefined, undefined, LIFX_PORT, t);
       }
-      lifx.send(Buffer.from(lifxFrame(LIFX_TYPE.GetService)), undefined, undefined, LIFX_PORT, '255.255.255.255');
-    }, 400),
-  );
+    });
+  };
+  for (const delay of [400, 2500]) timers.push(setTimeout(lifxProbe, delay));
 
   const stop = (): void => {
     if (stopped) return;

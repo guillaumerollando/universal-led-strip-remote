@@ -27,7 +27,8 @@ export function mhColor({ r, g, b }: Rgb, nineBytes = false): number[] {
 export const mhEffect = (code: number, speedPercent = 55): number[] => withSum([0x61, code, lednetDelay(speedPercent), 0x0f]);
 
 /** Modèles qui prennent la couleur sur 9 octets (RVB + blanc chaud + blanc froid). */
-const NINE_BYTE_MODELS = new Set([0x25, 0x35, 0x07]);
+// flux_led (models_db.py, protocol.py) : PROTOCOL_LEDENET_9BYTE.
+const NINE_BYTE_MODELS = new Set([0x25, 0x35, 0x07, 0x0e, 0x1e, 0xa1]);
 export const mhNineBytes = (modelCode: number): boolean => NINE_BYTE_MODELS.has(modelCode);
 
 export interface MagicHomeState {

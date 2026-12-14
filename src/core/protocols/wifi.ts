@@ -55,11 +55,13 @@ export interface WledInfo {
   name: string;
   leds: number;
   version?: string;
+  /** Même forme que dans l'annonce mDNS (clé commune aux deux découvertes). */
+  mac?: string;
 }
 export function parseWledInfo(json: unknown): WledInfo | null {
-  const j = json as { name?: string; ver?: string; brand?: string; leds?: { count?: number } } | null;
+  const j = json as { name?: string; ver?: string; brand?: string; mac?: string; leds?: { count?: number } } | null;
   if (!j || typeof j !== 'object' || !j.leds || (j.brand && j.brand !== 'WLED')) return null;
-  return { name: j.name ?? 'WLED', leds: j.leds.count ?? 0, version: j.ver };
+  return { name: j.name ?? 'WLED', leds: j.leds.count ?? 0, version: j.ver, mac: j.mac };
 }
 
 // ── Govee, API locale (UDP 4003, à activer une fois dans Govee Home) ─────────────────
@@ -245,15 +247,32 @@ export function parseHueLights(json: unknown): HueLight[] {
 
 // ── ESPHome, composant web_server (esphome.io/web-api) ──────────────────────────────
 
-const esph = (id: string, action: string, query = ''): HttpCall => ({ method: 'POST', path: `/light/${id}/${action}${query}` });
+// Depuis ESPHome 2026.8, l'URL porte le nom de l'entité tel qu'écrit dans le YAML (espaces et accents compris).
+const esph = (id: string, action: string, query = ''): HttpCall => ({ method: 'POST', path: `/light/${encodeURIComponent(id)}/${action}${query}` });
 export const esphomePower = (id: string, on: boolean): HttpCall => esph(id, on ? 'turn_on' : 'turn_off');
 export const esphomeColor = (id: string, { r, g, b }: Rgb): HttpCall => esph(id, 'turn_on', `?r=${r}&g=${g}&b=${b}`);
 export const esphomeBrightness = (id: string, percent: number): HttpCall =>
   esph(id, 'turn_on', `?brightness=${clamp((percent / 100) * 255, 1, 255)}`);
 
-/** Cherche les lumières dans le flux `/events` (lignes `data: {"id":"light-salon",…}`). */
+/**
+ * Cherche les lumières dans le flux `/events`. Ancien format : `"id":"light-salon"` ; depuis 2026.8.0 :
+ * `"id":"light/Salon"` (de 2026.1.3 à 2026.8, ce nouveau format est dans `name_id`). Source : esphome.io/web-api.
+ */
 export function parseEsphomeLights(events: string): string[] {
   const ids = new Set<string>();
-  for (const m of events.matchAll(/"id"\s*:\s*"light-([^"]+)"/g)) ids.add(m[1]);
+  const unescape = (v: string): string => {
+    try {
+      return JSON.parse(`"${v}"`) as string;
+    } catch {
+      return v;
+    }
+  };
+  // Le nouveau format d'abord : quand une ligne porte les deux, il est le seul que comprennent les versions récentes.
+  for (const line of events.split('\n')) {
+    const modern = /"(?:name_id|id)"\s*:\s*"light\/((?:[^"\\]|\\.)+)"/.exec(line);
+    const legacy = /"id"\s*:\s*"light-([^"]+)"/.exec(line);
+    if (modern) ids.add(unescape(modern[1]));
+    else if (legacy) ids.add(legacy[1]);
+  }
   return [...ids];
 }

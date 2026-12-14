@@ -9,6 +9,7 @@ import {
   hueColor,
   parseElgatoInfo,
   parseEsphomeLights,
+  esphomePower,
   parseHueLights,
   parseHuePair,
   parseShellyInfo,
@@ -105,6 +106,10 @@ describe('Wi-Fi HTTP / UDP', () => {
     expect(parseElgatoInfo({ productName: 'Elgato Light Strip', displayName: '' })).toEqual({ name: 'Elgato Light Strip', color: true });
     expect(elgatoColor(RED).body).toEqual({ numberOfLights: 1, lights: [{ on: 1, hue: 0, saturation: 100 }] });
     expect(parseEsphomeLights('event: state\ndata: {"id":"light-ruban_salon","state":"ON"}\n\ndata: {"id":"sensor-x"}')).toEqual(['ruban_salon']);
+    // ESPHome 2026.8 : « light/<nom> », et « name_id » pendant la transition.
+    expect(parseEsphomeLights('data: {"id":"light/Ruban Salon","state":"ON"}')).toEqual(['Ruban Salon']);
+    expect(parseEsphomeLights('data: {"id":"light-ruban_salon","name_id":"light/Ruban Salon"}')).toEqual(['Ruban Salon']);
+    expect(esphomePower('Ruban Salon', true).path).toBe('/light/Ruban%20Salon/turn_on');
   });
   it('Yeelight (exemple de la spécification)', () => {
     const reply =

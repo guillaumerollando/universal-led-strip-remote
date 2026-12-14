@@ -28,6 +28,8 @@ export function productName(d: Describable): string | undefined {
       return shellyModelName(d.model ?? '');
     case 'elgato':
       return d.model || 'Elgato';
+    case 'kasa':
+      return d.model ? `TP-Link Kasa ${d.model}` : 'TP-Link Kasa';
     default:
       return brand;
   }
@@ -81,6 +83,10 @@ export function lightKind(d: Describable & { transport?: string }): LightKind {
     case 'openbeken':
     case 'tasmota':
       return d.meta?.pixels ? 'strip' : /bulb|ampoule|lamp/.test(model) ? 'bulb' : stripLike ? 'strip' : 'light';
+    case 'wiz':
+      return d.meta?.strip ? 'strip' : 'bulb';
+    case 'kasa':
+      return d.meta?.strip === '1' ? 'strip' : 'bulb';
     case 'magichome-wifi':
       return /bulb|ampoule/.test(model) ? 'bulb' : 'strip';
     default:

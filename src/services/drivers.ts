@@ -63,6 +63,8 @@ import { AMBIANCE_EFFECT_PREFIX, CREATION_EFFECT_ID, COLORED_ANIMS, decodeMotif,
 import { LEDNET_PRESETS } from '../core/protocols/presets';
 import { ELK_CATALOG, LEDNET_CATALOG, MELK_CATALOG } from '../core/effectCatalog';
 import { dim, uuid16, type BleProfile, type Effect, type Rgb } from '../core/protocols/types';
+import { WIZ_PORT, wizBrightness, wizColor, wizPower, wizWhite } from '../core/protocols/wiz';
+import { KASA_PORT, kasaBrightness, kasaColor, kasaPower, kasaTcpFrame, kasaWhite } from '../core/protocols/kasa';
 import { LIFX_PORT, lifxColor, lifxPower, lifxWhite, macBytes, yeelightBrightness, yeelightColor, yeelightOk, yeelightPower, yeelightWhite } from '../core/protocols/udp';
 import {
   elgatoBrightness,
@@ -509,6 +511,30 @@ const yeelight: Driver = {
   hasColor: (t) => t.meta?.color !== '0',
 };
 
+/** WiZ : l'UDP se perd, pywizlight renvoie jusqu'à six fois ; deux envois espacés suffisent pour une commande idempotente. */
+const wizSend = async (t: DriverTarget, msg: string): Promise<void> => {
+  await udpSend(t.address, WIZ_PORT, msg);
+  setTimeout(() => void udpSend(t.address, WIZ_PORT, msg).catch(() => undefined), 300);
+};
+const wizDriver: Driver = {
+  power: (t, on) => wizSend(t, wizPower(on)),
+  color: (t, rgb) => wizSend(t, wizColor(rgb, t.state?.brightness ?? 100)),
+  brightness: (t, p) => wizSend(t, wizBrightness(p)),
+  white: (t, k) => wizSend(t, wizWhite(k, t.state?.brightness ?? 100)),
+};
+
+const kasaStrip = (t: DriverTarget): boolean => t.meta?.strip === '1';
+const kasaSend = async (t: DriverTarget, msg: string): Promise<void> => {
+  await tcp(t.address, KASA_PORT, kasaTcpFrame(msg), 0);
+};
+const kasaDriver: Driver = {
+  power: (t, on) => kasaSend(t, kasaPower(kasaStrip(t), on)),
+  color: (t, rgb) => kasaSend(t, kasaColor(kasaStrip(t), rgb, t.state?.brightness ?? 100)),
+  brightness: (t, p) => kasaSend(t, kasaBrightness(kasaStrip(t), p)),
+  white: (t, k) => kasaSend(t, kasaWhite(kasaStrip(t), k, t.state?.brightness ?? 100)),
+  hasColor: (t) => t.meta?.color !== '0',
+};
+
 const lifxMac = (t: DriverTarget): number[] => macBytes(t.meta?.mac ?? '');
 const lifx: Driver = {
   power: (t, on) => udpSend(t.address, LIFX_PORT, lifxPower(lifxMac(t), on)),
@@ -567,6 +593,8 @@ const DRIVERS: Partial<Record<FamilyId, Driver>> = {
   esphome,
   yeelight,
   lifx,
+  wiz: wizDriver,
+  kasa: kasaDriver,
   nanoleaf,
   elgato,
   hue,

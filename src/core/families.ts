@@ -29,6 +29,8 @@ export type FamilyId =
   | 'esphome'
   | 'yeelight'
   | 'lifx'
+  | 'wiz'
+  | 'kasa'
   | 'nanoleaf'
   | 'elgato'
   | 'hue-bridge'
@@ -260,6 +262,24 @@ export const FAMILIES: Record<FamilyId, Family> = {
     capabilities: FULL,
     note: 'Protocole LAN public de LIFX (UDP 56700).',
     brand: 'LIFX',
+  },
+  wiz: {
+    id: 'wiz',
+    label: 'WiZ',
+    transport: 'wifi',
+    apps: [{ name: 'WiZ', playQuery: 'WiZ Connected' }],
+    capabilities: FULL,
+    note: 'Lampes et rubans WiZ (dont Philips Smart LED Wi-Fi) : UDP 38899 en JSON (pywizlight). Les firmwares « pro » exigent des commandes signées.',
+    brand: 'WiZ',
+  },
+  kasa: {
+    id: 'kasa',
+    label: 'TP-Link Kasa',
+    transport: 'wifi',
+    apps: [{ name: 'Kasa Smart', playQuery: 'Kasa Smart TP-Link' }],
+    capabilities: FULL,
+    note: 'Rubans et ampoules Kasa au protocole local historique (XOR, port 9999, python-kasa). Les Tapo et Kasa récents (KLAP) demandent le compte TP-Link.',
+    brand: 'TP-Link Kasa',
   },
   nanoleaf: {
     id: 'nanoleaf',

@@ -5,6 +5,8 @@
 import type { DetectedDevice } from './identify';
 import type { MdnsDevice } from './mdns';
 import { lifxLabel, macHex, type LifxReply, type YeelightInfo } from './protocols/udp';
+import { wizIsStrip } from './protocols/wiz';
+import type { KasaInfo } from './protocols/kasa';
 
 const wifi = (key: string, family: DetectedDevice['family'], rawName: string, address: string, extra: Partial<DetectedDevice> = {}): DetectedDevice => ({
   key,
@@ -57,3 +59,11 @@ export function fromLifx(reply: LifxReply, ip: string, label?: string): Detected
   const mac = macHex(reply.mac);
   return wifi(`wifi:lifx:${mac}`, 'lifx', label || (reply.type === 25 ? lifxLabel(reply.payload) : 'LIFX'), ip, { meta: { mac } });
 }
+
+/** Lampe WiZ qui a répondu à la découverte (UDP 38899). */
+export const fromWiz = (mac: string, ip: string, moduleName?: string, signed?: boolean): DetectedDevice =>
+  wifi(`wifi:wiz:${mac}`, 'wiz', 'WiZ', ip, { model: moduleName, meta: { ...(moduleName && wizIsStrip(moduleName) ? { strip: '1' } : {}), ...(signed ? { signed: '1' } : {}) } });
+
+/** Lumière Kasa qui a répondu à la découverte (UDP 9999). */
+export const fromKasa = (k: KasaInfo, ip: string): DetectedDevice =>
+  wifi(`wifi:kasa:${k.id || ip}`, 'kasa', k.alias, ip, { model: k.model, meta: { strip: k.strip ? '1' : '0', color: k.color ? '1' : '0' } });

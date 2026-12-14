@@ -17,7 +17,9 @@ import {
 import { decodeBroadcast } from '../core/tuya/local';
 import { MAGIC_HOME_TCP_PORT, MH_QUERY, parseMhState } from '../core/protocols/magicHome';
 import { tcp } from './net';
-import { fromLifx, fromMdns, fromYeelight } from '../core/discover';
+import { fromKasa, fromLifx, fromMdns, fromWiz, fromYeelight } from '../core/discover';
+import { parseWizReply, WIZ_PORT, WIZ_PROBE, WIZ_SYSTEM_CONFIG } from '../core/protocols/wiz';
+import { KASA_PORT, KASA_PROBE, kasaEncrypt, parseKasaReply } from '../core/protocols/kasa';
 import { MDNS_ADDRESS, MDNS_PORT, MDNS_SERVICES, mdnsDevices, mdnsQuery, parseMdns } from '../core/mdns';
 import {
   LIFX_PORT,
@@ -67,7 +69,8 @@ function open(port: number, onMessage: (text: string, from: RemoteInfo) => void,
 /**
  * Cherche les contrôleurs Wi-Fi du réseau local pendant `durationMs` :
  * Magic Home (sonde UDP 48899), Tuya (écoute 6666/6667), Govee (multicast 4001 → 4002), mDNS (WLED, Hue,
- * Nanoleaf, Elgato, Shelly, ESPHome, Tasmota), Yeelight (multicast 1982), LIFX (broadcast 56700).
+ * Nanoleaf, Elgato, Shelly, ESPHome, Tasmota), Yeelight (multicast 1982), LIFX (broadcast 56700), WiZ (38899),
+ * Kasa (9999).
  * Renvoie une fonction d'arrêt anticipé.
  */
 /**
@@ -208,6 +211,59 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
     });
   };
   for (const delay of [400, 2500]) timers.push(setTimeout(lifxProbe, delay));
+
+  // WiZ : « registration » en broadcast (pywizlight), puis le nom du module de chaque lampe (ruban ou ampoule).
+  const wizModules = new Map<string, string>();
+  const wiz = open(0, (text, from) => {
+    const reply = parseWizReply(text);
+    if (!reply?.mac) return;
+    if (reply.moduleName) {
+      wizModules.set(from.address, reply.moduleName);
+      seen.delete(fromWiz(reply.mac, from.address).key);
+      report(fromWiz(reply.mac, from.address, reply.moduleName, reply.signed));
+      return;
+    }
+    wiz.send(WIZ_SYSTEM_CONFIG, undefined, undefined, WIZ_PORT, from.address);
+    timers.push(setTimeout(() => report(fromWiz(reply.mac!, from.address, wizModules.get(from.address), reply.signed)), 800));
+  }, (s) => {
+    s.setBroadcast(true);
+    void subnetBroadcast().then((subnet) => {
+      if (stopped) return;
+      for (const delay of [100, 1100, 2500, 4500]) {
+        timers.push(
+          setTimeout(() => {
+            for (const t of ['255.255.255.255', ...(subnet ? [subnet] : [])]) s.send(WIZ_PROBE, undefined, undefined, WIZ_PORT, t);
+          }, delay),
+        );
+      }
+    });
+  });
+  sockets.push(wiz);
+
+  // Kasa (protocole historique) : « get_sysinfo » chiffré en XOR, en broadcast sur 9999 (python-kasa).
+  const kasaProbe = Buffer.from(kasaEncrypt(KASA_PROBE));
+  sockets.push(
+    openRaw(0, (bytes, from) => {
+      const info = parseKasaReply(bytes);
+      if (info) report(fromKasa(info, from.address));
+    }),
+  );
+  const kasa = sockets[sockets.length - 1];
+  for (const delay of [300, 2000, 4000]) {
+    timers.push(
+      setTimeout(() => {
+        try {
+          kasa.setBroadcast(true);
+        } catch {
+          // pas encore liée
+        }
+        void subnetBroadcast().then((subnet) => {
+          if (stopped) return;
+          for (const t of ['255.255.255.255', ...(subnet ? [subnet] : [])]) kasa.send(kasaProbe, undefined, undefined, KASA_PORT, t);
+        });
+      }, delay),
+    );
+  }
 
   const stop = (): void => {
     if (stopped) return;

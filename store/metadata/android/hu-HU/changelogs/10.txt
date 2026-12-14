@@ -1,0 +1,3 @@
+• Új: WiZ izzók, TP-Link Kasa izzók és szalagok, Twinkly fényfüzérek Wi-Fin
+• Megbízhatóbb Bluetooth: automatikus újrapróbálás, ha a kapcsolat nem sikerül
+• A Magic Home Wi-Fi lámpák könnyebben megtalálhatók

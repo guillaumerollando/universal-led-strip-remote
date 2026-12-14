@@ -1,0 +1,3 @@
+• Nytt: WiZ-lampor, TP-Link Kasa-lampor och -slingor, Twinkly-ljusslingor via wifi
+• Pålitligare Bluetooth: nytt försök automatiskt om anslutningen misslyckas
+• Magic Home-lampor via wifi hittas bättre

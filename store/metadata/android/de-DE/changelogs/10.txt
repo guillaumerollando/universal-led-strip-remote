@@ -1,0 +1,3 @@
+• Neu: WiZ-Lampen, TP-Link-Kasa-Lampen und -Lichtstreifen, Twinkly-Lichterketten über WLAN
+• Zuverlässigeres Bluetooth: automatischer neuer Versuch, wenn die Verbindung fehlschlägt
+• Magic-Home-WLAN-Lichter werden besser gefunden

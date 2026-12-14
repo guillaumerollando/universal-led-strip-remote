@@ -1,0 +1,3 @@
+• Baru: lampu WiZ, lampu dan strip TP-Link Kasa, lampu Twinkly lewat Wi-Fi
+• Bluetooth lebih andal: coba lagi otomatis jika koneksi gagal
+• Lampu Magic Home lewat Wi-Fi lebih mudah ditemukan

@@ -1,0 +1,3 @@
+• Yeni: Wi-Fi ile WiZ ampuller, TP-Link Kasa ampuller ve şerit ışıklar, Twinkly ışıklar
+• Daha güvenilir Bluetooth: bağlantı başarısız olursa otomatik yeniden deneme
+• Wi-Fi'deki Magic Home ışıkları daha iyi bulunuyor

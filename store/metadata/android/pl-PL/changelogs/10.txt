@@ -1,0 +1,3 @@
+• Nowość: żarówki WiZ, żarówki i taśmy TP-Link Kasa oraz lampki Twinkly przez Wi-Fi
+• Pewniejszy Bluetooth: automatyczna ponowna próba, gdy połączenie się nie uda
+• Lampy Magic Home w Wi-Fi są lepiej wykrywane

@@ -1,0 +1,3 @@
+• Novo: lâmpadas WiZ, lâmpadas e fitas TP-Link Kasa e luzes Twinkly por Wi-Fi
+• Bluetooth mais confiável: nova tentativa automática se a conexão falhar
+• As luzes Magic Home por Wi-Fi são encontradas com mais facilidade

@@ -1,0 +1,3 @@
+• 新增：透過 Wi-Fi 控制 WiZ 燈泡、TP-Link Kasa 燈泡和燈條、Twinkly 燈串
+• 藍牙更穩定：連線失敗時自動重試
+• 更容易找到 Wi-Fi 的 Magic Home 燈

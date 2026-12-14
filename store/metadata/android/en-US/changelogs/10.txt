@@ -1,0 +1,3 @@
+• New: WiZ bulbs, TP-Link Kasa bulbs and light strips, Twinkly lights over Wi-Fi
+• More reliable Bluetooth: automatic retry when the connection fails
+• Magic Home Wi-Fi lights are found more reliably

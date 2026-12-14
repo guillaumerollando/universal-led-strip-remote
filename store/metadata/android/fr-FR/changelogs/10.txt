@@ -1,0 +1,3 @@
+• Nouveau : ampoules WiZ, ampoules et rubans TP-Link Kasa, guirlandes Twinkly en Wi-Fi
+• Bluetooth plus fiable : nouvel essai automatique si la connexion échoue
+• Les lumières Magic Home en Wi-Fi sont mieux trouvées

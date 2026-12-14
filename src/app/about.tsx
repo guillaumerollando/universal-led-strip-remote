@@ -7,12 +7,12 @@ import { reportProblem, SUPPORT_MAIL } from '../services/report';
 import { Muted, Screen, SectionTitle, styles } from '../ui/kit';
 import { SignatureStrip } from '../ui/light';
 import { colors, radius, space } from '../ui/theme';
-import { t } from '../i18n';
+import { lang, t } from '../i18n';
 
 const LINKS = {
   source: 'https://github.com/guillaumerollando/universal-led-strip-remote',
   studio: 'https://rollandostudio.com',
-  privacy: 'https://guillaumerollando.github.io/led-strip-remote/privacy',
+  privacy: `https://rollandostudio.com/led-strip-remote/${lang === 'fr' ? 'confidentialite' : 'privacy'}`,
   store: 'https://play.google.com/store/apps/details?id=com.rollandostudio.ledstripremote',
   storeApp: 'market://details?id=com.rollandostudio.ledstripremote',
 };

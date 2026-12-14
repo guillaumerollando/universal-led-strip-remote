@@ -1,0 +1,3 @@
+• Nou: becuri WiZ, becuri și benzi TP-Link Kasa, instalații Twinkly prin Wi-Fi
+• Bluetooth mai fiabil: încercare nouă automată dacă conexiunea eșuează
+• Luminile Magic Home prin Wi-Fi sunt găsite mai ușor

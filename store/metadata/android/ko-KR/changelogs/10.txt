@@ -1,0 +1,3 @@
+• 새 기능: Wi-Fi로 WiZ 전구, TP-Link Kasa 전구와 스트립, Twinkly 조명 지원
+• 더 안정적인 Bluetooth: 연결에 실패하면 자동으로 다시 시도
+• Wi-Fi Magic Home 조명을 더 잘 찾습니다

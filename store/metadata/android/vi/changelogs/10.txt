@@ -1,0 +1,3 @@
+• Mới: bóng đèn WiZ, bóng đèn và dải đèn TP-Link Kasa, đèn Twinkly qua Wi-Fi
+• Bluetooth ổn định hơn: tự động thử lại khi kết nối thất bại
+• Đèn Magic Home qua Wi-Fi được tìm thấy dễ hơn

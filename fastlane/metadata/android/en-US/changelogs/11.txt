@@ -1,0 +1,2 @@
+• More Bluetooth strips recognized, even those that don't show a name
+• Nothing found? Writing to us is easier: one question, so we can help you better

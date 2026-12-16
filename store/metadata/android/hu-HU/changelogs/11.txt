@@ -1,0 +1,2 @@
+• Több Bluetooth-szalag felismerése, a név nélkülieké is
+• Nincs találat? Egyszerűbb írni nekünk: egy kérdés, hogy jobban segíthessünk

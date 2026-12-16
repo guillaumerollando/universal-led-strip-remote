@@ -16,7 +16,7 @@ import { showDialog } from '../ui/Dialog';
 export const SUPPORT_MAIL = 'support@rollandostudio.com';
 
 /** Ouvre l'appli de mail ; false s'il n'y en a pas (l'appelant montre alors l'adresse). */
-export async function reportProblem(screen?: string): Promise<boolean> {
+export async function reportProblem(screen?: string, details: string[] = []): Promise<boolean> {
   const version = Constants.expoConfig?.version ?? '';
   const android = Platform.constants as { Release?: string; Brand?: string; Model?: string };
   const devices = getDevices();
@@ -25,6 +25,7 @@ export async function reportProblem(screen?: string): Promise<boolean> {
   const bleOn = await isBluetoothOn().catch(() => undefined);
   const subject = `[Bug] Universal LED Strip Remote ${version}`;
   const body = [
+    ...details,
     t('Décris ce qui s’est passé :'),
     '',
     '',
@@ -60,7 +61,24 @@ function diagnostics(): string[] {
   ];
   if (!ble.ran) return [...lines, 'Bluetooth scan : —'];
   const names = [...ble.names].slice(0, 15).join(', ') || '—';
-  return [...lines, `Bluetooth scan : ${ble.devices.size} ${ble.error ? `(${ble.error})` : ''}`.trim(), `Bluetooth names : ${names}`];
+  return [...lines, `Bluetooth scan : ${ble.devices.size} ${ble.error ? `(${ble.error})` : ''}`.trim(), `Bluetooth names : ${names}`, ...(ble.unnamed.size ? [`Bluetooth unnamed : ${[...ble.unnamed].join(', ')}`] : [])];
+}
+
+const noMailApp = (): void => showDialog(t('Signaler un problème'), t('Aucune appli de mail trouvée : écris-nous à {mail}', { mail: SUPPORT_MAIL }));
+
+/**
+ * « Rien trouvé » : une question avant d'ouvrir le mail. Les gens l'envoient tel quel, sans rien écrire (4 retours vides
+ * sur 5, décembre 2026) : la réponse part ainsi avec le rapport, et il reste une ligne à compléter.
+ */
+export function reportNotFound(): void {
+  const send = (answer: string): void => {
+    const details = [`${t('Comment commandes-tu ce ruban d’habitude ?')} ${answer}`, `${t('Marque du ruban, ou nom de son appli :')} `, ''];
+    void reportProblem(t('Rien trouvé pour l’instant.'), details).then((ok) => ok || noMailApp());
+  };
+  showDialog(t('Comment commandes-tu ce ruban d’habitude ?'), undefined, [
+    { text: t('Télécommande'), onPress: () => send(t('Télécommande')) },
+    { text: t('Une appli'), onPress: () => send(t('Une appli')) },
+  ]);
 }
 
 let asking = false;
@@ -82,7 +100,7 @@ export function listenForShake(screen: () => string): () => void {
           text: t('Signaler'),
           onPress: () => {
             asking = false;
-            void reportProblem(screen()).then((ok) => ok || showDialog(t('Signaler un problème'), t('Aucune appli de mail trouvée : écris-nous à {mail}', { mail: SUPPORT_MAIL })));
+            void reportProblem(screen()).then((ok) => ok || noMailApp());
           },
         },
       ],

@@ -8,7 +8,7 @@ import { FAMILIES } from '../core/families';
 import { hasBlePermissions, lastBleScan } from '../services/ble';
 import { canPower } from '../services/control';
 import { hasIrEmitter } from '../services/ir';
-import { reportProblem } from '../services/report';
+import { reportNotFound } from '../services/report';
 import { findNewWifiLights, stopScan, useScan } from '../services/scan';
 import { locationNeededButOff, type WaitingLight } from '../services/wifiSetup';
 import { useSavedDevices, type SavedDevice } from '../services/store';
@@ -159,7 +159,7 @@ function NothingFound({ onRetry }: { onRetry: () => void }) {
         <Button label={t('Activer la localisation')} variant="secondary" onPress={() => void Linking.sendIntent('android.settings.LOCATION_SOURCE_SETTINGS').catch(() => Linking.openSettings())} />
       )}
       <Button label={t('Réessayer')} onPress={onRetry} />
-      <Pressable accessibilityRole="link" hitSlop={10} onPress={() => void reportProblem(t('Rien trouvé pour l’instant.'))} style={{ alignSelf: 'center', paddingVertical: space.sm }}>
+      <Pressable accessibilityRole="link" hitSlop={10} onPress={reportNotFound} style={{ alignSelf: 'center', paddingVertical: space.sm }}>
         <Text style={[styles.muted, { textAlign: 'center', textDecorationLine: 'underline' }]}>{t('Ton ruban n’apparaît pas ? Écris-nous : on l’ajoute.')}</Text>
       </Pressable>
     </View>

@@ -65,9 +65,11 @@ export interface BleScanStats {
   /** Tous les appareils Bluetooth vus, LED ou non : 0 = la recherche est bloquée par le téléphone. */
   devices: Set<string>;
   names: Set<string>;
+  /** Appareils sans nom : services annoncés et identifiant de fabricant, pour reconnaître un ruban muet (jamais l'adresse). */
+  unnamed: Set<string>;
   error?: string;
 }
-let bleStats: BleScanStats = { ran: false, devices: new Set(), names: new Set() };
+let bleStats: BleScanStats = { ran: false, devices: new Set(), names: new Set(), unnamed: new Set() };
 export const lastBleScan = (): BleScanStats => bleStats;
 
 /**
@@ -77,7 +79,7 @@ export const lastBleScan = (): BleScanStats => bleStats;
 export function scanBle(onDevice: (device: DetectedDevice) => void, durationMs: number, onError: (message: string) => void): () => void {
   const ble = getManager();
   const seen = new Set<string>();
-  bleStats = { ran: true, devices: new Set(), names: new Set(), error: undefined };
+  bleStats = { ran: true, devices: new Set(), names: new Set(), unnamed: new Set(), error: undefined };
   const stats = bleStats;
   ble
     // Mode « réactif » : par défaut Android n'écoute que ~10 % du temps (économie d'énergie) et un contrôleur loin
@@ -93,13 +95,22 @@ export function scanBle(onDevice: (device: DetectedDevice) => void, durationMs: 
       stats.devices.add(device.id);
       if (name && stats.names.size < 30) stats.names.add(name.trim());
       const manufacturer = device.manufacturerData ? [...Buffer.from(device.manufacturerData, 'base64')] : null;
+      if (!name && stats.unnamed.size < 10) {
+        const maker = manufacturer && manufacturer.length >= 2 ? `#${(manufacturer[0] | (manufacturer[1] << 8)).toString(16).padStart(4, '0')}` : '';
+        const trace = [...(device.serviceUUIDs ?? []).map((u) => shortUuid(u.toLowerCase())), maker].filter(Boolean).join(' ');
+        if (trace) stats.unnamed.add(trace);
+      }
       const found = identifyBle({ id: device.id, name, rssi: device.rssi, serviceUUIDs: device.serviceUUIDs, manufacturer });
       if (found && !seen.has(found.key)) {
         seen.add(found.key);
         onDevice(found);
       }
     })
-    .catch((e: Error) => onError(e.message));
+    .catch((e: Error) => {
+      // Sans ça, une recherche qui n'a jamais démarré se lit « 0 appareil vu » dans le rapport (retours du 2026-12-16).
+      stats.error = e.message;
+      onError(e.message);
+    });
   const timer = setTimeout(() => void ble.stopDeviceScan(), durationMs);
   return () => {
     clearTimeout(timer);

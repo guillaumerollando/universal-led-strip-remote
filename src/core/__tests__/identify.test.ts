@@ -23,6 +23,15 @@ describe('identification Bluetooth', () => {
     expect(identifyBle({ id: 'x', name })?.family).toBe(family);
   });
 
+  it('reconnaît sans nom les LEDDMX (service FFB0) et les Zengge récents (fabricant 0x5Axx)', () => {
+    const ffb0 = '0000ffb0-0000-1000-8000-00805f9b34fb';
+    expect(identifyBle({ id: 'x', name: null, serviceUUIDs: [ffb0] })).toMatchObject({ family: 'elk-bledom', model: 'xrocker', confidence: 'probable' });
+    expect(identifyBle({ id: 'x', name: null, manufacturer: [0x02, 0x5a, 0x01] })).toMatchObject({ family: 'zengge-ble', confidence: 'probable' });
+    // Un autre fabricant (Apple) ou un appareil qui a un nom inconnu : toujours ignorés.
+    expect(identifyBle({ id: 'x', name: null, manufacturer: [0x4c, 0x00, 0x10] })).toBeNull();
+    expect(identifyBle({ id: 'x', name: 'MX Master', serviceUUIDs: [ffb0] })).toBeNull();
+  });
+
   it('ignore ce qui n’est pas un contrôleur LED', () => {
     expect(identifyBle({ id: 'x', name: 'MX Master' })).toBeNull();
     expect(identifyBle({ id: 'x', name: 'Bouygtel4K' })).toBeNull();

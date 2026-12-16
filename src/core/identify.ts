@@ -39,6 +39,8 @@ export interface BleAdvert {
 
 /** Govee : UUID de service annoncé par ses lampes, même sans nom (Beshelmek/govee_ble_lights, manifest.json). */
 const GOVEE_ADVERT = '00010203-0405-0607-0809-0a0b0c0d2b11';
+/** LEDDMX (barres et rubans « LED LAMP ») : service FFB0 annoncé (gastonmorixe/LEDDMX-BLE). */
+const LEDDMX_ADVERT = /^(0000)?ffb0(-0000-1000-8000-00805f9b34fb)?$/i;
 /** BanlanX : identifiant de fabricant 0x5053 (« SP »), ou 5053 en décimal sur certains SP611E (monty68/uniled). */
 const BANLANX_IDS = new Set([0x5053, 5053]);
 /** BanlanX : 1ᵉʳ octet des données de fabricant → version de protocole (uniled, banlanx2.py / banlanx3.py). */
@@ -54,6 +56,13 @@ function identifyByData(adv: BleAdvert, name: string | undefined): DetectedDevic
     const v = BANLANX_V2.has(m[2]) ? 'v2' : BANLANX_V3.has(m[2]) ? 'v3' : undefined;
     if (v) return { ...base, family: 'banlanx', rawName: name || 'BanlanX', model: v };
   }
+  // Seulement sans nom : avec un nom, les règles ci-dessous sont plus précises (retour « 3 appareils vus, aucun nom », 2026-12-16).
+  if (name) return null;
+  if (adv.serviceUUIDs?.some((u) => LEDDMX_ADVERT.test(u))) {
+    return { ...base, confidence: 'probable', family: 'elk-bledom', rawName: 'LEDDMX', model: elkModel('LEDDMX') };
+  }
+  // Zengge / Magic Home récents : identifiants de fabricant 0x5A00 à 0x5AFF (8none1/lednetwf_ble).
+  if (m && m.length >= 2 && m[1] === 0x5a) return { ...base, confidence: 'probable', family: 'zengge-ble', rawName: 'LEDnet' };
   return null;
 }
 

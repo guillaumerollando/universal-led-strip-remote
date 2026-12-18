@@ -6,6 +6,7 @@ import { FAMILIES } from '../core/families';
 import { lang, t } from '../i18n';
 import { getDevices } from './store';
 import { hasBlePermissions, isBluetoothOn, lastBleLink, lastBleScan } from './ble';
+import { hasIrEmitter } from './ir';
 import { locationNeededButOff } from './wifiSetup';
 import { showDialog } from '../ui/Dialog';
 
@@ -38,6 +39,7 @@ export async function reportProblem(screen?: string, details: string[] = []): Pr
     ...(screen ? [`${t('Écran')} : ${screen}`] : []),
     `${t('Lumières')} : ${devices.length} (${lights})`,
     `Bluetooth : ${blePerm === false ? 'not allowed' : blePerm ? 'allowed' : '—'}, ${bleOn === false ? 'off' : bleOn ? 'on' : '—'}`,
+    `Infrared : ${hasIrEmitter() ? 'yes' : 'no'}`,
     ...diagnostics(),
   ].join('\n');
   const url = `mailto:${SUPPORT_MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -76,8 +78,19 @@ export function reportNotFound(): void {
     void reportProblem(t('Rien trouvé pour l’instant.'), details).then((ok) => ok || noMailApp());
   };
   showDialog(t('Comment commandes-tu ce ruban d’habitude ?'), undefined, [
-    { text: t('Télécommande'), onPress: () => send(t('Télécommande')) },
+    { text: t('Télécommande'), onPress: () => (hasIrEmitter() ? send(t('Télécommande')) : explainNoIr(() => send(t('Télécommande')))) },
     { text: t('Une appli'), onPress: () => send(t('Une appli')) },
+  ]);
+}
+
+/**
+ * Ruban à télécommande sur un téléphone sans émetteur infrarouge : on le dit tout de suite, avant le mail (retour du
+ * 2026-12-18, Motorola edge 60 : rapport « Télécommande », aucun ruban en Bluetooth). Il peut quand même écrire.
+ */
+function explainNoIr(send: () => void): void {
+  showDialog(t('Télécommande infrarouge'), t('Ce téléphone n’a pas d’émetteur infrarouge : il ne peut pas remplacer une télécommande.'), [
+    { text: t('Annuler'), style: 'cancel' },
+    { text: t('Signaler'), onPress: send },
   ]);
 }
 

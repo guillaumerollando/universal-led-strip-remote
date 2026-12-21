@@ -20,6 +20,9 @@ Todas as cores, branco do quente ao frio, brilho com um deslizar de dedo. Ambien
 🏠 Cômodos e widgets
 Acenda um cômodo inteiro com um gesto, ou escolha o ambiente direto da tela inicial.
 
+⏰ Horários
+A sala acende às 19h em um clima aconchegante e apaga às 23h, todos os dias ou nos dias que você escolher. Ou desligue tudo em 30 minutos e durma tranquilo. Funciona com o app fechado: seu celular envia o comando, então ele precisa estar ligado e em casa.
+
 🔒 Nada sai do seu celular
 Sem anúncios, sem compras, sem cadastro. Funciona sem internet.
 

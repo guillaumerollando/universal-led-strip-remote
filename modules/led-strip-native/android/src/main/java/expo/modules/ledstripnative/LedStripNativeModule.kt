@@ -146,6 +146,18 @@ class LedStripNativeModule : Module() {
       PlaceWidgets.pin(context, kind, roomId, sceneId)
     }
 
+    /** Horaires : prochain réveil du téléphone (ms, 0 = aucun) et texte de la notification le temps de l'envoi. */
+    Function("setTimersAlarm") { at: Double, label: String -> Timers.plan(context, at.toLong(), label) }
+
+    Function("canUseExactAlarm") { Timers.canBeExact(context) }
+
+    Function("askExactAlarm") { Timers.askExact(context) }
+
+    /** Téléphones Xiaomi, Redmi, Poco : réglage « démarrage automatique ». */
+    Function("hasAutostartSetting") { Timers.hasAutostart() }
+
+    Function("openAutostart") { Timers.openAutostart(context) }
+
     /** Remet l'appli en arrière-plan (après une action lancée depuis le widget). */
     Function("moveToBack") {
       appContext.currentActivity?.moveTaskToBack(true) ?: false

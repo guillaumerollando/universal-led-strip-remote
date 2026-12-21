@@ -57,16 +57,17 @@ import {
 } from '../core/protocols/ble';
 import { MAGIC_HOME_TCP_PORT, MH_QUERY, mhColor, mhEffect, mhNineBytes, mhPower, parseMhState } from '../core/protocols/magicHome';
 import { BUILTIN_AMBIANCES } from '../core/ambiances';
+import { elkScheduleFrames, type LightSchedule } from '../core/schedule';
 import { motifScript } from '../core/obkScripts';
 import { creationScript, decodeCreation, type Creation } from '../core/creations';
-import { AMBIANCE_EFFECT_PREFIX, CREATION_EFFECT_ID, COLORED_ANIMS, decodeMotif, MOTIF_EFFECT_ID, OBK_ANIMS, OBK_START_MOTIF, type Motif } from '../core/protocols/openbeken';
+import { AMBIANCE_EFFECT_PREFIX, CREATION_EFFECT_ID, COLORED_ANIMS, decodeMotif, MOTIF_EFFECT_ID, OBK_ANIMS, OBK_START_MOTIF, obkIsBlack, type Motif } from '../core/protocols/openbeken';
 import { LEDNET_PRESETS } from '../core/protocols/presets';
 import { ELK_CATALOG, LEDNET_CATALOG, MELK_CATALOG } from '../core/effectCatalog';
 import { dim, uuid16, type BleProfile, type Effect, type Rgb } from '../core/protocols/types';
 import { twinklyBrightness, twinklyColor, twinklyGestalt, twinklyLogin, twinklyMode, twinklyVerify } from '../core/protocols/twinkly';
 import { WIZ_PORT, wizBrightness, wizColor, wizPower, wizWhite } from '../core/protocols/wiz';
-import { KASA_PORT, kasaBrightness, kasaColor, kasaPower, kasaTcpFrame, kasaWhite } from '../core/protocols/kasa';
-import { LIFX_PORT, lifxColor, lifxPower, lifxWhite, macBytes, yeelightBrightness, yeelightColor, yeelightOk, yeelightPower, yeelightWhite } from '../core/protocols/udp';
+import { KASA_PORT, KASA_PROBE, kasaBrightness, kasaColor, kasaDecrypt, kasaPower, kasaTcpFrame, kasaWhite } from '../core/protocols/kasa';
+import { LIFX_PORT, LIFX_TYPE, lifxColor, lifxGetPower, lifxOn, lifxPower, lifxWhite, macBytes, parseLifx, yeelightBrightness, yeelightColor, yeelightPower, yeelightWhite } from '../core/protocols/udp';
 import {
   elgatoBrightness,
   elgatoColor,
@@ -104,9 +105,39 @@ import {
   tasmotaWhite,
 } from '../core/protocols/wifi';
 import type { HttpCall } from '../core/protocols/types';
+import {
+  ELGATO_STATE,
+  elgatoOn,
+  esphomeOn,
+  esphomeState,
+  GOVEE_STATE,
+  goveeOn,
+  hueLight,
+  hueOn,
+  hueRefused,
+  hueUnreachable,
+  kasaState,
+  nanoleafOn,
+  nanoleafState,
+  parseWizState,
+  shellyOn,
+  shellyState,
+  TASMOTA_STATE,
+  tasmotaOn,
+  tasmotaRefused,
+  twinklyOn,
+  twinklyRefused,
+  twinklyState,
+  WIZ_STATE,
+  WLED_STATE,
+  wledOn,
+  YEELIGHT_STATE,
+  yeelightOn,
+} from '../core/protocols/state';
+import { GOVEE_REPLY_PORT } from '../core/identify';
 import { elkProfile, sendBle, sendBlePlan, sendElk, type BleLink } from './ble';
 import { exclusive, obkAnim, obkRun, obkScript, obkScriptNow, obkStopEffectsNow } from './openbeken';
-import { bytesToText, http, readEvents, tcp, udpSend } from './net';
+import { bytesToText, http, noAnswer, readEvents, tcp, udpAsk } from './net';
 import type { LightState } from './store';
 import { t as tr } from '../i18n';
 
@@ -123,6 +154,10 @@ export interface DriverTarget {
 
 export interface Driver {
   power(t: DriverTarget, on: boolean): Promise<void>;
+  /** Lit sur la lumière si elle est allumée (`undefined` : réponse illisible). Absent : elle ne sait pas le dire. */
+  isOn?(t: DriverTarget): Promise<boolean | undefined>;
+  /** `power` lit déjà la réponse : inutile de redemander après un ordre. */
+  powerChecked?: boolean;
   color?(t: DriverTarget, rgb: Rgb): Promise<void>;
   brightness?(t: DriverTarget, percent: number): Promise<void>;
   effects?(t: DriverTarget): Effect[];
@@ -151,6 +186,9 @@ export interface Driver {
   ambiances?(t: DriverTarget): string[];
   hasMotif?(t: DriverTarget): boolean;
   speed?(t: DriverTarget, percent: number): Promise<void>;
+  /** Horaire gardé par la lumière elle-même : il marche téléphone éteint. */
+  schedule?(t: DriverTarget, s: LightSchedule): Promise<void>;
+  hasSchedule?(t: DriverTarget): boolean;
   /** Le réglage de couleur est-il disponible ? (par défaut oui si `color` existe) */
   hasColor?(t: DriverTarget): boolean;
 }
@@ -164,8 +202,12 @@ const currentEffect = (t: DriverTarget, list: Effect[]): Effect | undefined => l
 
 // ── Bluetooth ──────────────────────────────────────────────────────────────────────
 
+/** Variantes dont l'appli d'origine propose des horaires (duoCo Strip, Lotus Lamp) ; trames à confirmer sur chacune. */
+const ELK_WITH_CLOCK: ElkModel[] = ['elk', 'elk13', 'bledob', 'bleddm', 'melk', 'melk-ox', 'melk-og10', 'melk-of21'];
 const elkOf = (t: DriverTarget): ElkModel => elkModel(t.rawName);
 const elk: Driver = {
+  schedule: (t, s) => sendElk(t.address, elkOf(t), () => elkScheduleFrames(s, new Date())),
+  hasSchedule: (t) => ELK_WITH_CLOCK.includes(elkOf(t)),
   power: (t, on) => sendElk(t.address, elkOf(t), (m) => elkPowerFrames(m, on)),
   color: (t, rgb) => sendElk(t.address, elkOf(t), (m) => elkColorFrames(m, rgb)),
   brightness: (t, p) => sendElk(t.address, elkOf(t), (m) => elkBrightnessFrames(m, p)),
@@ -342,6 +384,7 @@ async function mhNine(t: DriverTarget): Promise<boolean> {
 }
 const mh = (t: DriverTarget, bytes: number[]): Promise<unknown> => tcp(t.address, MAGIC_HOME_TCP_PORT, bytes);
 const magicHome: Driver = {
+  isOn: async (t) => parseMhState(await tcp(t.address, MAGIC_HOME_TCP_PORT, MH_QUERY, 14))?.on,
   power: async (t, on) => void (await mh(t, mhPower(on))),
   color: async (t, rgb) => void (await mh(t, mhColor(keepLevel(t, rgb), await mhNine(t)))),
   brightness: async (t, p) => void (await mh(t, mhColor(dimmed(t, p), await mhNine(t)))),
@@ -355,8 +398,12 @@ const magicHome: Driver = {
   },
 };
 
-const govee = (t: DriverTarget, msg: string): Promise<void> => udpSend(t.address, GOVEE_CONTROL_PORT, msg);
+/** Govee ne répond à aucun ordre : on lui demande son état juste après, seule preuve qu'elle l'a reçu. */
+const goveeAsk = (t: DriverTarget, ...msgs: string[]): Promise<boolean> =>
+  udpAsk(t.address, GOVEE_CONTROL_PORT, [...msgs, GOVEE_STATE], (b) => goveeOn(bytesToText([...b])), GOVEE_REPLY_PORT);
+const govee = (t: DriverTarget, msg: string): Promise<void> => goveeAsk(t, msg).then(() => undefined);
 const goveeLan: Driver = {
+  isOn: (t) => goveeAsk(t),
   power: (t, on) => govee(t, goveePower(on)),
   color: (t, rgb) => govee(t, goveeColor(rgb)),
   brightness: (t, p) => govee(t, goveeBrightness(p)),
@@ -366,6 +413,7 @@ const goveeLan: Driver = {
 const call = (t: DriverTarget, c: HttpCall): Promise<void> => http(t.address, c).then(() => undefined);
 
 const wled: Driver = {
+  isOn: async (t) => wledOn(await http(t.address, WLED_STATE)),
   power: (t, on) => call(t, wledPower(on)),
   color: (t, rgb) => call(t, wledColor(rgb)),
   brightness: (t, p) => call(t, wledBrightness(p)),
@@ -388,17 +436,34 @@ async function shellyCall(t: DriverTarget, make: (kind: ShellyKind) => HttpCall)
   }
 }
 const shelly: Driver = {
+  isOn: async (t) => {
+    const kind = (t.meta?.shelly as ShellyKind | undefined) ?? 'gen1';
+    const read = (k: ShellyKind): Promise<unknown> => http(t.address, shellyState(k));
+    return shellyOn(await read(kind).catch((e: Error) => (kind === 'rgbw' ? read('rgb') : Promise.reject(e))));
+  },
   power: (t, on) => shellyCall(t, (k) => shellyPower(k, on)),
   color: (t, rgb) => shellyCall(t, (k) => shellyColor(k, rgb)),
   brightness: (t, p) => shellyCall(t, (k) => shellyBrightness(k, p)),
 };
 
+const notFollowed = (): Error => new Error(tr('La lumière n’a pas suivi. Réessaie.'));
+/** Tasmota et OpenBeken disent dans leur réponse s'ils sont allumés, ou s'ils refusent l'ordre. */
+async function tasmotaDo(t: DriverTarget, c: HttpCall, want?: boolean): Promise<unknown> {
+  const reply = await http(t.address, c);
+  const on = tasmotaOn(reply);
+  if (tasmotaRefused(reply) || (want !== undefined && on !== undefined && on !== want)) throw notFollowed();
+  return reply;
+}
+const tasmotaCall = (t: DriverTarget, c: HttpCall): Promise<void> => tasmotaDo(t, c).then(() => undefined);
+const tasmotaRead = async (t: DriverTarget): Promise<boolean | undefined> => tasmotaOn(await http(t.address, TASMOTA_STATE));
 const tasmota: Driver = {
-  power: (t, on) => call(t, tasmotaPower(on)),
-  color: (t, rgb) => call(t, tasmotaColor(rgb)),
-  brightness: (t, p) => call(t, tasmotaBrightness(p)),
+  isOn: tasmotaRead,
+  powerChecked: true,
+  power: async (t, on) => void (await tasmotaDo(t, tasmotaPower(on), on)),
+  color: (t, rgb) => tasmotaCall(t, tasmotaColor(rgb)),
+  brightness: (t, p) => tasmotaCall(t, tasmotaBrightness(p)),
   // Seulement si l'état annonce des blancs (CT) : sinon, la couleur approchée.
-  white: (t, k) => call(t, tasmotaWhite(k)),
+  white: (t, k) => tasmotaCall(t, tasmotaWhite(k)),
   hasWhite: (t) => t.meta?.ct === '1',
 };
 
@@ -432,15 +497,25 @@ function runningScript(t: DriverTarget, level?: number, speed = t.state?.speed ?
   }
   return undefined;
 }
+/** Allumé mais noir, sans effet connu de l'appli : un script oublié tenait le ruban. On l'arrête et on remet une couleur. */
+async function leaveBlack(t: DriverTarget, reply: unknown): Promise<void> {
+  if (t.state?.effect || !obkIsBlack(reply)) return;
+  if (pixelsOf(t)) await obkStopEffectsNow(t.address);
+  await call(t, tasmotaColor(t.state?.rgb ?? WHITE));
+}
 const openbeken: Driver = {
+  isOn: (t) => exclusive(t.address, () => tasmotaRead(t)),
+  powerChecked: true,
   // Tout passe par la file du ruban (`exclusive`) : une commande ne double jamais une réécriture de script en cours.
   power: (t, on) =>
     exclusive(t.address, async () => {
       const running = !!runningScript(t);
-      // Le script redessine les pixels : il faut l'arrêter pour éteindre, le relancer pour rallumer.
-      if (!on && running) await obkRun(t.address, ['stopAllScripts']);
-      await call(t, tasmotaPower(on));
+      // Le script redessine les pixels : il faut l'arrêter pour éteindre, le relancer pour rallumer. Toujours l'arrêter :
+      // il peut tourner sans que l'appli le sache (réinstallée, lancé par un autre téléphone).
+      if (!on && pixelsOf(t)) await obkRun(t.address, ['stopAllScripts']);
+      const reply = await tasmotaDo(t, tasmotaPower(on), on);
       if (on && running) await obkRun(t.address, OBK_START_MOTIF);
+      else if (on) await leaveBlack(t, reply);
     }),
   color: (t, rgb) =>
     exclusive(t.address, async () => {
@@ -453,7 +528,7 @@ const openbeken: Driver = {
       const script = runningScript(t, p);
       // Les pixels d'un script sont posés un à un : la luminosité est dans le script, on le réécrit.
       if (script) await obkScriptNow(t.address, script);
-      else await call(t, tasmotaBrightness(p));
+      else await leaveBlack(t, await http(t.address, tasmotaBrightness(p)));
     }),
   // Ampoule OpenBeken à LED blanches (CT annoncé, pas un ruban à pixels) : vrai blanc chaud / froid.
   white: (t, k) =>
@@ -495,6 +570,7 @@ async function esphomeLight(t: DriverTarget): Promise<string> {
   return id;
 }
 const esphome: Driver = {
+  isOn: async (t) => esphomeOn(await http(t.address, esphomeState(await esphomeLight(t)))),
   power: async (t, on) => call(t, esphomePower(await esphomeLight(t), on)),
   color: async (t, rgb) => call(t, esphomeColor(await esphomeLight(t), rgb)),
   brightness: async (t, p) => call(t, esphomeBrightness(await esphomeLight(t), p)),
@@ -502,9 +578,11 @@ const esphome: Driver = {
 
 async function yee(t: DriverTarget, cmd: string): Promise<void> {
   const reply = bytesToText(await tcp(t.address, Number(t.meta?.port ?? 55443), cmd, -1));
-  if (reply && !yeelightOk(reply)) throw new Error(tr('Pas de réponse : vérifie qu’il est allumé et sur le même Wi-Fi.'));
+  // Une annonce de la lampe peut arriver avant sa réponse : seul un refus net est une erreur, `isOn` vérifie le reste.
+  if (/"error"\s*:/.test(reply)) throw new Error(tr('Pas de réponse : vérifie qu’il est allumé et sur le même Wi-Fi.'));
 }
 const yeelight: Driver = {
+  isOn: async (t) => yeelightOn(bytesToText(await tcp(t.address, Number(t.meta?.port ?? 55443), YEELIGHT_STATE, -1))),
   power: (t, on) => yee(t, yeelightPower(on)),
   color: (t, rgb) => yee(t, yeelightColor(rgb)),
   brightness: (t, p) => yee(t, yeelightBrightness(p)),
@@ -512,12 +590,16 @@ const yeelight: Driver = {
   hasColor: (t) => t.meta?.color !== '0',
 };
 
-/** WiZ : l'UDP se perd, pywizlight renvoie jusqu'à six fois ; deux envois espacés suffisent pour une commande idempotente. */
+/** WiZ répond à chaque ordre ; les modèles à commandes signées répondent un refus. */
 const wizSend = async (t: DriverTarget, msg: string): Promise<void> => {
-  await udpSend(t.address, WIZ_PORT, msg);
-  setTimeout(() => void udpSend(t.address, WIZ_PORT, msg).catch(() => undefined), 300);
+  const reply = await udpAsk(t.address, WIZ_PORT, [msg], (b) => {
+    const r = parseWizState(bytesToText([...b]));
+    return r && (r.refused || r.method === 'setPilot') ? r : undefined;
+  });
+  if (reply.refused) throw notFollowed();
 };
 const wizDriver: Driver = {
+  isOn: (t) => udpAsk(t.address, WIZ_PORT, [WIZ_STATE], (b) => parseWizState(bytesToText([...b]))?.on),
   power: (t, on) => wizSend(t, wizPower(on)),
   color: (t, rgb) => wizSend(t, wizColor(rgb, t.state?.brightness ?? 100)),
   brightness: (t, p) => wizSend(t, wizBrightness(p)),
@@ -525,10 +607,15 @@ const wizDriver: Driver = {
 };
 
 const kasaStrip = (t: DriverTarget): boolean => t.meta?.strip === '1';
+/** La réponse (longueur sur 4 octets, puis texte chiffré) dit si la lampe a accepté et si elle est allumée. */
+const kasaAsk = async (t: DriverTarget, msg: string, bytes: number, timeoutMs?: number): Promise<ReturnType<typeof kasaState>> =>
+  kasaState(kasaDecrypt((await tcp(t.address, KASA_PORT, kasaTcpFrame(msg), bytes, timeoutMs)).slice(4)));
 const kasaSend = async (t: DriverTarget, msg: string): Promise<void> => {
-  await tcp(t.address, KASA_PORT, kasaTcpFrame(msg), 0);
+  if ((await kasaAsk(t, msg, 5)).refused) throw notFollowed();
 };
 const kasaDriver: Driver = {
+  // État complet : plusieurs paquets, de taille inconnue ; on lit pendant un court instant.
+  isOn: async (t) => (await kasaAsk(t, KASA_PROBE, 4096, 700)).on,
   power: (t, on) => kasaSend(t, kasaPower(kasaStrip(t), on)),
   color: (t, rgb) => kasaSend(t, kasaColor(kasaStrip(t), rgb, t.state?.brightness ?? 100)),
   brightness: (t, p) => kasaSend(t, kasaBrightness(kasaStrip(t), p)),
@@ -555,7 +642,7 @@ async function twinklyDo(t: DriverTarget, calls: (s: { api: 1 | 2; token: string
   for (let attempt = 0; ; attempt++) {
     const s = await twinklySession(t);
     try {
-      for (const call of calls(s)) await http(t.address, call);
+      for (const call of calls(s)) if (twinklyRefused(await http(t.address, call))) throw noAnswer();
       return;
     } catch (e) {
       twinklySessions.delete(t.address);
@@ -564,6 +651,10 @@ async function twinklyDo(t: DriverTarget, calls: (s: { api: 1 | 2; token: string
   }
 }
 const twinklyDriver: Driver = {
+  isOn: async (t) => {
+    const s = await twinklySession(t);
+    return twinklyOn(await http(t.address, twinklyState(s.api, s.token)));
+  },
   // Rallumer : la couleur choisie dans l'appli, sinon l'animation enregistrée dans la guirlande (comme ttls).
   power: (t, on) => twinklyDo(t, (s) => [twinklyMode(s.api, s.token, on ? (t.state?.rgb ? 'color' : 'movie') : 'off')]),
   // API v1 : la couleur puis le mode ; v2 : l'inverse (ttls, set_static_colour).
@@ -573,16 +664,21 @@ const twinklyDriver: Driver = {
 };
 
 const lifxMac = (t: DriverTarget): number[] => macBytes(t.meta?.mac ?? '');
+/** L'accusé de réception de la lampe : sans lui, elle est débranchée ou hors de portée. */
+const lifxSend = (t: DriverTarget, frame: number[]): Promise<void> =>
+  udpAsk(t.address, LIFX_PORT, [frame], (b) => (parseLifx([...b])?.type === LIFX_TYPE.Acknowledgement ? true : undefined)).then(() => undefined);
 const lifx: Driver = {
-  power: (t, on) => udpSend(t.address, LIFX_PORT, lifxPower(lifxMac(t), on)),
-  color: (t, rgb) => udpSend(t.address, LIFX_PORT, lifxColor(lifxMac(t), rgb, t.state?.brightness)),
+  isOn: (t) => udpAsk(t.address, LIFX_PORT, [lifxGetPower(lifxMac(t))], (b) => lifxOn(parseLifx([...b]))),
+  power: (t, on) => lifxSend(t, lifxPower(lifxMac(t), on)),
+  color: (t, rgb) => lifxSend(t, lifxColor(lifxMac(t), rgb, t.state?.brightness)),
   brightness: (t, p) =>
-    udpSend(t.address, LIFX_PORT, t.state?.kelvin ? lifxWhite(lifxMac(t), t.state.kelvin, p) : lifxColor(lifxMac(t), t.state?.rgb ?? WHITE, p)),
-  white: (t, k) => udpSend(t.address, LIFX_PORT, lifxWhite(lifxMac(t), k, t.state?.brightness)),
+    lifxSend(t, t.state?.kelvin ? lifxWhite(lifxMac(t), t.state.kelvin, p) : lifxColor(lifxMac(t), t.state?.rgb ?? WHITE, p)),
+  white: (t, k) => lifxSend(t, lifxWhite(lifxMac(t), k, t.state?.brightness)),
 };
 
 const token = (t: DriverTarget): string => t.meta?.token ?? '';
 const nanoleaf: Driver = {
+  isOn: async (t) => nanoleafOn(await http(t.address, nanoleafState(token(t)))),
   power: (t, on) => call(t, nanoleafPower(token(t), on)),
   color: (t, rgb) => call(t, nanoleafColor(token(t), rgb)),
   brightness: (t, p) => call(t, nanoleafBrightness(token(t), p)),
@@ -590,6 +686,7 @@ const nanoleaf: Driver = {
 };
 
 const elgato: Driver = {
+  isOn: async (t) => elgatoOn(await http(t.address, ELGATO_STATE)),
   power: (t, on) => call(t, elgatoPower(on)),
   color: (t, rgb) => call(t, elgatoColor(rgb)),
   brightness: (t, p) => call(t, elgatoBrightness(p)),
@@ -599,11 +696,19 @@ const elgato: Driver = {
 
 const hueUser = (t: DriverTarget): string => t.meta?.user ?? '';
 const hueId = (t: DriverTarget): string => t.meta?.light ?? '';
+/** Le pont répond « 200 » même quand il refuse. */
+const hueCall = async (t: DriverTarget, c: HttpCall): Promise<void> => {
+  if (hueRefused(await http(t.address, c))) throw notFollowed();
+};
 const hue: Driver = {
-  power: (t, on) => call(t, huePower(hueUser(t), hueId(t), on)),
-  color: (t, rgb) => call(t, hueColor(hueUser(t), hueId(t), rgb)),
-  brightness: (t, p) => call(t, hueBrightness(hueUser(t), hueId(t), p)),
-  white: (t, k) => call(t, hueWhite(hueUser(t), hueId(t), k)),
+  isOn: async (t) => {
+    const light = await http(t.address, hueLight(hueUser(t), hueId(t)));
+    return hueUnreachable(light) ? false : hueOn(light);
+  },
+  power: (t, on) => hueCall(t, huePower(hueUser(t), hueId(t), on)),
+  color: (t, rgb) => hueCall(t, hueColor(hueUser(t), hueId(t), rgb)),
+  brightness: (t, p) => hueCall(t, hueBrightness(hueUser(t), hueId(t), p)),
+  white: (t, k) => hueCall(t, hueWhite(hueUser(t), hueId(t), k)),
   // Lampes ajoutées avant : on suppose des blancs sur une lampe couleur.
   hasWhite: (t) => t.meta?.ct !== '0',
   hasColor: (t) => t.meta?.color !== '0',

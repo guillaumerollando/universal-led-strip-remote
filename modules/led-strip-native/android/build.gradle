@@ -27,6 +27,8 @@ android {
 }
 
 dependencies {
+  // Réveil des horaires : lance le JavaScript de l'appli sans écran (HeadlessJsTaskService).
+  implementation 'com.facebook.react:react-android'
   if (lsrFlavor == 'libre') {
     // Lecteur de QR code libre (Apache 2.0) : caméra par zxing-android-embedded, image par zxing:core.
     implementation 'com.journeyapps:zxing-android-embedded:4.3.0'

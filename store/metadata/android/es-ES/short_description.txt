@@ -1,1 +1,1 @@
-Controla y configura tiras LED y bombillas: ELK-BLEDOM, Hue, WLED, infrarrojo.
+Controla tus tiras LED por Bluetooth, Wi-Fi o infrarrojos. Con widgets.

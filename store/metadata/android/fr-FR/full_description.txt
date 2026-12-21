@@ -20,6 +20,9 @@ Toutes les couleurs, du blanc chaud au blanc froid, la luminosité d'un glisseme
 🏠 Pièces et widgets
 Allume une pièce entière d'un geste, ou mets-la en ambiance depuis l'écran d'accueil.
 
+⏰ Horaires
+Le salon s'allume à 19 h en ambiance Cocooning et s'éteint à 23 h, tous les jours ou les jours que tu choisis. Ou éteins tout dans 30 minutes, pour t'endormir tranquille. Ça marche appli fermée : ton téléphone envoie l'ordre, il doit être allumé et chez toi.
+
 🔒 Rien ne quitte ton téléphone
 Pas de pub, pas d'achat, pas d'inscription. L'appli marche sans internet.
 

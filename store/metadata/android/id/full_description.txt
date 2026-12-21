@@ -17,6 +17,9 @@ Semua warna, putih dari hangat sampai dingin, kecerahan dengan sekali geser. Sua
 🏠 Ruangan dan widget
 Nyalakan satu ruangan penuh dengan satu gerakan, atau atur suasananya langsung dari layar utama.
 
+⏰ Jadwal
+Ruang tamu menyala pukul 19.00 dengan suasana nyaman dan mati pukul 23.00, setiap hari atau pada hari pilihanmu. Atau matikan semuanya dalam 30 menit dan tidurlah dengan tenang. Tetap berfungsi saat aplikasi ditutup: ponselmu yang mengirim perintah, jadi harus menyala dan ada di rumah.
+
 🔒 Tak ada yang keluar dari HP-mu
 Tanpa iklan, tanpa pembelian, tanpa daftar. Berfungsi tanpa internet.
 

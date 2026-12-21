@@ -17,6 +17,9 @@ Minden szín, fehér a melegtől a hidegig, fényerő egy ujjhúzással. Kész h
 🏠 Szobák és widgetek
 Kapcsolj fel egy egész szobát egyetlen mozdulattal, vagy állítsd be a hangulatát egyenesen a kezdőképernyőről.
 
+⏰ Időzítés
+A nappali 19:00-kor hangulatos fénnyel bekapcsol, 23:00-kor pedig kikapcsol, minden nap vagy a kiválasztott napokon. Vagy kapcsolj le mindent 30 perc múlva, és aludj el nyugodtan. Bezárt alkalmazással is működik: a parancsot a telefonod küldi, ezért legyen bekapcsolva és otthon.
+
 🔒 Semmi sem hagyja el a telefonodat
 Nincs reklám, nincs vásárlás, nincs regisztráció. Internet nélkül is működik.
 

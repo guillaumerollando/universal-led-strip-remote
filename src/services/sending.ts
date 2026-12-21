@@ -25,6 +25,7 @@ export async function track<T>(key: string, kind: SendKind, p: Promise<T>): Prom
 
 /** Un envoi vers ce ruban est-il en cours (d'une de ces natures, ou de n'importe laquelle) ? */
 const ALL: SendKind[] = ['power', 'brightness', 'color', 'effect'];
+export const isSending = (key: string, kinds: SendKind[] = ALL): boolean => kinds.some((k) => (pending[`${key}|${k}`] ?? 0) > 0);
 export function useSending(key: string | undefined, kinds: SendKind[] = ALL): boolean {
   // Un booléen par ruban : un envoi vers un ruban ne redessine pas les cases des autres.
   return useSyncExternalStore(
@@ -32,6 +33,6 @@ export function useSending(key: string | undefined, kinds: SendKind[] = ALL): bo
       listeners.add(l);
       return () => listeners.delete(l);
     },
-    () => !!key && kinds.some((k) => (pending[`${key}|${k}`] ?? 0) > 0),
+    () => !!key && isSending(key, kinds),
   );
 }

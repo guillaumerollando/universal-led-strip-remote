@@ -81,8 +81,11 @@ export const LIFX_TYPE = {
   StateLabel: 25,
   GetVersion: 32,
   StateVersion: 33,
+  Acknowledgement: 45,
   SetColor: 102,
+  GetLightPower: 116,
   SetLightPower: 117,
+  StateLightPower: 118,
 } as const;
 
 /**
@@ -103,7 +106,8 @@ export function lifxFrame(type: number, payload: number[] = [], target?: number[
   u16(2, 1024 | 0x1000 | (target ? 0 : 0x2000)); // protocole 1024, adressable, tagged si broadcast
   u32(4, SOURCE);
   if (target) target.slice(0, 6).forEach((b, i) => (out[8 + i] = b));
-  out[22] = 0; // pas d'accusé demandé
+  // Un ordre demande un accusé : sans lui, l'appli dirait « allumé » d'une lampe débranchée.
+  out[22] = type === LIFX_TYPE.SetColor || type === LIFX_TYPE.SetLightPower ? 0x02 : 0;
   out[23] = sequence & 0xff;
   u16(32, type);
   payload.forEach((b, i) => (out[36 + i] = b));
@@ -133,6 +137,12 @@ export function lifxColor(mac: number[], rgb: Rgb, brightnessPercent?: number): 
     [0, ...le16(clamp((h / 360) * 0xffff, 0, 0xffff)), ...le16(clamp(s * 0xffff, 0, 0xffff)), ...le16(clamp(bri * 0xffff, 0, 0xffff)), ...le16(3500), ...le32(300)],
     mac,
   );
+}
+
+export const lifxGetPower = (mac: number[]): number[] => lifxFrame(LIFX_TYPE.GetLightPower, [], mac);
+/** État lu dans une réponse `StateLightPower` (0 = éteinte). */
+export function lifxOn(reply: LifxReply | null): boolean | undefined {
+  return reply?.type === LIFX_TYPE.StateLightPower && reply.payload.length >= 2 ? (reply.payload[0] | (reply.payload[1] << 8)) > 0 : undefined;
 }
 
 export interface LifxReply {

@@ -42,7 +42,10 @@ export const clamp = (v: number, min: number, max: number): number => Math.min(m
 /** Couleur ramenée à une luminosité (0-100) : pour les contrôleurs sans commande de luminosité. */
 export const dim = ({ r, g, b }: Rgb, percent: number): Rgb => {
   const k = clamp(percent, 0, 100) / 100;
-  return { r: Math.round(r * k), g: Math.round(g * k), b: Math.round(b * k) };
+  // Une vraie couleur, même très baissée, ne tombe jamais au noir : la lumière serait « allumée » sans éclairer.
+  const top = Math.max(r, g, b);
+  const low = (v: number): number => Math.max(Math.round(v * k), v > 0 && v === top ? 1 : 0);
+  return { r: low(r), g: low(g), b: low(b) };
 };
 
 /** Somme des octets modulo 256 (somme de contrôle Magic Home / Triones). */

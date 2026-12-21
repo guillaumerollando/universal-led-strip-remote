@@ -1,1 +1,1 @@
-Control & set up LED strips and smart bulbs: ELK-BLEDOM, Hue, WLED, infrared.
+Control LED strip lights by Bluetooth, Wi-Fi or infrared. Rooms and widgets.

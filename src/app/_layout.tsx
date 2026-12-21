@@ -1,11 +1,14 @@
 import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef } from 'react';
+import { AppState } from 'react-native';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 
+import { refreshStates } from '../services/control';
 import { listenForShake } from '../services/report';
 import { refreshWifiAddresses } from '../services/scan';
 import { getDevices, loadDevices } from '../services/store';
+import { startTimers } from '../services/timers';
 import { startWidgetSync } from '../services/widget';
 import { DialogHost } from '../ui/Dialog';
 import { colors } from '../ui/theme';
@@ -21,12 +24,21 @@ export default function RootLayout() {
   useEffect(() => {
     void loadDevices().then(() => {
       startWidgetSync();
+      startTimers();
       const devices = getDevices();
       refreshWifiAddresses(
         devices.some((d) => d.transport === 'wifi' && d.family !== 'tuya'),
         devices.some((d) => d.family === 'openbeken'),
       );
     });
+  }, []);
+
+  // L'affichage suit les vraies lumières : relues à l'ouverture et à chaque retour dans l'appli.
+  useEffect(() => {
+    const look = (): void => void loadDevices().then(() => refreshStates(getDevices()));
+    look();
+    const sub = AppState.addEventListener('change', (s) => s === 'active' && look());
+    return () => sub.remove();
   }, []);
 
   return (
@@ -50,6 +62,8 @@ export default function RootLayout() {
         <Stack.Screen name="motif/[key]" options={{ title: t('Créer mon ambiance') }} />
         <Stack.Screen name="calibrate/[key]" options={{ title: t('Caler le dessin sur le ruban') }} />
         <Stack.Screen name="new/[key]" options={{ headerShown: false, animation: 'fade_from_bottom' }} />
+        <Stack.Screen name="timers" options={{ title: t('Horaires') }} />
+        <Stack.Screen name="timer/[id]" options={{ title: t('Horaire') }} />
         <Stack.Screen name="about" options={{ title: t('À propos') }} />
         <Stack.Screen name="ir-new" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="power" options={{ headerShown: false, animation: 'fade' }} />

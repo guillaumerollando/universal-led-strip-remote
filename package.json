@@ -1,7 +1,7 @@
 {
   "name": "led-strip-remote",
   "version": "1.2.0",
-  "main": "expo-router/entry",
+  "main": "index.js",
   "dependencies": {
     "@noble/ciphers": "^2.4.0",
     "@noble/hashes": "^2.4.0",

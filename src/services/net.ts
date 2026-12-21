@@ -5,10 +5,20 @@ import type { HttpCall } from '../core/protocols/types';
 import native from '../../modules/led-strip-native/src';
 import { t } from '../i18n';
 
-const noAnswer = (): Error => new Error(t('Pas de réponse : vérifie qu’il est allumé et sur le même Wi-Fi.'));
+export const noAnswer = (): Error => new Error(t('Pas de réponse : vérifie qu’il est allumé et sur le même Wi-Fi.'));
+
+/**
+ * Trace des ordres Tasmota / OpenBeken et de leur réponse dans le journal du téléphone (rien ne part ailleurs) : le
+ * 2026-12-21, impossible de savoir ce que le ruban avait répondu. Seulement `/cm` : les autres chemins portent des clés.
+ */
+function note(ip: string, call: HttpCall, started: number, result: string): void {
+  if (!call.path.startsWith('/cm?') || call.path.includes('Status')) return;
+  console.info(`[ruban] ${ip} ${decodeURIComponent(call.path.slice(9))} → ${Date.now() - started} ms ${result}`);
+}
 
 /** Requête HTTP locale avec délai court ; renvoie le JSON (ou le texte) de la réponse. */
 export async function http(ip: string, call: HttpCall, timeoutMs = 4000): Promise<unknown> {
+  const started = Date.now();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -23,13 +33,16 @@ export async function http(ip: string, call: HttpCall, timeoutMs = 4000): Promis
       signal: controller.signal,
     });
     const text = await res.text();
-    if (!res.ok && res.status !== 403) throw new Error(`HTTP ${res.status}`);
+    note(ip, call, started, text.slice(0, 160));
+    // 403 : seulement l'association Nanoleaf, tant que le bouton n'est pas tenu. Partout ailleurs, c'est un refus.
+    if (!res.ok && !(res.status === 403 && call.path === '/api/v1/new')) throw new Error(`HTTP ${res.status}`);
     try {
       return text ? (JSON.parse(text) as unknown) : null;
     } catch {
       return text;
     }
-  } catch {
+  } catch (e) {
+    note(ip, call, started, `ÉCHEC ${String(e).slice(0, 80)}`);
     // Délai dépassé, appareil absent, réponse illisible : les messages bruts sont techniques et en anglais.
     throw noAnswer();
   } finally {
@@ -66,6 +79,52 @@ export function udpSend(ip: string, port: number, payload: number[] | string): P
         else resolve();
       });
     });
+  });
+}
+
+/** Ceux qui attendent une réponse UDP ; `lan.ts` y verse aussi ce qu'il entend (Govee répond toujours sur le port 4002). */
+type Hear = (bytes: Uint8Array, ip: string) => void;
+const waiting = new Set<Hear>();
+export const heardUdp: Hear = (bytes, ip) => waiting.forEach((w) => w(bytes, ip));
+
+/**
+ * Envoie en UDP et attend la réponse de la lumière (`read` la reconnaît). Trois essais, l'UDP se perd ; sans réponse,
+ * c'est une erreur : rien d'autre ne dirait que la lumière est débranchée. `replyPort` : port où elle répond, s'il est fixe.
+ */
+export function udpAsk<T>(ip: string, port: number, payloads: (number[] | string)[], read: (bytes: Uint8Array) => T | undefined, replyPort = 0): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const socket = dgram.createSocket({ type: 'udp4', reusePort: true });
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    let over = false;
+    const end = (result?: { value: T }): void => {
+      if (over) return;
+      over = true;
+      timers.forEach(clearTimeout);
+      waiting.delete(hear);
+      try {
+        socket.close();
+      } catch {
+        // déjà fermé
+      }
+      if (result) resolve(result.value);
+      else reject(noAnswer());
+    };
+    const hear: Hear = (bytes, from) => {
+      if (from !== ip) return;
+      const value = read(bytes);
+      if (value !== undefined) end({ value });
+    };
+    waiting.add(hear);
+    socket.on('message', (msg: Buffer, from: { address: string }) => heardUdp(new Uint8Array(msg), from.address));
+    socket.on('error', () => end());
+    const send = (): void => {
+      for (const p of payloads) if (!over) socket.send(typeof p === 'string' ? p : Buffer.from(p), undefined, undefined, port, ip);
+    };
+    socket.bind(replyPort, () => {
+      send();
+      timers.push(setTimeout(send, 600), setTimeout(send, 1300));
+    });
+    timers.push(setTimeout(() => end(), 2200));
   });
 }
 

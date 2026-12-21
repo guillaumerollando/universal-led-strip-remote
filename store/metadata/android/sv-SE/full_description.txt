@@ -17,6 +17,9 @@ Alla färger, vitt från varmt till kallt, ljusstyrka med ett svep. Färdiga st�
 🏠 Rum och widgetar
 Tänd ett helt rum med en gest, eller välj dess stämning direkt från hemskärmen.
 
+⏰ Scheman
+Vardagsrummet tänds kl. 19 i en mysig stämning och släcks kl. 23, varje dag eller de dagar du väljer. Eller släck allt om 30 minuter och somna lugnt. Det fungerar med appen stängd: telefonen skickar kommandot, så den måste vara på och hemma.
+
 🔒 Inget lämnar din telefon
 Ingen reklam, inga köp, ingen registrering. Fungerar utan internet.
 

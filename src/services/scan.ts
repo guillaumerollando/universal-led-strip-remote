@@ -61,6 +61,14 @@ export function putFound(devices: DetectedDevice[]): void {
   set({ found: [...state.found.filter((f) => !keys.has(f.key)), ...devices] });
 }
 
+/** Lumière Wi-Fi enregistrée et revue sur le réseau : sa nouvelle adresse, et son nombre de LED s'il avait manqué à l'ajout. */
+function followDevice(d: DetectedDevice): void {
+  const saved = getDevice(d.key);
+  if (!saved) return;
+  if (saved.address !== d.address) void updateDevice(d.key, { address: d.address });
+  if (d.meta?.pixels && !saved.meta?.pixels) void updateDevice(d.key, { meta: { ...saved.meta, pixels: d.meta.pixels } });
+}
+
 /** Lance un scan Bluetooth + Wi-Fi ; les appareils arrivent au fil de l'eau. */
 export async function startScan(): Promise<void> {
   if (state.scanning) return;
@@ -71,8 +79,7 @@ export async function startScan(): Promise<void> {
     if (d.transport === 'wifi') recentWifi.set(d.key, { device: d, at: Date.now() });
     set({ found: [...state.found.filter((f) => f.key !== d.key), d] });
     // La box peut redonner une autre adresse IP à un ruban Wi-Fi : on suit sa nouvelle adresse (clé = MAC ou identifiant).
-    const saved = getDevice(d.key);
-    if (saved && d.transport === 'wifi' && saved.address !== d.address) void updateDevice(d.key, { address: d.address });
+    if (d.transport === 'wifi') followDevice(d);
     // Pont Hue déjà autorisé : ses lampes apparaissent directement.
     if (d.family === 'hue-bridge') {
       void knownBridge(d.key)
@@ -137,13 +144,9 @@ export function stopScan(): void {
  */
 export function refreshWifiAddresses(hasWifi: boolean, hasSilent = false): void {
   if (!hasWifi || state.scanning) return;
-  const follow = (d: DetectedDevice): void => {
-    const saved = getDevice(d.key);
-    if (saved && saved.address !== d.address) void updateDevice(d.key, { address: d.address });
-  };
-  scanLan(follow, 6000);
+  scanLan(followDevice, 6000);
   // Seulement s'il y a un ruban qui ne s'annonce pas (OpenBeken) : sinon, inutile de frapper à 254 portes.
-  if (hasSilent) sweepSubnet(follow);
+  if (hasSilent) sweepSubnet(followDevice);
 }
 
 export function useScan(): ScanState & { start: () => void } {

@@ -1,4 +1,5 @@
 import * as Network from 'expo-network';
+import { Platform } from 'react-native';
 import dgram from 'react-native-udp';
 
 import {
@@ -16,7 +17,7 @@ import {
 } from '../core/identify';
 import { decodeBroadcast } from '../core/tuya/local';
 import { MAGIC_HOME_TCP_PORT, MH_QUERY, parseMhState } from '../core/protocols/magicHome';
-import { tcp } from './net';
+import { heardUdp, tcp } from './net';
 import { fromKasa, fromLifx, fromMdns, fromTwinkly, fromWiz, fromYeelight } from '../core/discover';
 import { parseTwinklyReply, TWINKLY_PORT, TWINKLY_PROBE } from '../core/protocols/twinkly';
 import { parseWizReply, WIZ_PORT, WIZ_PROBE, WIZ_SYSTEM_CONFIG } from '../core/protocols/wiz';
@@ -37,6 +38,15 @@ import { Buffer } from 'buffer';
 import native from '../../modules/led-strip-native/src';
 
 type UdpSocket = ReturnType<typeof dgram.createSocket>;
+
+/**
+ * Permet l'envoi « à tout le monde ». Jamais sur Android, où c'est permis d'office : `setBroadcast` y attend qu'un paquet
+ * arrive, et `react-native-udp` n'a que deux tâches. Deux recherches sur un réseau calme, et plus aucun ordre UDP ne
+ * partait de toute l'appli (WiZ, LIFX, Govee, et la recherche elle-même ; trouvé le 2026-12-21).
+ */
+function allowBroadcast(s: UdpSocket): void {
+  if (Platform.OS !== 'android') s.setBroadcast(true);
+}
 interface RemoteInfo {
   address: string;
   port: number;
@@ -121,7 +131,7 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
   for (const port of [MAGIC_HOME_PORT, 0]) {
     sockets.push(
       open(port, onMagicHome, (s) => {
-        s.setBroadcast(true);
+        allowBroadcast(s);
         void subnetBroadcast().then((subnet) => {
           if (stopped) return;
           const targets = ['255.255.255.255', ...(subnet ? [subnet] : [])];
@@ -146,7 +156,10 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
   }
 
   sockets.push(
-    open(GOVEE_REPLY_PORT, (text, from) => report(parseGoveeReply(text, from.address)), () => {
+    open(GOVEE_REPLY_PORT, (text, from) => {
+      report(parseGoveeReply(text, from.address));
+      heardUdp(new Uint8Array(Buffer.from(text)), from.address);
+    }, () => {
       if (stopped) return;
       const sender = dgram.createSocket({ type: 'udp4' });
       sockets.push(sender);
@@ -200,7 +213,7 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
   sockets.push(lifx);
   const lifxProbe = (): void => {
     try {
-      lifx.setBroadcast(true);
+      allowBroadcast(lifx);
     } catch {
       // pas encore liée
     }
@@ -227,7 +240,7 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
     wiz.send(WIZ_SYSTEM_CONFIG, undefined, undefined, WIZ_PORT, from.address);
     timers.push(setTimeout(() => report(fromWiz(reply.mac!, from.address, wizModules.get(from.address), reply.signed)), 800));
   }, (s) => {
-    s.setBroadcast(true);
+    allowBroadcast(s);
     void subnetBroadcast().then((subnet) => {
       if (stopped) return;
       for (const delay of [100, 1100, 2500, 4500]) {
@@ -254,7 +267,7 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
     timers.push(
       setTimeout(() => {
         try {
-          kasa.setBroadcast(true);
+          allowBroadcast(kasa);
         } catch {
           // pas encore liée
         }
@@ -276,7 +289,7 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
     timers.push(
       setTimeout(() => {
         try {
-          twinkly.setBroadcast(true);
+          allowBroadcast(twinkly);
         } catch {
           // pas encore liée
         }

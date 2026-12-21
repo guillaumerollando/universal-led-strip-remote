@@ -53,6 +53,15 @@ export function obkPixelCount(autoexec: string): number | undefined {
   return n > 0 && n <= 255 ? n : undefined;
 }
 
+/**
+ * Le ruban se croit-il allumé… en noir ? (`"Color":"0,0,0,0,0"`) C'est la couleur de base posée avant un script : si
+ * l'appli a oublié ce script (réinstallée, autre téléphone), « allumer » ne montrait rien (2026-12-21, chez Guillaume).
+ */
+export function obkIsBlack(reply: unknown): boolean {
+  const color = (reply as { Color?: unknown } | null)?.Color;
+  return typeof color === 'string' && /^0+(,0+)*$/.test(color);
+}
+
 // ── Effets ────────────────────────────────────────────────────────────────────────────
 
 const R: Rgb = { r: 255, g: 0, b: 0 };

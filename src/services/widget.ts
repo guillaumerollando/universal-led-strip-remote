@@ -15,6 +15,7 @@ import { t } from '../i18n';
 
 let timer: ReturnType<typeof setTimeout> | null = null;
 let last = '';
+let started = false;
 
 function push(): void {
   const labels = {
@@ -61,7 +62,9 @@ function scenesOf(roomId: string): { id: string; name: string; colors: Rgb[] }[]
 
 /** À appeler une fois au démarrage : le widget suit ensuite les pièces et les rubans. */
 export function startWidgetSync(): void {
-  if (!native) return;
+  // Appelé aussi par le réveil des horaires, appli fermée : une seule synchro.
+  if (!native || started) return;
+  started = true;
   push();
   const later = (): void => {
     if (timer) clearTimeout(timer);

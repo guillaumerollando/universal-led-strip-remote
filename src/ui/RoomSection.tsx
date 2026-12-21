@@ -8,6 +8,9 @@ import { canPower, setGroupPower } from '../services/control';
 import { markLongPressSeen } from '../services/hints';
 import { pinWidget } from '../services/pinWidget';
 import { removeRoom, renameRoom, roomNamed, type Room, type SavedDevice } from '../services/store';
+import { nextOffAt } from '../core/timers';
+import { useTimers } from '../services/timers';
+import { clockText } from './timeText';
 import { DeviceTile } from './DeviceTile';
 import { styles as kit } from './kit';
 import { Glow, PowerButton } from './light';
@@ -47,6 +50,8 @@ export function RoomSection({ room, devices, nearbyKeys }: { room: Room | null; 
   const tint = roomTint(devices);
   const on = controllable.some((d) => d.state?.on);
   const name = room?.name ?? t('Sans pièce');
+  const { timers, sleepAt } = useTimers();
+  const offAt = on ? nextOffAt(timers, room?.id, sleepAt, Date.now()) : undefined;
 
   const toggle = (): void => {
     if (controllable.length === 0 || busy) return;
@@ -106,6 +111,7 @@ export function RoomSection({ room, devices, nearbyKeys }: { room: Room | null; 
               {devices.length === 0
                 ? t('Aucune lumière pour l’instant')
                 : t(litCount > 1 ? '{lit} allumés sur {total}' : '{lit} allumé sur {total}', { lit: litCount, total: devices.length })}
+              {offAt !== undefined && ` · ${t('s’éteint à {time}', { time: clockText(offAt) })}`}
             </Text>
           </View>
           {controllable.length > 0 && (

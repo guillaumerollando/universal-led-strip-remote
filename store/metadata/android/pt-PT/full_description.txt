@@ -17,6 +17,9 @@ Todas as cores, branco do quente ao frio, brilho com um deslizar do dedo. Ambien
 🏠 Divisões e widgets
 Acenda uma divisão inteira com um gesto, ou escolha o ambiente diretamente no ecrã principal.
 
+⏰ Horários
+A sala acende-se às 19h num ambiente acolhedor e apaga-se às 23h, todos os dias ou nos dias que escolher. Ou desligue tudo dentro de 30 minutos e adormeça descansado. Funciona com a app fechada: é o telemóvel que envia a ordem, por isso tem de estar ligado e em casa.
+
 🔒 Nada sai do seu telemóvel
 Sem anúncios, sem compras, sem registo. Funciona sem internet.
 

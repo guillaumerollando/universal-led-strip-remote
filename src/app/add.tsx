@@ -108,10 +108,15 @@ export default function AddScreen() {
         </>
       )}
 
-      {hasIrEmitter() && (
+      {/* Toujours là : sans émetteur, on dit pourquoi au lieu de cacher la section (« Rien trouvé » le dit déjà). */}
+      {(hasIrEmitter() || !nothing) && (
         <>
           <SectionTitle>{t('Ruban à télécommande')}</SectionTitle>
-          <Button label={t('Ajouter un ruban à télécommande')} variant="secondary" onPress={() => router.push('/ir-new')} />
+          {hasIrEmitter() ? (
+            <Button label={t('Ajouter un ruban à télécommande')} variant="secondary" onPress={() => router.push('/ir-new')} />
+          ) : (
+            <Muted>{t('Ruban à télécommande infrarouge : il faut un téléphone avec émetteur infrarouge, et celui-ci n’en a pas.')}</Muted>
+          )}
         </>
       )}
 

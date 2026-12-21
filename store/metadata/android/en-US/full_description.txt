@@ -20,6 +20,9 @@ Every color, warm to cool white, brightness with a swipe. Ready-made moods (Chri
 🏠 Rooms and widgets
 Turn on a whole room with one gesture, or set its mood right from your home screen.
 
+⏰ Schedules
+The living room turns on at 7 pm in a cozy mood and off at 11 pm, every day or on the days you pick. Or turn everything off in 30 minutes and drift off to sleep. It works with the app closed: your phone sends the command, so it has to be on and at home.
+
 🔒 Nothing leaves your phone
 No ads, no purchases, no sign-up. Works without internet.
 

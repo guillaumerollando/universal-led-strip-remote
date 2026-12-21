@@ -36,7 +36,8 @@ const readText = async (ip: string, file: string): Promise<string> => {
 
 /** `{ pixels: '200' }` pour un ruban à pixels (pilote SM16703P actif), `{}` sinon. */
 export async function obkPixelMeta(ip: string): Promise<Record<string, string>> {
-  const page = await http(ip, OBK_STATE, 2500).catch(() => '');
+  // Deux essais : sans cette réponse, le ruban à pixels passait pour une ampoule (ni ambiances, ni arrêt des scripts).
+  const page = await http(ip, OBK_STATE, 2500).catch(() => http(ip, OBK_STATE)).catch(() => '');
   if (!obkDrivers(typeof page === 'string' ? page : '').includes('SM16703P')) return {};
   return { pixels: String(obkPixelCount(await readText(ip, OBK_AUTOEXEC)) ?? DEFAULT_PIXELS) };
 }

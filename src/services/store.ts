@@ -55,7 +55,6 @@ export interface Data {
 const STORAGE_KEY = 'ledstrip.devices.v1';
 const ROOMS_KEY = 'ledstrip.rooms.v1';
 let data: Data = { devices: [], rooms: [] };
-let loaded = false;
 const listeners = new Set<() => void>();
 
 function set(next: Partial<Data>): void {
@@ -83,11 +82,14 @@ async function persist(): Promise<void> {
   ]);
 }
 
-/** Charge appareils et pièces (une fois, au démarrage). */
-export async function loadDevices(): Promise<void> {
-  if (loaded) return;
+/**
+ * Charge appareils et pièces (une fois, au démarrage). Une seule lecture, partagée : deux lectures croisées effaçaient
+ * ce qui venait d'être ajouté entre les deux.
+ */
+let loading: Promise<void> | undefined;
+export const loadDevices = (): Promise<void> => (loading ??= readStored());
+async function readStored(): Promise<void> {
   const [devices, rooms] = await Promise.all([getStored(STORAGE_KEY), getStored(ROOMS_KEY)]);
-  loaded = true;
   const merged = mergeDuplicateRooms(parse<Room[]>(rooms, []), parse<SavedDevice[]>(devices, []));
   set(merged);
   if (merged.changed) await persist();

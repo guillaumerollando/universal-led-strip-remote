@@ -20,6 +20,9 @@ Jede Farbe, Weiß von warm bis kalt, die Helligkeit per Wisch. Fertige Stimmunge
 🏠 Räume und Widgets
 Schalte einen ganzen Raum mit einer Geste ein oder wähle seine Stimmung direkt vom Startbildschirm.
 
+⏰ Zeitpläne
+Das Wohnzimmer geht um 19 Uhr in gemütlicher Stimmung an und um 23 Uhr aus, täglich oder an den Tagen deiner Wahl. Oder schalte alles in 30 Minuten aus und schlaf entspannt ein. Das klappt auch bei geschlossener App: Dein Handy sendet den Befehl, es muss also an und zu Hause sein.
+
 🔒 Nichts verlässt dein Handy
 Keine Werbung, keine Käufe, keine Anmeldung. Funktioniert ohne Internet.
 

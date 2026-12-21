@@ -17,6 +17,9 @@ Mọi màu sắc, ánh trắng từ ấm đến lạnh, độ sáng chỉ với 
 🏠 Phòng và widget
 Bật cả căn phòng chỉ với một thao tác, hoặc chọn không khí ngay từ màn hình chính.
 
+⏰ Hẹn giờ
+Phòng khách bật lúc 19:00 với không khí ấm cúng và tắt lúc 23:00, mỗi ngày hoặc vào những ngày bạn chọn. Hoặc tắt tất cả sau 30 phút để ngủ ngon. Vẫn hoạt động khi đã đóng ứng dụng: điện thoại gửi lệnh, nên máy cần đang bật và ở nhà.
+
 🔒 Không gì rời khỏi điện thoại của bạn
 Không quảng cáo, không mua hàng, không đăng ký. Hoạt động không cần internet.
 

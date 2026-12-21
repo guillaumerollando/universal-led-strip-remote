@@ -12,10 +12,11 @@ import { decodeCreation, encodeCreation, type Creation } from '../core/creations
 import { BUILTIN_AMBIANCES } from '../core/ambiances';
 import { nearestColorKey } from '../core/scenes';
 import { kelvinToRgb } from '../core/white';
+import { encodeSchedule, type LightSchedule } from '../core/schedule';
 import { lightKind } from '../core/describe';
-import { getDevice, rememberState, updateDevice, type LightState } from './store';
+import { getDevice, rememberState, updateDevice, type LightState, type SavedDevice } from './store';
 import { t as tr } from '../i18n';
-import { track, type SendKind } from './sending';
+import { isSending, track, type SendKind } from './sending';
 import { noteLightUsed } from './review';
 
 /** Ce dont la commande a besoin pour joindre un appareil (enregistré ou juste détecté). */
@@ -61,10 +62,42 @@ function need<K extends keyof Driver>(t: Target, what: K, message: string): NonN
   return fn as NonNullable<Driver[K]>;
 }
 
+const pause = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
+/**
+ * La lumière est-elle vraiment dans l'état demandé ? Relue jusqu'à trois fois (certaines s'allument en douceur), l'ordre
+ * renvoyé une fois. Illisible : on s'en tient à sa réponse à l'ordre, sans inventer une panne.
+ */
+async function confirmPower(driver: Driver, t: Target, on: boolean): Promise<void> {
+  if (!driver.isOn) return;
+  for (let i = 0; i < 3; i++) {
+    if (i) await pause(400);
+    const seen = await driver.isOn(t).catch(() => undefined);
+    if (seen === undefined || seen === on) return;
+    if (i === 1) await driver.power(t, on);
+  }
+  throw new Error(tr('La lumière n’a pas suivi. Réessaie.'));
+}
+
+/**
+ * À l'ouverture de l'appli : relit les lumières Wi-Fi (éteintes au mur, par une autre appli ou une télécommande). Une
+ * lumière muette garde son dernier état : le téléphone est peut-être sur un autre réseau.
+ */
+export async function refreshStates(devices: SavedDevice[]): Promise<void> {
+  await Promise.all(
+    devices.map(async (d) => {
+      const seen = await driverOf(d)?.isOn?.(d).catch(() => undefined);
+      const now = getDevice(d.key);
+      // Commandée pendant la lecture : la réponse est périmée.
+      if (seen !== undefined && now && now.state === d.state && !isSending(d.key) && !!d.state?.on !== seen) await rememberState(d.key, { on: seen });
+    }),
+  );
+}
+
 async function setPowerNow(t: Target, on: boolean): Promise<void> {
   const driver = driverOf(t);
   if (driver) {
     await driver.power(t, on);
+    if (!driver.powerChecked) await confirmPower(driver, t, on);
   } else if (t.family === 'ir-nec' && irRemoteOf(t)) {
     const remote = irRemoteOf(t)!;
     const direct = irKey(t, [on ? 'power-on' : 'power-off']);
@@ -78,7 +111,29 @@ async function setPowerNow(t: Target, on: boolean): Promise<void> {
     throw new Error(tr('L’appli ne sait pas encore allumer cet appareil.'));
   }
   await rememberState(t.key, { on });
+  afterPower?.(t.key, on);
 }
+
+// ── Horaire gardé par la lumière elle-même (secours de `services/timers`) ──
+
+/** La lumière a une horloge et garde un horaire elle-même. */
+export function canSchedule(t: Target): boolean {
+  const d = driverOf(t);
+  return !!d?.schedule && (d.hasSchedule?.(t) ?? true);
+}
+
+/** Envoie l'heure et l'horaire à la lumière, puis retient ce qu'elle a. */
+export async function setSchedule(t: Target, s: LightSchedule): Promise<void> {
+  await need(t, 'schedule', tr('Pas encore géré'))(t, s);
+  const saved = getDevice(t.key);
+  if (saved) await updateDevice(t.key, { meta: { ...saved.meta, schedule: encodeSchedule(s) } });
+}
+
+/** Prévenu après chaque allumage ou extinction réussis (`services/timers` remet la lumière à l'heure). */
+let afterPower: ((key: string, on: boolean) => void) | undefined;
+export const onPowered = (fn: (key: string, on: boolean) => void): void => {
+  afterPower = fn;
+};
 
 async function setColorNow(t: Target, rgb: Rgb): Promise<void> {
   await need(t, 'color', tr('Couleur non gérée pour cet appareil.'))(t, rgb);

@@ -17,6 +17,9 @@ Všechny barvy, bílá od teplé po studenou, jas přejetím prstu. Hotové scé
 🏠 Místnosti a widgety
 Rozsviťte celou místnost jedním gestem nebo jí nastavte scénu přímo z domovské obrazovky.
 
+⏰ Časový plán
+Obývák se v 19:00 rozsvítí v útulné atmosféře a ve 23:00 zhasne, každý den nebo jen ve vybrané dny. Nebo nechte vše zhasnout za 30 minut a v klidu usněte. Funguje i se zavřenou aplikací: příkaz posílá telefon, takže musí být zapnutý a doma.
+
 🔒 Nic neopustí váš telefon
 Žádné reklamy, žádné nákupy, žádná registrace. Funguje bez internetu.
 

@@ -1,1 +1,1 @@
-Bedien en stel je ledstrips en lampen in: ELK-BLEDOM, Hue, WLED, infrarood.
+Bedien je ledstrips via bluetooth, wifi of infrarood. Kamers en widgets.

@@ -1,1 +1,1 @@
-LED-Streifen & Lampen steuern und einrichten: ELK-BLEDOM, Hue, WLED, Infrarot.
+LED-Streifen per Bluetooth, WLAN oder Infrarot steuern. Räume und Widgets.

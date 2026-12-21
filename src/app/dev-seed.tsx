@@ -5,7 +5,9 @@ import { Text, View } from 'react-native';
 import { lang } from '../i18n';
 import { showDemoScan } from '../services/scan';
 import { showDemoNetworks } from '../services/wifiSetup';
-import { addRoom, getRooms, rememberState, saveDevice } from '../services/store';
+import { saveTimer } from '../services/timers';
+import { ALL_DAYS } from '../core/schedule';
+import { addRoom, getRooms, loadDevices, rememberState, renameRoom, saveDevice } from '../services/store';
 import { CREATION_EFFECT_ID } from '../core/protocols/openbeken';
 import { DEFAULTS, encodeCreation, toFullStrip } from '../core/creations';
 import { rainbow } from '../core/motifTools';
@@ -21,6 +23,7 @@ const NAMES = {
   it: { salon: 'Soggiorno', chambre: 'Camera', neon: 'Neon divano', tv: 'Dietro la TV', ir: 'Neon 220 V', tuya: 'Striscia Wi-Fi', lit: 'Testiera', bureau: 'Scrivania', wall: 'Neon a parete', lamp: 'Lampada da comodino', coin: 'Angolo', box: 'Casa', voisin: 'Vicino', invites: 'Ospiti' },
   nl: { salon: 'Woonkamer', chambre: 'Slaapkamer', neon: 'Bankneon', tv: 'Achter de tv', ir: 'Neon 230 V', tuya: 'Wifi-strip', lit: 'Hoofdeinde', bureau: 'Bureau', wall: 'Wandneon', lamp: 'Nachtlampje', coin: 'Hoek', box: 'Thuis', voisin: 'Buren', invites: 'Gasten' },
   pt: { salon: 'Sala', chambre: 'Quarto', neon: 'Neon do sofá', tv: 'Atrás da TV', ir: 'Neon 220 V', tuya: 'Fita Wi-Fi', lit: 'Cabeceira', bureau: 'Escrivaninha', wall: 'Neon de parede', lamp: 'Abajur', coin: 'Canto', box: 'MinhaCasa', voisin: 'Vizinho', invites: 'Visitantes' },
+  ru: { salon: 'Гостиная', chambre: 'Спальня', neon: 'Неон у дивана', tv: 'За телевизором', ir: 'Неон 220 В', tuya: 'Wi-Fi лента', lit: 'Изголовье', bureau: 'Стол', wall: 'Неон на стене', lamp: 'Ночник', coin: 'Угол', box: 'Дом', voisin: 'Сосед', invites: 'Гости' },
 };
 
 /**
@@ -29,17 +32,26 @@ const NAMES = {
  * `ledstrip://dev-seed` ; `ledstrip://dev-seed?scan=1` ouvre aussi la recherche avec des résultats de démonstration.
  * `ledstrip://dev-seed?creation=1` ouvre « Créer mon ambiance » sur la création dessinée du néon mural.
  * `ledstrip://dev-seed?wifi=1` : une lumière Wi-Fi neuve qui attend le Wi-Fi de la maison, et des réseaux autour.
- * Noms dans la langue de l'appli (fr, en, es, de, it, nl, pt), en anglais sinon.
+ * `ledstrip://dev-seed?widgets=1` : renomme les pièces dans la langue du moment, pour photographier les widgets posés.
+ * `ledstrip://dev-seed?timers=1` ouvre la page Horaires avec trois horaires.
+ * Noms dans la langue de l'appli (fr, en, es, de, it, nl, pt, ru), en anglais sinon.
  */
 export default function DevSeed() {
-  const { scan, wifi, creation } = useLocalSearchParams<{ scan?: string; wifi?: string; creation?: string }>();
+  const { scan, wifi, creation, widgets, timers } = useLocalSearchParams<{ timers?: string; widgets?: string; scan?: string; wifi?: string; creation?: string }>();
   useEffect(() => {
     if (!__DEV__) {
       router.replace('/');
       return;
     }
     void (async () => {
+      await loadDevices();
       const n = lang in NAMES ? NAMES[lang as keyof typeof NAMES] : NAMES.en;
+      // Mêmes pièces d'une langue à l'autre : les widgets déjà posés suivent (captures du store).
+      if (widgets) {
+        const [first, second] = getRooms();
+        if (first) await renameRoom(first.id, n.salon);
+        if (second) await renameRoom(second.id, n.chambre);
+      }
       const salon = getRooms().find((r) => r.name === n.salon) ?? (await addRoom(n.salon));
       const chambre = getRooms().find((r) => r.name === n.chambre) ?? (await addRoom(n.chambre));
       const now = Date.now();
@@ -53,6 +65,14 @@ export default function DevSeed() {
       await saveDevice({ key: 'demo:pixels', name: n.wall, family: 'openbeken', transport: 'wifi', rawName: 'obkDEMO', address: '10.0.2.98', roomId: salon.id, meta: { pixels: '84', length: '84', creation: encodeCreation(drawing) }, state: { on: true, brightness: 100, effect: 'obk-amb:aurora' }, addedAt: now + 6 });
       await saveDevice({ key: 'demo:lamp', name: n.lamp, family: 'hue', transport: 'wifi', rawName: n.lamp, address: '10.0.2.97', roomId: chambre.id, meta: { user: 'demo', light: '1', product: 'Hue color lamp', color: '1', ct: '1' }, state: { on: true, brightness: 75, kelvin: 2700, rgb: kelvinToRgb(2700) }, addedAt: now + 7 });
       await saveDevice({ key: 'demo:tuya', name: n.tuya, family: 'tuya', transport: 'wifi', rawName: 'Appareil Tuya', address: '192.168.1.78', addedAt: now + 5 });
+      if (timers) {
+        await saveTimer({ id: 'demo-1', kind: 'room', target: salon.id, onAt: 19 * 60, offAt: 23 * 60, days: ALL_DAYS, scene: 'cosy', enabled: true });
+        await saveTimer({ id: 'demo-2', kind: 'room', target: chambre.id, onAt: 7 * 60, offAt: 8 * 60 + 30, days: 0b0011111, enabled: true });
+        await saveTimer({ id: 'demo-3', kind: 'device', target: 'demo:pixels', onAt: 21 * 60, offAt: 30, days: 0b1100000, scene: 'party', enabled: true });
+        router.replace('/');
+        router.push('/timers');
+        return;
+      }
       if (creation) {
         // Le néon mural joue la création dessinée : « Créer mon ambiance » s'ouvre dessus.
         await rememberState('demo:pixels', { effect: CREATION_EFFECT_ID, on: true });
@@ -94,7 +114,7 @@ export default function DevSeed() {
       }
       router.replace('/');
     })().catch((e: unknown) => console.warn('dev-seed', e));
-  }, [scan, wifi, creation]);
+  }, [scan, wifi, creation, widgets, timers]);
   return (
     <View style={[styles.screen, { alignItems: 'center', justifyContent: 'center' }]}>
       <Text style={styles.text}>Démo…</Text>

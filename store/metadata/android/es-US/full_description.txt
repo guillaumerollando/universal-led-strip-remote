@@ -17,6 +17,9 @@ Todos los colores, blanco del cálido al frío, brillo deslizando el dedo. Ambie
 🏠 Habitaciones y widgets
 Enciende una habitación entera con un gesto, o ponle ambiente desde la pantalla de inicio.
 
+⏰ Horarios
+La sala se enciende a las 7 p. m. con un ambiente acogedor y se apaga a las 11 p. m., todos los días o los que elijas. O apaga todo en 30 minutos para dormir tranquilo. Funciona con la app cerrada: tu teléfono envía la orden, así que debe estar encendido y en casa.
+
 🔒 Nada sale de tu celular
 Sin anuncios, sin compras, sin registro. Funciona sin internet.
 

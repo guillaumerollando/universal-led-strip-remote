@@ -149,7 +149,7 @@ export const NANOLEAF_PORT = 16021;
 export const NANOLEAF_PAIR: HttpCall = { method: 'POST', path: '/api/v1/new', port: NANOLEAF_PORT };
 const nano = (token: string, body: unknown): HttpCall => ({ method: 'PUT', path: `/api/v1/${token}/state`, body, port: NANOLEAF_PORT });
 export const nanoleafPower = (token: string, on: boolean): HttpCall => nano(token, { on: { value: on } });
-export const nanoleafBrightness = (token: string, percent: number): HttpCall => nano(token, { brightness: { value: clamp(percent, 0, 100) } });
+export const nanoleafBrightness = (token: string, percent: number): HttpCall => nano(token, { brightness: { value: clamp(percent, 1, 100) } });
 /** Blanc chaud / froid (1200-6500 K). À confirmer. */
 export const nanoleafWhite = (token: string, kelvin: number): HttpCall => nano(token, { ct: { value: clamp(kelvin, 1200, 6500) } });
 export function nanoleafColor(token: string, rgb: Rgb): HttpCall {

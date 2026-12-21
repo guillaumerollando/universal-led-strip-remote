@@ -27,6 +27,8 @@ const authed = (call: HttpCall, token: string): HttpCall => ({ ...call, headers:
 /** Mode : « off », « color », « movie » (l'animation enregistrée)… ; l'URL change avec l'API v2. */
 export const twinklyMode = (api: 1 | 2, token: string, mode: string): HttpCall =>
   authed({ method: 'POST', path: `${base(api)}/${api === 1 ? 'led/mode' : 'application/mode'}`, body: { mode } }, token);
+export const twinklyRead = (api: 1 | 2, token: string): HttpCall =>
+  authed({ method: 'GET', path: `${base(api)}/${api === 1 ? 'led/mode' : 'application/mode'}` }, token);
 export const twinklyColor = (api: 1 | 2, token: string, { r, g, b }: Rgb): HttpCall =>
   authed({ method: 'POST', path: `${base(api)}/led/color`, body: { red: r, green: g, blue: b } }, token);
 export const twinklyBrightness = (api: 1 | 2, token: string, percent: number): HttpCall =>

@@ -18,6 +18,14 @@ interface LedStripNativeModule {
    * `ambiance` = une ambiance de cette pièce. Renvoie false si le lanceur ne sait pas le faire.
    */
   pinWidget?(kind: 'room' | 'ambiance', roomId: string, sceneId: string): boolean;
+  /** Horaires : prochain réveil du téléphone (ms, 0 = aucun) et texte de la notification le temps de l'envoi. */
+  setTimersAlarm?(at: number, label: string): void;
+  /** Android permet-il de se réveiller à l'heure exacte ? Sinon `askExactAlarm` ouvre le réglage. */
+  canUseExactAlarm?(): boolean;
+  askExactAlarm?(): void;
+  /** Xiaomi, Redmi, Poco : réglage « démarrage automatique ». */
+  hasAutostartSetting?(): boolean;
+  openAutostart?(): void;
   /** Remet l'appli en arrière-plan. */
   moveToBack(): boolean;
   acquireMulticastLock(): void;

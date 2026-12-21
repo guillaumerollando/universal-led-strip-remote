@@ -5,13 +5,14 @@ import type { DetectedDevice } from '../core/identify';
 import { http, tcp } from './net';
 import { obkPixelMeta } from './openbeken';
 
-/** Interroge toutes les API locales connues à cette adresse, en parallèle (2,5 s max). */
+/** Interroge toutes les API locales connues à cette adresse, Tasmota d'abord, puis les autres en parallèle (5 s max). */
 export async function probeIp(ip: string): Promise<DetectedDevice | null> {
   const ask = <T,>(p: Promise<T>): Promise<T | undefined> => p.catch(() => undefined);
-  const [wled, shelly, tasmota, elgato, magicHome] = await Promise.all([
+  // Seul d'abord : OpenBeken ne traite qu'une demande à la fois, chacune des suivantes attend ~1 s de plus (2026-12-21).
+  const tasmota = await ask(http(ip, TASMOTA_STATUS, 2500));
+  const [wled, shelly, elgato, magicHome] = classifyProbe(ip, { tasmota }) ? [] : await Promise.all([
     ask(http(ip, WLED_INFO, 2500)),
     ask(http(ip, SHELLY_INFO, 2500)),
-    ask(http(ip, TASMOTA_STATUS, 2500)),
     ask(http(ip, ELGATO_INFO, 2500)),
     ask(tcp(ip, MAGIC_HOME_TCP_PORT, MH_QUERY, 14, 2500)),
   ]);

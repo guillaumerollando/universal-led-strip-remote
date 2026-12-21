@@ -1,0 +1,4 @@
+• Nou: program. O cameră sau o lumină se aprinde și se stinge singură, în zilele și la orele alese
+• Stingerea tuturor luminilor peste 15 min, 30 min, 1 h sau 2 h
+• Lumini Wi-Fi: aplicația verifică dacă sunt cu adevărat aprinse și te anunță când una nu răspunde
+• Corectat: luminile WiZ, LIFX și Govee puteau să nu mai răspundă

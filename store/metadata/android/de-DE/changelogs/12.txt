@@ -1,0 +1,4 @@
+• Neu: Zeitpläne. Ein Raum oder ein Licht geht von selbst an und aus, an den Tagen und zu den Zeiten deiner Wahl
+• „Alles ausschalten in“ 15 Min., 30 Min., 1 Std. oder 2 Std.
+• WLAN-Lichter: Die App prüft, ob sie wirklich an sind, und sagt dir, wenn eines nicht antwortet
+• Behoben: WiZ-, LIFX- und Govee-Lichter konnten aufhören zu reagieren

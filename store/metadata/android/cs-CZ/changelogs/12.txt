@@ -1,0 +1,4 @@
+• Nové: časový plán. Místnost nebo světlo se samo zapne a vypne ve vybrané dny a hodiny
+• Vypnutí všeho za 15 min, 30 min, 1 h nebo 2 h
+• Wi-Fi světla: aplikace ověří, zda opravdu svítí, a upozorní, když některé neodpovídá
+• Opraveno: světla WiZ, LIFX a Govee mohla přestat reagovat

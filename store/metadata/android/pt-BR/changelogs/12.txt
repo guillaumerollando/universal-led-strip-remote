@@ -1,0 +1,4 @@
+• Novo: horários. Um cômodo ou uma luz acende e apaga sozinho, nos dias e horas que você escolher
+• “Desligar tudo em” 15 min, 30 min, 1 h ou 2 h
+• Luzes Wi-Fi: o app verifica se estão mesmo acesas e avisa quando uma não responde
+• Corrigido: luzes WiZ, LIFX e Govee podiam parar de responder

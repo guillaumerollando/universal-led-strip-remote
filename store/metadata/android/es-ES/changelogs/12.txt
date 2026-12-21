@@ -1,0 +1,4 @@
+• Nuevo: horarios. Una habitación o una luz se enciende y se apaga sola, los días y a las horas que elijas
+• «Apagar todo en» 15 min, 30 min, 1 h o 2 h
+• Luces Wi-Fi: la app comprueba si están realmente encendidas y te avisa cuando una no responde
+• Corregido: las luces WiZ, LIFX y Govee podían dejar de responder

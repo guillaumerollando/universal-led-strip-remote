@@ -1,0 +1,4 @@
+• New: schedules. A room or a light turns on and off by itself, on the days and times you choose
+• “Turn everything off in” 15 min, 30 min, 1 h or 2 h
+• Wi-Fi lights: the app checks whether they are really on, and tells you when one doesn't respond
+• Fixed: WiZ, LIFX and Govee lights could stop responding

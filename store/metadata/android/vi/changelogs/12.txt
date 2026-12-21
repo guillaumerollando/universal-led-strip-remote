@@ -1,0 +1,4 @@
+• Mới: hẹn giờ. Một phòng hoặc một đèn tự bật và tắt vào ngày giờ bạn chọn
+• Tắt tất cả sau 15 phút, 30 phút, 1 giờ hoặc 2 giờ
+• Đèn Wi-Fi: ứng dụng kiểm tra xem đèn có thực sự bật không và báo khi có đèn không phản hồi
+• Đã sửa: đèn WiZ, LIFX và Govee có thể ngừng phản hồi

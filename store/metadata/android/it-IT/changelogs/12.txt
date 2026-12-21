@@ -1,0 +1,4 @@
+• Novità: gli orari. Una stanza o una luce si accende e si spegne da sola, nei giorni e alle ore che scegli
+• “Spegni tutto tra” 15 min, 30 min, 1 h o 2 h
+• Luci Wi-Fi: l'app controlla se sono davvero accese e ti avvisa quando una non risponde
+• Risolto: le luci WiZ, LIFX e Govee potevano smettere di rispondere

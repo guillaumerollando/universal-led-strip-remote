@@ -1,0 +1,4 @@
+• Nouveau : les horaires. Une pièce ou une lumière s'allume et s'éteint toute seule, aux jours et heures de ton choix
+• « Tout éteindre dans » 15 min, 30 min, 1 h ou 2 h
+• Lumières Wi-Fi : l'appli vérifie si elles sont vraiment allumées, et te le dit quand l'une ne répond pas
+• Corrigé : des lumières WiZ, LIFX et Govee pouvaient ne plus répondre

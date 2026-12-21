@@ -1,0 +1,4 @@
+• Nytt: scheman. Ett rum eller en lampa tänds och släcks av sig själv, de dagar och tider du väljer
+• Släck allt om 15 min, 30 min, 1 h eller 2 h
+• Wifi-lampor: appen kontrollerar att de verkligen är tända och säger till när en inte svarar
+• Åtgärdat: WiZ-, LIFX- och Govee-lampor kunde sluta svara

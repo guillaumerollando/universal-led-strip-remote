@@ -1,0 +1,4 @@
+• Nieuw: schema's. Een kamer of lamp gaat vanzelf aan en uit, op de dagen en tijden die jij kiest
+• ‘Alles uitschakelen over’ 15 min, 30 min, 1 u of 2 u
+• Wifi-lampen: de app controleert of ze echt aan zijn en meldt het als er een niet reageert
+• Opgelost: WiZ-, LIFX- en Govee-lampen konden stoppen met reageren

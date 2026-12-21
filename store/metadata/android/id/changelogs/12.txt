@@ -1,0 +1,4 @@
+• Baru: jadwal. Ruangan atau lampu menyala dan mati sendiri pada hari dan jam pilihanmu
+• Matikan semuanya dalam 15 mnt, 30 mnt, 1 jam, atau 2 jam
+• Lampu Wi-Fi: aplikasi memeriksa apakah lampu benar-benar menyala dan memberi tahu jika ada yang tidak merespons
+• Diperbaiki: lampu WiZ, LIFX, dan Govee bisa berhenti merespons

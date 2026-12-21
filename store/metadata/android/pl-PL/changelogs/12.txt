@@ -1,0 +1,4 @@
+• Nowość: harmonogram. Pokój lub lampa włącza się i wyłącza sama, w wybrane dni i godziny
+• Wyłączanie wszystkiego za 15 min, 30 min, 1 godz. lub 2 godz.
+• Lampy Wi-Fi: aplikacja sprawdza, czy naprawdę świecą, i informuje, gdy któraś nie odpowiada
+• Poprawiono: lampy WiZ, LIFX i Govee mogły przestać odpowiadać

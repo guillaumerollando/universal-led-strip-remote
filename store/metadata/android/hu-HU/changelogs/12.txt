@@ -1,0 +1,4 @@
+• Újdonság: időzítés. Egy szoba vagy lámpa magától be- és kikapcsol a választott napokon és időpontokban
+• Minden kikapcsolása 15 perc, 30 perc, 1 óra vagy 2 óra múlva
+• Wi-Fi-lámpák: az alkalmazás ellenőrzi, hogy tényleg világítanak-e, és szól, ha valamelyik nem válaszol
+• Javítva: a WiZ, LIFX és Govee lámpák nem mindig reagáltak

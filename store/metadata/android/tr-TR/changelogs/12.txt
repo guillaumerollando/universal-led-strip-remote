@@ -1,0 +1,4 @@
+• Yeni: zamanlama. Bir oda veya ışık, seçtiğiniz gün ve saatlerde kendiliğinden açılıp kapanır
+• Her şeyi 15 dk, 30 dk, 1 sa veya 2 sa sonra kapatma
+• Wi-Fi ışıkları: uygulama gerçekten açık olup olmadıklarını denetler ve yanıt vermeyeni bildirir
+• Düzeltildi: WiZ, LIFX ve Govee ışıkları yanıt vermeyi bırakabiliyordu

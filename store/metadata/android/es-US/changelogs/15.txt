@@ -2,3 +2,4 @@
 💾 Tus habitaciones, luces y horarios pasan a tu próximo celular con la copia de seguridad de Android.
 📐 Reduce el widget de una habitación a una fila: solo el nombre y el botón.
 📶 ¿Bluetooth apagado? La app te ofrece activarlo al buscar y antes de informar un problema.
+💡 Nuevas luces Bluetooth compatibles: Raingel (VC-BLELIGHT), Daybetter y Hello Fairy.

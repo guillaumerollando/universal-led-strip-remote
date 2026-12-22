@@ -2,3 +2,4 @@
 💾 部屋、ライト、スケジュールはAndroidのバックアップで次のスマートフォンに引き継がれます。
 📐 部屋ウィジェットを1行に縮小できます：名前と電源ボタンだけ。
 📶 Bluetoothがオフ？検索中や問題を報告する前に、オンにするよう案内します。
+💡 新たに対応した Bluetooth ライト：Raingel（VC-BLELIGHT）、Daybetter、Hello Fairy。

@@ -207,6 +207,52 @@ export const raingelPower = (on: boolean): number[] => [0x01, on ? 0x01 : 0x00];
 export const raingelColor = ({ r, g, b }: Rgb): number[] => [0x03, r, g, b, 0x00, 0x00, 0x00];
 export const raingelBrightness = (percent: number): number[] => [0x02, clamp(percent, 0, 100)];
 
+// ── Daybetter ─────────────────────────────────────────────────────────────────────────
+// Source : grimsteel/daybetter-led-strip (MIT). Annonce C031, service E031, écriture A031. Trame A0, commande,
+// longueur (3 + données), données, CRC-16/MODBUS petit-boutiste de tout ce qui précède. Luminosité 0-100. À confirmer.
+
+export const DAYBETTER: BleProfile = { service: uuid16('e031'), write: uuid16('a031'), gapMs: 50 };
+
+export function crc16Modbus(bytes: number[]): number {
+  let crc = 0xffff;
+  for (const b of bytes) {
+    crc ^= b;
+    for (let i = 0; i < 8; i++) crc = crc & 1 ? (crc >> 1) ^ 0xa001 : crc >> 1;
+  }
+  return crc;
+}
+export function daybetterFrame(cmd: number, data: number[]): number[] {
+  const body = [0xa0, cmd, 3 + data.length, ...data];
+  const crc = crc16Modbus(body);
+  return [...body, crc & 0xff, crc >> 8];
+}
+export const daybetterPower = (on: boolean): number[] => daybetterFrame(0x11, [on ? 1 : 0]);
+export const daybetterColor = ({ r, g, b }: Rgb): number[] => daybetterFrame(0x15, [r, g, b]);
+export const daybetterBrightness = (percent: number): number[] => daybetterFrame(0x13, [clamp(percent, 0, 100)]);
+
+// ── Hello Fairy (guirlandes, rideaux) ─────────────────────────────────────────────────
+// Sources : fil Home Assistant « Control Hello Fairy BLE string lights with esphome », nzrutman/hello_fairy_ble
+// (pas de licence : protocole réécrit d'après la description, aucun code repris). Écriture sans accusé.
+// Trame AA, commande, longueur, données, somme des octets précédents (mod 256). Couleur en TSV : teinte 0-359,
+// saturation et valeur 0-1000, sur 2 octets gros-boutistes. Pas de commande de luminosité (c'est la valeur). À confirmer.
+
+export const HELLO_FAIRY: BleProfile = {
+  service: '49535343-fe7d-4ae5-8fa9-9fafd205e455',
+  write: '49535343-8841-43f4-a8d4-ecbe34729bb3',
+  gapMs: 100,
+};
+function fairyFrame(cmd: number, data: number[]): number[] {
+  const body = [0xaa, cmd, data.length, ...data];
+  return [...body, body.reduce((a, b) => a + b, 0) & 0xff];
+}
+const be16 = (n: number): number[] => [(n >> 8) & 0xff, n & 0xff];
+export const fairyPower = (on: boolean): number[] => fairyFrame(0x02, [on ? 1 : 0]);
+/** Couleur à la luminosité voulue ; la valeur ne descend pas sous 1 % (0 n'est pas confirmé). */
+export function fairyColor(rgb: Rgb, percent: number): number[] {
+  const { h, s } = rgbToHsv(rgb);
+  return fairyFrame(0x03, [0x01, ...be16(clamp(h, 0, 359)), ...be16(clamp(s * 1000, 0, 1000)), ...be16(clamp(percent * 10, 10, 1000))]);
+}
+
 // ── Contrôleurs sur « Nordic UART » (6e400001…) ───────────────────────────────────────
 // HiLighting L7161 / L7183 (8none1/hilighting_homeassistant), DMRRBA (elkbledom, models.json), Moonside
 // (laurenzse/Moonside-Lamp-BLE-Control, commandes en texte, écriture avec accusé).

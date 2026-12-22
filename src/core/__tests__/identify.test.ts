@@ -31,6 +31,14 @@ describe('identification Bluetooth', () => {
     expect(identifyBle({ id: 'x', name: 'TONOR', serviceUUIDs: ['AF30'] })).toMatchObject({ family: 'raingel' });
   });
 
+  it('reconnaît Daybetter (service C031) et Hello Fairy (nom, ou service sans nom)', () => {
+    expect(identifyBle({ id: 'x', name: 'P075', serviceUUIDs: ['0000c031-0000-1000-8000-00805f9b34fb'] })).toMatchObject({ family: 'daybetter', confidence: 'sure' });
+    expect(identifyBle({ id: 'x', name: 'Hello Fairy-1A2B' })).toMatchObject({ family: 'hello-fairy', confidence: 'sure' });
+    const fairy = '49535343-fe7d-4ae5-8fa9-9fafd205e455';
+    expect(identifyBle({ id: 'x', name: null, serviceUUIDs: [fairy] })).toMatchObject({ family: 'hello-fairy', confidence: 'probable' });
+    expect(identifyBle({ id: 'x', name: 'Balance', serviceUUIDs: [fairy] })).toBeNull();
+  });
+
   it('reconnaît sans nom les LEDDMX (service FFB0) et les Zengge récents (fabricant 0x5Axx)', () => {
     const ffb0 = '0000ffb0-0000-1000-8000-00805f9b34fb';
     expect(identifyBle({ id: 'x', name: null, serviceUUIDs: [ffb0] })).toMatchObject({ family: 'elk-bledom', model: 'xrocker', confidence: 'probable' });

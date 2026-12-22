@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { raingelBrightness, raingelColor, raingelPower, goveeBleBrightness, goveeBleColor, goveeBleModel, goveeBlePower, MOHUAN_EFFECTS, mohuanColor, mohuanEffect, mohuanPower, hueBleColor, rgbToXy, sp110eColor, sp110ePower, trionesColor, trionesEffect, trionesPower, zenggeHsv, zenggeWrap } from '../protocols/ble';
+import { daybetterBrightness, daybetterColor, daybetterPower, fairyColor, fairyPower, raingelBrightness, raingelColor, raingelPower, goveeBleBrightness, goveeBleColor, goveeBleModel, goveeBlePower, MOHUAN_EFFECTS, mohuanColor, mohuanEffect, mohuanPower, hueBleColor, rgbToXy, sp110eColor, sp110ePower, trionesColor, trionesEffect, trionesPower, zenggeHsv, zenggeWrap } from '../protocols/ble';
 import { MH_QUERY, mhColor, mhEffect, mhPower, parseMhState } from '../protocols/magicHome';
 import { LIFX_TYPE, lifxColor, lifxFrame, lifxLabel, lifxPower, parseLifx, parseYeelight, yeelightColor, yeelightOk, yeelightPower } from '../protocols/udp';
 import {
@@ -176,5 +176,22 @@ describe('Raingel / VC-BLELIGHT', () => {
     expect(hex(raingelColor(RED))).toBe('03 ff 00 00 00 00 00');
     expect(hex(raingelBrightness(100))).toBe('02 64');
     expect(hex(raingelBrightness(50))).toBe('02 32');
+  });
+});
+
+describe('Daybetter', () => {
+  it('trames de grimsteel/daybetter-led-strip (CRC-16/MODBUS)', () => {
+    expect(hex(daybetterColor(RED))).toBe('a0 15 06 ff 00 00 25 c0');
+    expect(hex(daybetterPower(true))).toBe('a0 11 04 01 b1 21');
+    expect(daybetterBrightness(50).slice(0, 4)).toEqual([0xa0, 0x13, 0x04, 50]);
+  });
+});
+
+describe('Hello Fairy', () => {
+  it('marche-arrêt et couleur TSV avec somme', () => {
+    expect(hex(fairyPower(true))).toBe('aa 02 01 01 ae');
+    expect(hex(fairyPower(false))).toBe('aa 02 01 00 ad');
+    // Vert pur, pleine luminosité : teinte 120 (00 78), saturation 1000 (03 e8), valeur 1000 (03 e8).
+    expect(hex(fairyColor({ r: 0, g: 255, b: 0 }, 100))).toBe('aa 03 07 01 00 78 03 e8 03 e8 03');
   });
 });

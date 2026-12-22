@@ -2,3 +2,4 @@
 💾 Camerele, luminile și programările trec pe noul telefon cu backupul Android.
 📐 Micșorează widgetul camerei la un singur rând: doar numele și butonul.
 📶 Bluetooth oprit? Aplicația îți propune să-l pornești la căutare și înainte de a raporta o problemă.
+💡 Lumini Bluetooth noi acceptate: Raingel (VC-BLELIGHT), Daybetter și Hello Fairy.

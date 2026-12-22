@@ -2,3 +2,4 @@
 💾 Pokoje, lampy i harmonogramy przejdą na nowy telefon dzięki kopii zapasowej Androida.
 📐 Zmniejsz widżet pokoju do jednego rzędu: tylko nazwa i włącznik.
 📶 Bluetooth wyłączony? Aplikacja zaproponuje jego włączenie podczas wyszukiwania i przed zgłoszeniem problemu.
+💡 Nowe obsługiwane światła Bluetooth: Raingel (VC-BLELIGHT), Daybetter i Hello Fairy.

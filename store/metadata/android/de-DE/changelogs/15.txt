@@ -2,3 +2,4 @@
 💾 Räume, Lichter und Zeitpläne kommen mit der Android-Sicherung auf dein nächstes Handy.
 📐 Raum-Widget auf eine Reihe verkleinern: nur Name und Schalter.
 📶 Bluetooth aus? Die App bietet an, es einzuschalten – bei der Suche und vor dem Melden eines Problems.
+💡 Neue Bluetooth-Lichter: Raingel (VC-BLELIGHT), Daybetter und Hello Fairy.

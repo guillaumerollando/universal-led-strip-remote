@@ -44,6 +44,10 @@ const LEDDMX_ADVERT = /^(0000)?ffb0(-0000-1000-8000-00805f9b34fb)?$/i;
 /** Raingel / DoHome VC-BLELIGHT : service AF30 annoncé, fabricant 0x5958 (agustinprod/vclights, Francesco149/lucente). */
 const RAINGEL_ADVERT = /^(0000)?af30(-0000-1000-8000-00805f9b34fb)?$/i;
 const RAINGEL_ID = 0x5958;
+/** Daybetter : service C031 annoncé (grimsteel/daybetter-led-strip). */
+const DAYBETTER_ADVERT = /^(0000)?c031(-0000-1000-8000-00805f9b34fb)?$/i;
+/** Hello Fairy : service « transparent UART » de Microchip, aussi utilisé par d'autres appareils (d'où « probable » sans nom). */
+const HELLO_FAIRY_SERVICE = '49535343-fe7d-4ae5-8fa9-9fafd205e455';
 /** BanlanX : identifiant de fabricant 0x5053 (« SP »), ou 5053 en décimal sur certains SP611E (monty68/uniled). */
 const BANLANX_IDS = new Set([0x5053, 5053]);
 /** BanlanX : 1ᵉʳ octet des données de fabricant → version de protocole (uniled, banlanx2.py / banlanx3.py). */
@@ -59,12 +63,16 @@ function identifyByData(adv: BleAdvert, name: string | undefined): DetectedDevic
   if (adv.serviceUUIDs?.some((u) => RAINGEL_ADVERT.test(u)) || (m && m.length >= 2 && (m[0] | (m[1] << 8)) === RAINGEL_ID)) {
     return { ...base, family: 'raingel', rawName: name || 'Raingel' };
   }
+  if (adv.serviceUUIDs?.some((u) => DAYBETTER_ADVERT.test(u))) return { ...base, family: 'daybetter', rawName: name || 'Daybetter' };
   if (m && m.length >= 3 && BANLANX_IDS.has(m[0] | (m[1] << 8))) {
     const v = BANLANX_V2.has(m[2]) ? 'v2' : BANLANX_V3.has(m[2]) ? 'v3' : undefined;
     if (v) return { ...base, family: 'banlanx', rawName: name || 'BanlanX', model: v };
   }
   // Seulement sans nom : avec un nom, les règles ci-dessous sont plus précises (retour « 3 appareils vus, aucun nom », 2026-12-16).
   if (name) return null;
+  if (adv.serviceUUIDs?.some((u) => u.toLowerCase() === HELLO_FAIRY_SERVICE)) {
+    return { ...base, confidence: 'probable', family: 'hello-fairy', rawName: 'Hello Fairy' };
+  }
   if (adv.serviceUUIDs?.some((u) => LEDDMX_ADVERT.test(u))) {
     return { ...base, confidence: 'probable', family: 'elk-bledom', rawName: 'LEDDMX', model: elkModel('LEDDMX') };
   }
@@ -100,6 +108,7 @@ const NAME_RULES: NameRule[] = [
   { family: 'govee', pattern: /^(ihoment_|Govee_|GBK_|Minger_)/i, confidence: 'sure' },
   { family: 'keepsmile', pattern: /^(KS03~)/i, confidence: 'sure' },
   { family: 'raingel', pattern: /^VC-BLELIGHT/i, confidence: 'sure' },
+  { family: 'hello-fairy', pattern: /^Hello Fairy/i, confidence: 'sure' },
   { family: 'nus-led', pattern: /^(L7161|L7183|DMRRBA|MOONSIDE)/i, confidence: 'sure' },
 ];
 

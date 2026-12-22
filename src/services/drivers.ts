@@ -35,6 +35,13 @@ import {
   type BanlanxVersion,
   KEEPSMILE,
   RAINGEL,
+  DAYBETTER,
+  daybetterBrightness,
+  daybetterColor,
+  daybetterPower,
+  HELLO_FAIRY,
+  fairyColor,
+  fairyPower,
   raingelBrightness,
   raingelColor,
   raingelPower,
@@ -353,6 +360,18 @@ const raingel: Driver = {
   power: (t, on) => sendBle(t.address, RAINGEL, raingelPower(on)),
   color: (t, rgb) => sendBle(t.address, RAINGEL, raingelColor(rgb), raingelBrightness(t.state?.brightness ?? 100)),
   brightness: (t, p) => sendBle(t.address, RAINGEL, raingelBrightness(p)),
+};
+
+const daybetter: Driver = {
+  power: (t, on) => sendBle(t.address, DAYBETTER, daybetterPower(on)),
+  color: (t, rgb) => sendBle(t.address, DAYBETTER, daybetterColor(rgb)),
+  brightness: (t, p) => sendBle(t.address, DAYBETTER, daybetterBrightness(p)),
+};
+
+const helloFairy: Driver = {
+  power: (t, on) => sendBle(t.address, HELLO_FAIRY, fairyPower(on)),
+  color: (t, rgb) => sendBle(t.address, HELLO_FAIRY, fairyColor(rgb, t.state?.brightness ?? 100)),
+  brightness: (t, p) => sendBle(t.address, HELLO_FAIRY, fairyColor(t.state?.rgb ?? WHITE, p)),
 };
 
 const nusProfile = (t: DriverTarget): BleProfile => (nusKind(t.rawName) === 'moonside' ? NUS_ACK : NUS);
@@ -736,6 +755,8 @@ const DRIVERS: Partial<Record<FamilyId, Driver>> = {
   banlanx,
   keepsmile,
   raingel,
+  daybetter,
+  'hello-fairy': helloFairy,
   'nus-led': nusLed,
   'magichome-wifi': magicHome,
   'govee-lan': goveeLan,

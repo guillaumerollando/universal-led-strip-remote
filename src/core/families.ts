@@ -20,6 +20,8 @@ export type FamilyId =
   | 'banlanx'
   | 'keepsmile'
   | 'raingel'
+  | 'daybetter'
+  | 'hello-fairy'
   | 'nus-led'
   | 'magichome-wifi'
   | 'govee-lan'
@@ -178,6 +180,23 @@ export const FAMILIES: Record<FamilyId, Family> = {
     apps: [{ name: 'Raingel', playQuery: 'Raingel' }],
     capabilities: FULL,
     note: 'Lampes et rubans DoHome (noms VC-BLELIGHT, Light_xxxx…), reconnus au service AF30 ou au fabricant 0x5958 (agustinprod/vclights, MIT).',
+  },
+  daybetter: {
+    id: 'daybetter',
+    label: 'Daybetter',
+    transport: 'ble',
+    apps: [{ name: 'DayBetter', playQuery: 'DayBetter' }],
+    capabilities: FULL,
+    brand: 'Daybetter',
+    note: 'Rubans Daybetter Bluetooth, reconnus au service annoncé C031 (grimsteel/daybetter-led-strip, MIT).',
+  },
+  'hello-fairy': {
+    id: 'hello-fairy',
+    label: 'Hello Fairy',
+    transport: 'ble',
+    apps: [{ name: 'Hello Fairy', playQuery: 'Hello Fairy' }],
+    capabilities: FULL,
+    note: 'Guirlandes et rideaux lumineux (noms « Hello Fairy-… »), service 49535343-FE7D (fil Home Assistant « Hello Fairy BLE »).',
   },
   'nus-led': {
     id: 'nus-led',

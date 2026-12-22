@@ -2,3 +2,4 @@
 💾 Ruangan, lampu, dan jadwalmu pindah ke ponsel berikutnya lewat cadangan Android.
 📐 Kecilkan widget ruangan jadi satu baris: hanya nama dan tombol daya.
 📶 Bluetooth mati? Aplikasi menawarkan untuk menyalakannya saat mencari dan sebelum melaporkan masalah.
+💡 Lampu Bluetooth baru didukung: Raingel (VC-BLELIGHT), Daybetter, dan Hello Fairy.

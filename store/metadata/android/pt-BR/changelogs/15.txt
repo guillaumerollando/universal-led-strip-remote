@@ -2,3 +2,4 @@
 💾 Seus cômodos, luzes e horários vão para o próximo celular com o backup do Android.
 📐 Reduza o widget de um cômodo a uma linha: só o nome e o botão.
 📶 Bluetooth desligado? O app oferece ativá-lo durante a busca e antes de informar um problema.
+💡 Novas luzes Bluetooth compatíveis: Raingel (VC-BLELIGHT), Daybetter e Hello Fairy.

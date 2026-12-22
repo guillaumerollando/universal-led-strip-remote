@@ -2,3 +2,4 @@
 💾 Your rooms, lights and schedules move to your next phone with Android backup.
 📐 Shrink the room widget to one row: just the name and the power button.
 📶 Bluetooth off? The app offers to turn it on, while searching and before you report a problem.
+💡 New Bluetooth lights supported: Raingel (VC-BLELIGHT), Daybetter and Hello Fairy.

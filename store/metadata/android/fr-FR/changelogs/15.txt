@@ -2,3 +2,4 @@
 💾 Tes pièces, lumières et horaires te suivent sur ton prochain téléphone, grâce à la sauvegarde d'Android.
 📐 Réduis le widget d'une pièce à une seule rangée : juste le nom et le bouton.
 📶 Bluetooth éteint ? L'appli propose de l'allumer, pendant la recherche et avant de signaler un problème.
+💡 Nouvelles lumières Bluetooth reconnues : Raingel (VC-BLELIGHT), Daybetter et Hello Fairy.

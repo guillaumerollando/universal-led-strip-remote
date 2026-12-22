@@ -2,3 +2,4 @@
 💾 透過 Android 備份，你的房間、燈和排程會跟著你換到下一支手機。
 📐 房間小工具可縮成一列：只留名稱和開關。
 📶 藍牙關著？搜尋時和回報問題前，App 會提示你開啟。
+💡 新增支援藍牙燈：Raingel（VC-BLELIGHT）、Daybetter 和 Hello Fairy。

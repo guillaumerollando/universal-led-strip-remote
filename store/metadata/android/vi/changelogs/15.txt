@@ -2,3 +2,4 @@
 💾 Phòng, đèn và lịch hẹn giờ chuyển sang điện thoại mới nhờ sao lưu Android.
 📐 Thu nhỏ widget phòng còn một hàng: chỉ tên và nút nguồn.
 📶 Bluetooth đang tắt? Ứng dụng đề nghị bật lên khi tìm kiếm và trước khi báo lỗi.
+💡 Hỗ trợ thêm đèn Bluetooth: Raingel (VC-BLELIGHT), Daybetter và Hello Fairy.

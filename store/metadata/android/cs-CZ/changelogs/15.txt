@@ -2,3 +2,4 @@
 💾 Místnosti, světla a plány přejdou na nový telefon díky záloze Androidu.
 📐 Widget místnosti zmenšíte na jeden řádek: jen název a vypínač.
 📶 Vypnutý Bluetooth? Aplikace nabídne jeho zapnutí při hledání i před nahlášením problému.
+💡 Nová podporovaná Bluetooth světla: Raingel (VC-BLELIGHT), Daybetter a Hello Fairy.

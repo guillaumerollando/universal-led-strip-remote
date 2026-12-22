@@ -2,3 +2,4 @@
 💾 Stanze, luci e orari passano al tuo prossimo telefono con il backup di Android.
 📐 Riduci il widget di una stanza a una riga: solo nome e pulsante.
 📶 Bluetooth spento? L'app propone di attivarlo durante la ricerca e prima di segnalare un problema.
+💡 Nuove luci Bluetooth supportate: Raingel (VC-BLELIGHT), Daybetter e Hello Fairy.

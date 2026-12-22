@@ -2,3 +2,4 @@
 💾 Je kamers, lampen en schema's gaan mee naar je volgende telefoon met de Android-back-up.
 📐 Maak de kamerwidget één rij hoog: alleen de naam en de aan/uit-knop.
 📶 Bluetooth uit? De app biedt aan het aan te zetten, tijdens het zoeken en voor je een probleem meldt.
+💡 Nieuwe Bluetooth-lampen: Raingel (VC-BLELIGHT), Daybetter en Hello Fairy.

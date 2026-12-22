@@ -2,3 +2,4 @@
 💾 A szobák, lámpák és időzítések az Android biztonsági mentésével átkerülnek az új telefonodra.
 📐 A szoba widgetje egy sorra kicsinyíthető: csak a név és a kapcsoló.
 📶 Ki van kapcsolva a Bluetooth? Az alkalmazás felajánlja a bekapcsolását keresés közben és hibajelentés előtt.
+💡 Új Bluetooth-lámpák: Raingel (VC-BLELIGHT), Daybetter és Hello Fairy.

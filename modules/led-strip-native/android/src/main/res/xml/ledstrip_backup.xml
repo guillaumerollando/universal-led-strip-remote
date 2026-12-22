@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 et avant. -->
+<full-backup-content>
+  <!-- Seulement la base de l'appli (pièces, lumières, ambiances, horaires, clés des ponts). Le reste ne vaut que pour ce
+       téléphone : numéros des widgets posés, heure de la prochaine alarme. -->
+  <include domain="database" path="RKStorage" />
+</full-backup-content>

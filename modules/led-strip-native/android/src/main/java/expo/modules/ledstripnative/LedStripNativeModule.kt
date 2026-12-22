@@ -175,6 +175,9 @@ class LedStripNativeModule : Module() {
       multicastLock?.takeIf { it.isHeld }?.release()
     }
 
+    /** Position approximative [latitude, longitude], pour le soleil des horaires ; null si introuvable. */
+    AsyncFunction("approxPlace") { promise: Promise -> Place.find(context) { promise.resolve(it) } }
+
     // ── Configurer une lumière Wi-Fi neuve (WifiSetup.kt) ──
 
     /** Réseaux Wi-Fi autour : [{ssid, frequency, level, secure}]. */

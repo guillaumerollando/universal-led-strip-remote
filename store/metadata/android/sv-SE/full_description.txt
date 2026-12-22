@@ -18,10 +18,10 @@ Alla färger, vitt från varmt till kallt, ljusstyrka med ett svep. Färdiga st�
 Tänd ett helt rum med en gest, eller välj dess stämning direkt från hemskärmen.
 
 ⏰ Scheman
-Vardagsrummet tänds kl. 19 i en mysig stämning och släcks kl. 23, varje dag eller de dagar du väljer. Eller släck allt om 30 minuter och somna lugnt. Det fungerar med appen stängd: telefonen skickar kommandot, så den måste vara på och hemma.
+Vardagsrummet tänds kl. 19 i en mysig stämning och släcks kl. 23, varje dag eller de dagar du väljer. Eller släck allt om 30 minuter och somna lugnt. Det fungerar med appen stängd: telefonen skickar kommandot, så den måste vara på och hemma. Eller koppla det till solnedgången: tiden följer årstiderna.
 
-🔒 Inget lämnar din telefon
-Ingen reklam, inga köp, ingen registrering. Fungerar utan internet.
+🔒 Inget skickas till oss
+Ingen reklam, inga köp, ingen registrering. Fungerar utan internet. Om Androids säkerhetskopiering är på sparar Google en kopia av dina inställningar till nästa telefon.
 
 Tuya / Smart Life: dessa enheter är låsta av tillverkaren. Appen känner igen dem och berättar vad du kan göra.
 

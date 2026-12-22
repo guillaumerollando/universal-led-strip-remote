@@ -66,6 +66,7 @@ export default function AboutScreen() {
         <View style={{ alignItems: 'center', gap: space.xs, marginTop: space.lg }}>
           <Muted>{t('Version {v}', { v: version })}</Muted>
           <Text style={[styles.text, { textAlign: 'center' }]}>{t('Gratuite, sans pub, sans compte.')}</Text>
+          {!IOS && <Text style={[styles.muted, { textAlign: 'center' }]}>{t('Si tu changes de téléphone, la sauvegarde d’Android ramène tes lumières et tes horaires.')}</Text>}
         </View>
       </View>
 

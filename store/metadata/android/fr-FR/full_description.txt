@@ -21,9 +21,9 @@ Toutes les couleurs, du blanc chaud au blanc froid, la luminosité d'un glisseme
 Allume une pièce entière d'un geste, ou mets-la en ambiance depuis l'écran d'accueil.
 
 ⏰ Horaires
-Le salon s'allume à 19 h en ambiance Cocooning et s'éteint à 23 h, tous les jours ou les jours que tu choisis. Ou éteins tout dans 30 minutes, pour t'endormir tranquille. Ça marche appli fermée : ton téléphone envoie l'ordre, il doit être allumé et chez toi.
+Le salon s'allume à 19 h en ambiance Cocooning et s'éteint à 23 h, tous les jours ou les jours que tu choisis. Ou éteins tout dans 30 minutes, pour t'endormir tranquille. Ça marche appli fermée : ton téléphone envoie l'ordre, il doit être allumé et chez toi. Ou cale l'allumage sur le coucher du soleil : l'heure suit les saisons.
 
-🔒 Rien ne quitte ton téléphone
-Pas de pub, pas d'achat, pas d'inscription. L'appli marche sans internet.
+🔒 Rien ne nous est envoyé
+Pas de pub, pas d'achat, pas d'inscription. L'appli marche sans internet. Si la sauvegarde d'Android est activée, Google garde une copie de tes réglages pour ton prochain téléphone.
 
 Télécommande Ruban LED est une appli indépendante, sans lien avec les fabricants de ces lumières.

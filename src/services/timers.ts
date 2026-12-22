@@ -4,7 +4,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useSyncExternalStore } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import native from '../../modules/led-strip-native/src';
 import { t } from '../i18n';
@@ -13,6 +13,7 @@ import { controllerSchedule, dueEvents, GRACE_MS, isTimer, nextWake, type LightT
 import { canDim, canPower, canSchedule, canWhite, onPowered, setBrightness, setGroupPower, setPower, setSchedule, setWhite, type GroupResult } from './control';
 import { applyScene, findScene, markApplied, presetItems } from './scenes';
 import { safeParse } from './safeParse';
+import { getPlace, loadPlace } from './place';
 import { getStored } from './storage';
 import { getDevice, getDevices, getRooms, loadDevices, subscribeStore, type SavedDevice } from './store';
 
@@ -47,13 +48,13 @@ async function commit(patch: Partial<TimersState>): Promise<void> {
 
 /** Programme le prochain réveil du téléphone. */
 function arm(): void {
-  native?.setTimersAlarm?.(nextWake(state.timers, state.sleepAt, Date.now()) ?? 0, t('Horaires'));
+  native?.setTimersAlarm?.(nextWake(state.timers, state.sleepAt, Date.now(), getPlace()) ?? 0, t('Horaires'));
 }
 
 let loading: Promise<void> | undefined;
 export const loadTimers = (): Promise<void> => (loading ??= readStored());
 async function readStored(): Promise<void> {
-  await loadDevices();
+  await Promise.all([loadDevices(), loadPlace()]);
   const text = await getStored(KEY);
   if (text !== null) {
     const saved = safeParse<Partial<TimersState>>(text, {});
@@ -128,7 +129,7 @@ export const checkTimers = (): Promise<void> => (checking ??= check().finally(()
 async function check(): Promise<void> {
   await loadTimers();
   const now = Date.now();
-  const { due, missed } = dueEvents(state.timers, state.checkedAt, now);
+  const { due, missed } = dueEvents(state.timers, state.checkedAt, now, getPlace());
   const sleep = state.sleepAt !== undefined && state.sleepAt <= now ? state.sleepAt : undefined;
   // Retenu avant d'envoyer : un ordre ne part jamais deux fois, même si Android coupe l'appli en route.
   await commit({ checkedAt: now, sleepAt: sleep === undefined ? state.sleepAt : undefined });
@@ -219,10 +220,18 @@ export const isPunctual = (): boolean => native?.canUseExactAlarm?.() ?? true;
 export const askPunctual = (): void => void native?.askExactAlarm?.();
 /** Xiaomi et cousins : sans « démarrage automatique », le téléphone empêche l'appli de se réveiller une fois fermée. */
 const AUTOSTART_KEY = 'ledstrip.timers.autostart.v1';
-export const needsAutostart = async (): Promise<boolean> => !!native?.hasAutostartSetting?.() && (await getStored(AUTOSTART_KEY)) === null;
+/** Le réglage est fait sur ce téléphone-ci : sur un nouveau, la sauvegarde ramène l'ancien nom et on redemande. */
+const thisPhone = (): string => (Platform.constants as { Model?: string }).Model ?? '1';
+export async function needsAutostart(): Promise<boolean> {
+  if (!native?.hasAutostartSetting?.()) return false;
+  const done = await getStored(AUTOSTART_KEY);
+  // 1.3.8 notait « 1 », sans sauvegarde : c'était forcément ce téléphone.
+  if (done === '1') await AsyncStorage.setItem(AUTOSTART_KEY, thisPhone());
+  return done !== '1' && done !== thisPhone();
+}
 export async function openAutostart(): Promise<void> {
   native?.openAutostart?.();
-  await AsyncStorage.setItem(AUTOSTART_KEY, '1');
+  await AsyncStorage.setItem(AUTOSTART_KEY, thisPhone());
 }
 
 /** À l'ouverture de l'appli et à chaque retour : rattrape un réveil raté et reprogramme le suivant. */

@@ -7,7 +7,7 @@
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
   <uses-permission android:name="android.permission.WAKE_LOCK" />
   <uses-feature android:name="android.hardware.consumerir" android:required="false" />
-  <application>
+  <application android:fullBackupContent="@xml/ledstrip_backup" android:dataExtractionRules="@xml/ledstrip_data_extraction">
     <service android:name="expo.modules.ledstripnative.TimerService" android:exported="false" android:foregroundServiceType="shortService" />
     <receiver android:name="expo.modules.ledstripnative.TimerReceiver" android:exported="false">
       <intent-filter>

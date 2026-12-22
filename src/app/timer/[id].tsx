@@ -13,7 +13,7 @@ import { Button, Muted, Screen, SectionTitle, styles } from '../../ui/kit';
 import { Chip } from '../../ui/light';
 import { colors, radius, space } from '../../ui/theme';
 import { TimeSheet } from '../../ui/TimeSheet';
-import { dayName, minuteText, shortDay } from '../../ui/timeText';
+import { dayName, minuteText, shortDay, sunText, sunToday } from '../../ui/timeText';
 
 /** Un horaire : quelles lumières, quand, quels jours, quelle ambiance. */
 export default function TimerScreen() {
@@ -35,6 +35,8 @@ export default function TimerScreen() {
   );
   /** Heures gardées quand on coupe une ligne, pour la retrouver en la remettant. */
   const [hours, setHours] = useState({ onAt: draft.onAt ?? 19 * 60, offAt: draft.offAt ?? 23 * 60 });
+  /** Soleil gardé de même. */
+  const [suns, setSuns] = useState({ onAt: draft.onSun, offAt: draft.offSun });
   const [editing, setEditing] = useState<'onAt' | 'offAt' | null>(null);
   const [saving, setSaving] = useState(false);
   const patch = (p: Partial<LightTimer>): void => setDraft((d) => ({ ...d, ...p }));
@@ -55,18 +57,23 @@ export default function TimerScreen() {
     router.back();
   };
 
+  const sunKey = (field: 'onAt' | 'offAt'): 'onSun' | 'offSun' => (field === 'onAt' ? 'onSun' : 'offSun');
   const row = (label: string, field: 'onAt' | 'offAt') => {
     const active = draft[field] !== undefined;
+    const sun = suns[field];
     return (
       <View style={[styles.row, { minHeight: 52 }]}>
         <Pressable accessibilityRole="button" onPress={() => setEditing(field)} style={[styles.row, { flex: 1, minHeight: 52 }]}>
-          <Text style={[styles.text, { flex: 1 }]}>{label}</Text>
-          <Text style={[styles.big, { color: active ? colors.accent : colors.textDim }]}>{minuteText(hours[field])}</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.text}>{label}</Text>
+            {sun && <Muted>{sunText(sun)}</Muted>}
+          </View>
+          <Text style={[styles.big, { color: active ? colors.accent : colors.textDim }]}>{minuteText((sun && sunToday(sun)) ?? hours[field])}</Text>
         </Pressable>
         <Switch
           accessibilityLabel={label}
           value={active}
-          onValueChange={(v) => patch({ [field]: v ? hours[field] : undefined })}
+          onValueChange={(v) => patch({ [field]: v ? hours[field] : undefined, [sunKey(field)]: v ? sun : undefined })}
           trackColor={{ false: colors.off, true: 'rgba(255,181,71,0.45)' }}
           thumbColor={active ? colors.accent : colors.textDim}
         />
@@ -144,10 +151,12 @@ export default function TimerScreen() {
         <TimeSheet
           title={editing === 'onAt' ? t('Allumer à') : t('Éteindre à')}
           initial={hours[editing]}
+          sun={suns[editing]}
           onClose={() => setEditing(null)}
-          onDone={(m) => {
+          onDone={(m, sun) => {
             setHours((h) => ({ ...h, [editing]: m }));
-            patch({ [editing]: m });
+            setSuns((s) => ({ ...s, [editing]: sun }));
+            patch({ [editing]: m, [sunKey(editing)]: sun });
             setEditing(null);
           }}
         />

@@ -18,10 +18,10 @@ Minden szín, fehér a melegtől a hidegig, fényerő egy ujjhúzással. Kész h
 Kapcsolj fel egy egész szobát egyetlen mozdulattal, vagy állítsd be a hangulatát egyenesen a kezdőképernyőről.
 
 ⏰ Időzítés
-A nappali 19:00-kor hangulatos fénnyel bekapcsol, 23:00-kor pedig kikapcsol, minden nap vagy a kiválasztott napokon. Vagy kapcsolj le mindent 30 perc múlva, és aludj el nyugodtan. Bezárt alkalmazással is működik: a parancsot a telefonod küldi, ezért legyen bekapcsolva és otthon.
+A nappali 19:00-kor hangulatos fénnyel bekapcsol, 23:00-kor pedig kikapcsol, minden nap vagy a kiválasztott napokon. Vagy kapcsolj le mindent 30 perc múlva, és aludj el nyugodtan. Bezárt alkalmazással is működik: a parancsot a telefonod küldi, ezért legyen bekapcsolva és otthon. Vagy igazítsd a napnyugtához: az időpont követi az évszakokat.
 
-🔒 Semmi sem hagyja el a telefonodat
-Nincs reklám, nincs vásárlás, nincs regisztráció. Internet nélkül is működik.
+🔒 Semmi sem jut el hozzánk
+Nincs reklám, nincs vásárlás, nincs regisztráció. Internet nélkül is működik. Ha az Android biztonsági mentése be van kapcsolva, a Google megőrzi a beállításaid másolatát a következő telefonodhoz.
 
 Tuya / Smart Life: ezeket az eszközöket a gyártójuk lezárta. Az app felismeri őket, és megmondja, mit tehetsz.
 

@@ -18,10 +18,10 @@ Todos los colores, blanco del cálido al frío, brillo deslizando el dedo. Ambie
 Enciende una habitación entera con un gesto, o ponle ambiente desde la pantalla de inicio.
 
 ⏰ Horarios
-La sala se enciende a las 7 p. m. con un ambiente acogedor y se apaga a las 11 p. m., todos los días o los que elijas. O apaga todo en 30 minutos para dormir tranquilo. Funciona con la app cerrada: tu teléfono envía la orden, así que debe estar encendido y en casa.
+La sala se enciende a las 7 p. m. con un ambiente acogedor y se apaga a las 11 p. m., todos los días o los que elijas. O apaga todo en 30 minutos para dormir tranquilo. Funciona con la app cerrada: tu teléfono envía la orden, así que debe estar encendido y en casa. O ajústalo a la puesta de sol: la hora sigue las estaciones.
 
-🔒 Nada sale de tu celular
-Sin anuncios, sin compras, sin registro. Funciona sin internet.
+🔒 No se nos envía nada
+Sin anuncios, sin compras, sin registro. Funciona sin internet. Si la copia de seguridad de Android está activada, Google guarda una copia de tus ajustes para tu próximo celular.
 
 Tuya / Smart Life: estos dispositivos están bloqueados por su fabricante. La app los reconoce y te explica qué hacer.
 

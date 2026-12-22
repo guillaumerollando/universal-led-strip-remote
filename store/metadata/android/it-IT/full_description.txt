@@ -21,9 +21,9 @@ Tutti i colori, il bianco dal caldo al freddo, la luminosità con uno scorriment
 Accendi un’intera stanza con un gesto, o scegli la sua atmosfera direttamente dalla schermata Home.
 
 ⏰ Orari
-Il soggiorno si accende alle 19 con un’atmosfera accogliente e si spegne alle 23, tutti i giorni o quelli che scegli tu. Oppure spegni tutto tra 30 minuti e addormentati sereno. Funziona anche con l’app chiusa: è il tuo telefono a inviare il comando, quindi dev’essere acceso e in casa.
+Il soggiorno si accende alle 19 con un’atmosfera accogliente e si spegne alle 23, tutti i giorni o quelli che scegli tu. Oppure spegni tutto tra 30 minuti e addormentati sereno. Funziona anche con l’app chiusa: è il tuo telefono a inviare il comando, quindi dev’essere acceso e in casa. Oppure regolalo sul tramonto: l'orario segue le stagioni.
 
-🔒 Niente lascia il tuo telefono
-Niente pubblicità, niente acquisti, nessuna registrazione. Funziona senza internet.
+🔒 Non ci viene inviato nulla
+Niente pubblicità, niente acquisti, nessuna registrazione. Funziona senza internet. Se il backup di Android è attivo, Google conserva una copia delle tue impostazioni per il prossimo telefono.
 
 Telecomando Striscia LED è un’app indipendente, non affiliata ai produttori di queste luci.

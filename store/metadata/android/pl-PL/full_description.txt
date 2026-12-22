@@ -18,10 +18,10 @@ Każdy kolor, biel od ciepłej do zimnej, jasność jednym przesunięciem palca.
 Włącz cały pokój jednym gestem albo ustaw jego nastrój prosto z ekranu głównego.
 
 ⏰ Harmonogram
-Salon włącza się o 19:00 w przytulnym nastroju i wyłącza o 23:00, codziennie albo w wybrane dni. Możesz też wyłączyć wszystko za 30 minut i spokojnie zasnąć. Działa przy zamkniętej aplikacji: polecenie wysyła telefon, więc musi być włączony i w domu.
+Salon włącza się o 19:00 w przytulnym nastroju i wyłącza o 23:00, codziennie albo w wybrane dni. Możesz też wyłączyć wszystko za 30 minut i spokojnie zasnąć. Działa przy zamkniętej aplikacji: polecenie wysyła telefon, więc musi być włączony i w domu. Albo ustaw według zachodu słońca: godzina zmienia się z porami roku.
 
-🔒 Nic nie opuszcza twojego telefonu
-Bez reklam, bez zakupów, bez rejestracji. Działa bez internetu.
+🔒 Nic nie jest do nas wysyłane
+Bez reklam, bez zakupów, bez rejestracji. Działa bez internetu. Jeśli kopia zapasowa Androida jest włączona, Google przechowuje kopię twoich ustawień na następny telefon.
 
 Tuya / Smart Life: te urządzenia są zablokowane przez producenta. Aplikacja je rozpoznaje i podpowiada, co możesz zrobić.
 

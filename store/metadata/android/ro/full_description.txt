@@ -18,10 +18,10 @@ Toate culorile, alb de la cald la rece, luminozitate dintr-o glisare. Ambianțe 
 Aprinde o cameră întreagă dintr-un gest sau alege-i ambianța direct de pe ecranul principal.
 
 ⏰ Program
-Livingul se aprinde la 19:00 într-o ambianță caldă și se stinge la 23:00, în fiecare zi sau în zilele alese de tine. Sau stinge totul peste 30 de minute și adormi liniștit. Funcționează cu aplicația închisă: telefonul trimite comanda, deci trebuie să fie pornit și acasă.
+Livingul se aprinde la 19:00 într-o ambianță caldă și se stinge la 23:00, în fiecare zi sau în zilele alese de tine. Sau stinge totul peste 30 de minute și adormi liniștit. Funcționează cu aplicația închisă: telefonul trimite comanda, deci trebuie să fie pornit și acasă. Sau potrivește-l după apus: ora urmează anotimpurile.
 
-🔒 Nimic nu iese din telefonul tău
-Fără reclame, fără cumpărături, fără înregistrare. Funcționează fără internet.
+🔒 Nu ni se trimite nimic
+Fără reclame, fără cumpărături, fără înregistrare. Funcționează fără internet. Dacă backupul Android este activat, Google păstrează o copie a setărilor tale pentru următorul telefon.
 
 Tuya / Smart Life: aceste dispozitive sunt blocate de producătorul lor. Aplicația le recunoaște și îți spune ce poți face.
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 et après : sauvegarde Google, et copie directe d'un téléphone à l'autre. -->
+<data-extraction-rules>
+  <!-- Seulement la base de l'appli (pièces, lumières, ambiances, horaires, clés des ponts). Le reste ne vaut que pour ce
+       téléphone : numéros des widgets posés, heure de la prochaine alarme. -->
+  <cloud-backup>
+    <include domain="database" path="RKStorage" />
+  </cloud-backup>
+  <device-transfer>
+    <include domain="database" path="RKStorage" />
+  </device-transfer>
+</data-extraction-rules>

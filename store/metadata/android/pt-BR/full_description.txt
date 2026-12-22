@@ -21,9 +21,9 @@ Todas as cores, branco do quente ao frio, brilho com um deslizar de dedo. Ambien
 Acenda um cômodo inteiro com um gesto, ou escolha o ambiente direto da tela inicial.
 
 ⏰ Horários
-A sala acende às 19h em um clima aconchegante e apaga às 23h, todos os dias ou nos dias que você escolher. Ou desligue tudo em 30 minutos e durma tranquilo. Funciona com o app fechado: seu celular envia o comando, então ele precisa estar ligado e em casa.
+A sala acende às 19h em um clima aconchegante e apaga às 23h, todos os dias ou nos dias que você escolher. Ou desligue tudo em 30 minutos e durma tranquilo. Funciona com o app fechado: seu celular envia o comando, então ele precisa estar ligado e em casa. Ou acerte pelo pôr do sol: o horário acompanha as estações.
 
-🔒 Nada sai do seu celular
-Sem anúncios, sem compras, sem cadastro. Funciona sem internet.
+🔒 Nada é enviado para nós
+Sem anúncios, sem compras, sem cadastro. Funciona sem internet. Se o backup do Android estiver ativado, o Google guarda uma cópia dos seus ajustes para o próximo celular.
 
 O Controle Remoto Fita LED é um app independente, sem ligação com os fabricantes dessas luzes.

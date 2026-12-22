@@ -10,7 +10,7 @@ import { t } from '../i18n';
 import { Button, Muted, Screen, SectionTitle, styles } from '../ui/kit';
 import { Chip } from '../ui/light';
 import { colors, radius, space } from '../ui/theme';
-import { clockText, dayName, daysText, durationText, minuteText } from '../ui/timeText';
+import { clockText, dayName, daysText, durationText, minuteText, timerTimeText } from '../ui/timeText';
 import { useSceneName } from '../ui/useSceneName';
 
 const SLEEP = [15, 30, 60, 120];
@@ -69,10 +69,10 @@ function TimerCard({ timer }: { timer: LightTimer }) {
   const { onAt, offAt, problem } = timer;
   const time =
     onAt !== undefined && offAt !== undefined
-      ? `${minuteText(onAt)} → ${minuteText(offAt)}`
+      ? `${timerTimeText(onAt, timer.onSun)} → ${timerTimeText(offAt, timer.offSun)}`
       : onAt !== undefined
-        ? t('Allume à {time}', { time: minuteText(onAt) })
-        : t('Éteint à {time}', { time: minuteText(offAt!) });
+        ? t('Allume à {time}', { time: timerTimeText(onAt, timer.onSun) })
+        : t('Éteint à {time}', { time: timerTimeText(offAt!, timer.offSun) });
   const what = [timerTargetName(timer), onAt !== undefined ? sceneName(timer.scene) : undefined].filter(Boolean).join(' · ');
   const dim = timer.enabled ? 1 : 0.5;
   const when = problem && `${dayName((new Date(problem.at).getDay() + 6) % 7, 'long')} ${clockText(problem.at)}`;

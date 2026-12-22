@@ -18,10 +18,10 @@ Semua warna, putih dari hangat sampai dingin, kecerahan dengan sekali geser. Sua
 Nyalakan satu ruangan penuh dengan satu gerakan, atau atur suasananya langsung dari layar utama.
 
 ⏰ Jadwal
-Ruang tamu menyala pukul 19.00 dengan suasana nyaman dan mati pukul 23.00, setiap hari atau pada hari pilihanmu. Atau matikan semuanya dalam 30 menit dan tidurlah dengan tenang. Tetap berfungsi saat aplikasi ditutup: ponselmu yang mengirim perintah, jadi harus menyala dan ada di rumah.
+Ruang tamu menyala pukul 19.00 dengan suasana nyaman dan mati pukul 23.00, setiap hari atau pada hari pilihanmu. Atau matikan semuanya dalam 30 menit dan tidurlah dengan tenang. Tetap berfungsi saat aplikasi ditutup: ponselmu yang mengirim perintah, jadi harus menyala dan ada di rumah. Atau sesuaikan dengan matahari terbenam: jamnya mengikuti musim.
 
-🔒 Tak ada yang keluar dari HP-mu
-Tanpa iklan, tanpa pembelian, tanpa daftar. Berfungsi tanpa internet.
+🔒 Tak ada yang dikirim ke kami
+Tanpa iklan, tanpa pembelian, tanpa daftar. Berfungsi tanpa internet. Jika pencadangan Android aktif, Google menyimpan salinan pengaturanmu untuk ponsel berikutnya.
 
 Tuya / Smart Life: perangkat ini dikunci oleh pembuatnya. Aplikasi mengenalinya dan memberi tahu apa yang bisa kamu lakukan.
 

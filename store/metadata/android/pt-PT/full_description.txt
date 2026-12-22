@@ -18,10 +18,10 @@ Todas as cores, branco do quente ao frio, brilho com um deslizar do dedo. Ambien
 Acenda uma divisão inteira com um gesto, ou escolha o ambiente diretamente no ecrã principal.
 
 ⏰ Horários
-A sala acende-se às 19h num ambiente acolhedor e apaga-se às 23h, todos os dias ou nos dias que escolher. Ou desligue tudo dentro de 30 minutos e adormeça descansado. Funciona com a app fechada: é o telemóvel que envia a ordem, por isso tem de estar ligado e em casa.
+A sala acende-se às 19h num ambiente acolhedor e apaga-se às 23h, todos os dias ou nos dias que escolher. Ou desligue tudo dentro de 30 minutos e adormeça descansado. Funciona com a app fechada: é o telemóvel que envia a ordem, por isso tem de estar ligado e em casa. Ou acerte pelo pôr do sol: a hora acompanha as estações.
 
-🔒 Nada sai do seu telemóvel
-Sem anúncios, sem compras, sem registo. Funciona sem internet.
+🔒 Nada nos é enviado
+Sem anúncios, sem compras, sem registo. Funciona sem internet. Se a cópia de segurança do Android estiver ativa, a Google guarda uma cópia das suas definições para o próximo telemóvel.
 
 Tuya / Smart Life: estes dispositivos estão bloqueados pelo fabricante. A aplicação reconhece-os e explica-lhe o que fazer.
 

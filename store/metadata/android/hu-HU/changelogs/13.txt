@@ -1,0 +1,2 @@
+🌇 Időzítés napnyugtához vagy napkeltéhez, eltolással vagy anélkül: az időpont követi az évszakokat.
+💾 A szobák, lámpák és időzítések az Android biztonsági mentésével átkerülnek az új telefonodra.

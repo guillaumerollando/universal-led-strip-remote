@@ -26,6 +26,8 @@ interface LedStripNativeModule {
   /** Xiaomi, Redmi, Poco : réglage « démarrage automatique ». */
   hasAutostartSetting?(): boolean;
   openAutostart?(): void;
+  /** Position approximative [latitude, longitude] (autorisation déjà donnée), pour le soleil des horaires ; null si introuvable. */
+  approxPlace?(): Promise<[number, number] | null>;
   /** Remet l'appli en arrière-plan. */
   moveToBack(): boolean;
   acquireMulticastLock(): void;

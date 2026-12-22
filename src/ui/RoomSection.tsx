@@ -9,6 +9,7 @@ import { markLongPressSeen } from '../services/hints';
 import { pinWidget } from '../services/pinWidget';
 import { removeRoom, renameRoom, roomNamed, type Room, type SavedDevice } from '../services/store';
 import { nextOffAt } from '../core/timers';
+import { getPlace } from '../services/place';
 import { useTimers } from '../services/timers';
 import { clockText } from './timeText';
 import { DeviceTile } from './DeviceTile';
@@ -51,7 +52,7 @@ export function RoomSection({ room, devices, nearbyKeys }: { room: Room | null; 
   const on = controllable.some((d) => d.state?.on);
   const name = room?.name ?? t('Sans pièce');
   const { timers, sleepAt } = useTimers();
-  const offAt = on ? nextOffAt(timers, room?.id, sleepAt, Date.now()) : undefined;
+  const offAt = on ? nextOffAt(timers, room?.id, sleepAt, Date.now(), getPlace()) : undefined;
 
   const toggle = (): void => {
     if (controllable.length === 0 || busy) return;

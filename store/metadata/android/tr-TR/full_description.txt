@@ -18,10 +18,10 @@ Her renk, sıcaktan soğuğa beyaz, tek kaydırmayla parlaklık. Hazır ambiyans
 Tek hareketle bütün bir odayı açın ya da ambiyansını doğrudan ana ekrandan seçin.
 
 ⏰ Zamanlama
-Salon saat 19.00'da sıcak bir ambiyansla açılır, 23.00'te kapanır; her gün ya da seçtiğiniz günlerde. Veya her şeyi 30 dakika sonra kapatıp rahatça uyuyun. Uygulama kapalıyken de çalışır: komutu telefonunuz gönderir, bu yüzden açık ve evde olmalıdır.
+Salon saat 19.00'da sıcak bir ambiyansla açılır, 23.00'te kapanır; her gün ya da seçtiğiniz günlerde. Veya her şeyi 30 dakika sonra kapatıp rahatça uyuyun. Uygulama kapalıyken de çalışır: komutu telefonunuz gönderir, bu yüzden açık ve evde olmalıdır. Ya da gün batımına bağlayın: saat mevsimlere uyar.
 
-🔒 Hiçbir şey telefonunuzdan çıkmaz
-Reklam yok, satın alma yok, kayıt yok. İnternetsiz çalışır.
+🔒 Bize hiçbir şey gönderilmez
+Reklam yok, satın alma yok, kayıt yok. İnternetsiz çalışır. Android yedeklemesi açıksa Google, sonraki telefonunuz için ayarlarınızın bir kopyasını saklar.
 
 Tuya / Smart Life: bu cihazlar üreticileri tarafından kilitlenmiştir. Uygulama onları tanır ve ne yapabileceğinizi söyler.
 

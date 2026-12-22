@@ -21,9 +21,9 @@ Every color, warm to cool white, brightness with a swipe. Ready-made moods (Chri
 Turn on a whole room with one gesture, or set its mood right from your home screen.
 
 ⏰ Schedules
-The living room turns on at 7 pm in a cozy mood and off at 11 pm, every day or on the days you pick. Or turn everything off in 30 minutes and drift off to sleep. It works with the app closed: your phone sends the command, so it has to be on and at home.
+The living room turns on at 7 pm in a cozy mood and off at 11 pm, every day or on the days you pick. Or turn everything off in 30 minutes and drift off to sleep. It works with the app closed: your phone sends the command, so it has to be on and at home. Or match it to sunset: the time follows the seasons.
 
-🔒 Nothing leaves your phone
-No ads, no purchases, no sign-up. Works without internet.
+🔒 Nothing is sent to us
+No ads, no purchases, no sign-up. Works without internet. If Android backup is on, Google keeps a copy of your settings for your next phone.
 
 Universal LED Strip Remote is an independent app, not affiliated with the makers of these lights.

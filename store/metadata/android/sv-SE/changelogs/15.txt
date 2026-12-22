@@ -1,0 +1,4 @@
+🌇 Scheman vid solnedgång eller soluppgång, med eller utan förskjutning: tiden följer årstiderna.
+💾 Rum, lampor och scheman följer med till nästa telefon via Androids säkerhetskopiering.
+📐 Krymp rumswidgeten till en rad: bara namnet och strömknappen.
+📶 Bluetooth avstängt? Appen erbjuder att slå på det när du söker och innan du rapporterar ett problem.

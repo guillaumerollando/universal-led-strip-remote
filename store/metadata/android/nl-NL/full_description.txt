@@ -15,7 +15,7 @@ De app zoekt om je heen: tik op een lamp om hem toe te voegen.
 Geen instellingenpagina, geen IP-adres om in te typen: de app ziet wifi-lampen die nog op je netwerk wachten (Tasmota, WLED, OpenBeken, ESPHome, Shelly, Magic Home…). Typ je wifi-wachtwoord of scan de QR-code, zelfs vanaf een screenshot, en de app doet de rest.
 
 🎨 Kleuren, wit en sferen
-Elke kleur, wit van warm tot koel, helderheid met één veeg. Kant-en-klare sferen (Kerst, Halloween, Noorderlicht, Oceaan…), of maak je eigen sferen door je strip led voor led te beschilderen.
+Elke kleur, wit van warm tot koel, helderheid met één veeg. Kant-en-klare sferen (Kerst, Halloween, Noorderlicht, Oceaan…), of bewaar je eigen sferen en zet je favorieten bovenaan. Compatibele wifi-strip: beschilder hem led voor led.
 
 🏠 Kamers en widgets
 Zet een hele kamer aan met één gebaar, of kies de sfeer direct vanaf je startscherm.

@@ -15,7 +15,7 @@ The app looks around you: tap a light to add it.
 No setup web page, no IP address to type: the app spots Wi-Fi lights still waiting for your network (Tasmota, WLED, OpenBeken, ESPHome, Shelly, Magic Home…). Type your Wi-Fi password or scan its QR code, even from a screenshot, and the app does the rest.
 
 🎨 Colors, whites and moods
-Every color, warm to cool white, brightness with a swipe. Ready-made moods (Christmas, Halloween, Aurora, Ocean…), or create your own by painting your strip LED by LED.
+Every color, warm to cool white, brightness with a swipe. Ready-made moods (Christmas, Halloween, Aurora, Ocean…), or save your own and pin your favorites on top. Compatible Wi-Fi strip: paint it LED by LED.
 
 🏠 Rooms and widgets
 Turn on a whole room with one gesture, or set its mood right from your home screen.

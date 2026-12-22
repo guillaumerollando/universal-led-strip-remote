@@ -10,7 +10,7 @@ import { t } from '../i18n';
 import { Button, Muted, Screen, SectionTitle, styles } from '../ui/kit';
 import { Chip } from '../ui/light';
 import { colors, radius, space } from '../ui/theme';
-import { clockText, dayName, daysText, durationText, minuteText, timerTimeText } from '../ui/timeText';
+import { clockText, dayName, daysText, durationText, minuteText, sunText, timerTimeText } from '../ui/timeText';
 import { useSceneName } from '../ui/useSceneName';
 
 const SLEEP = [15, 30, 60, 120];
@@ -87,7 +87,11 @@ function TimerCard({ timer }: { timer: LightTimer }) {
         <View style={{ flex: 1, gap: 2, opacity: dim }}>
           <Text style={styles.big}>{time}</Text>
           <Text style={styles.text}>{what}</Text>
-          <Text style={styles.muted}>{daysText(timer.days)}</Text>
+          <Text style={styles.muted}>
+            {[daysText(timer.days), onAt !== undefined && timer.onSun && sunText(timer.onSun), offAt !== undefined && timer.offSun && sunText(timer.offSun)]
+              .filter(Boolean)
+              .join(' · ')}
+          </Text>
         </View>
         <Switch
           accessibilityLabel={`${time}, ${what}`}

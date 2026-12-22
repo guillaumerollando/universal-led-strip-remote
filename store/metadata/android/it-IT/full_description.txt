@@ -15,7 +15,7 @@ L’app cerca intorno a te: tocca una luce per aggiungerla.
 Nessuna pagina web di configurazione, nessun indirizzo IP da digitare: l’app trova le luci Wi-Fi che aspettano ancora la tua rete (Tasmota, WLED, OpenBeken, ESPHome, Shelly, Magic Home…). Digita la password del tuo Wi-Fi o scansiona il suo codice QR, anche da uno screenshot, e l’app fa il resto.
 
 🎨 Colori, bianchi e atmosfere
-Tutti i colori, il bianco dal caldo al freddo, la luminosità con uno scorrimento. Atmosfere pronte all’uso (Natale, Halloween, Aurora, Oceano…), o crea le tue dipingendo la striscia LED per LED.
+Tutti i colori, il bianco dal caldo al freddo, la luminosità con uno scorrimento. Atmosfere pronte all’uso (Natale, Halloween, Aurora, Oceano…), o salva le tue e metti le preferite in alto. Striscia Wi-Fi compatibile: dipingila LED per LED.
 
 🏠 Stanze e widget
 Accendi un’intera stanza con un gesto, o scegli la sua atmosfera direttamente dalla schermata Home.

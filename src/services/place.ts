@@ -36,3 +36,9 @@ export async function locate(): Promise<'ok' | 'denied' | 'none'> {
   await AsyncStorage.setItem(KEY, JSON.stringify(place));
   return 'ok';
 }
+
+/** Développement seulement (captures du store) : une position donnée, sans rien demander. */
+export async function setDemoPlace(demo: Place): Promise<void> {
+  place = demo;
+  await AsyncStorage.setItem(KEY, JSON.stringify(place));
+}

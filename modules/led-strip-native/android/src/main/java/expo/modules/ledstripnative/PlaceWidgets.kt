@@ -122,10 +122,17 @@ object PlaceWidgets {
   }
 }
 
-/** Widget « Pièce » : son nom, son interrupteur, et ses trois premières ambiances à leurs couleurs. */
+/**
+ * Widget « Pièce » : son nom, son interrupteur, et ses trois premières ambiances à leurs couleurs.
+ * Réduit à une seule rangée de l'écran d'accueil, il ne garde que le nom et l'interrupteur.
+ */
 class RoomWidget : AppWidgetProvider() {
   override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
     for (id in ids) manager.updateAppWidget(id, render(context, id))
+  }
+
+  override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: android.os.Bundle) {
+    manager.updateAppWidget(id, render(context, id))
   }
 
   override fun onReceive(context: Context, intent: Intent) {
@@ -141,6 +148,13 @@ class RoomWidget : AppWidgetProvider() {
       Triple(R.id.ledstrip_room_scene1, R.id.ledstrip_room_scene1_bg, R.id.ledstrip_room_scene1_name),
       Triple(R.id.ledstrip_room_scene2, R.id.ledstrip_room_scene2_bg, R.id.ledstrip_room_scene2_name),
     )
+
+    /** Hauteur en dp (téléphone tenu droit : la plus grande) ; moins d'environ 1,5 rangée = widget réduit. */
+    private fun compact(context: Context, widgetId: Int): Boolean {
+      val options = AppWidgetManager.getInstance(context).getAppWidgetOptions(widgetId)
+      val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0)
+      return height in 1 until 140
+    }
 
     fun render(context: Context, widgetId: Int): RemoteViews {
       val place = PlaceWidgets.place(context, PlaceWidgets.config(context, widgetId)?.optString("room"))
@@ -158,6 +172,9 @@ class RoomWidget : AppWidgetProvider() {
       val power = place.optString("link") + "&on=" + (if (on) "0" else "1") + "&from=widget"
       views.setOnClickPendingIntent(R.id.ledstrip_room_header, PlaceWidgets.link(context, power, widgetId * 10))
       val scenes = place.optJSONArray("scenes") ?: JSONArray()
+      val small = compact(context, widgetId)
+      views.setViewVisibility(R.id.ledstrip_room_scenes, if (small) View.GONE else View.VISIBLE)
+      if (small) return views
       SCENES.forEachIndexed { i, (box, bg, name) ->
         if (i >= scenes.length()) {
           views.setViewVisibility(box, View.GONE)

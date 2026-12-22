@@ -6,8 +6,12 @@ import { lang } from '../i18n';
 import { showDemoScan } from '../services/scan';
 import { showDemoNetworks } from '../services/wifiSetup';
 import { saveTimer } from '../services/timers';
+import { getFavorites, sceneFav, toggleFavorite } from '../services/favorites';
+import { removeScene, saveScene } from '../services/scenes';
+import { captureScene } from '../core/scenes';
+import { setDemoPlace } from '../services/place';
 import { ALL_DAYS } from '../core/schedule';
-import { addRoom, getRooms, loadDevices, rememberState, renameRoom, saveDevice } from '../services/store';
+import { addRoom, getDevices, getRooms, loadDevices, rememberState, renameRoom, saveDevice } from '../services/store';
 import { CREATION_EFFECT_ID } from '../core/protocols/openbeken';
 import { DEFAULTS, encodeCreation, toFullStrip } from '../core/creations';
 import { rainbow } from '../core/motifTools';
@@ -16,14 +20,14 @@ import { styles } from '../ui/kit';
 
 /** Noms de démonstration (données de l'utilisateur, pas des textes de l'interface : pas de `t()`). */
 const NAMES = {
-  fr: { salon: 'Salon', chambre: 'Chambre', neon: 'Néon canapé', tv: 'Derrière la télé', ir: 'Néon 220 V', tuya: 'Ruban Wi-Fi', lit: 'Tête de lit', bureau: 'Bureau', wall: 'Néon mural', lamp: 'Lampe de chevet', coin: 'Coin', box: 'Ma-Box', voisin: 'Voisin', invites: 'Wi-Fi-Invités' },
-  en: { salon: 'Living room', chambre: 'Bedroom', neon: 'Sofa neon', tv: 'Behind the TV', ir: 'Ceiling strip', tuya: 'Wi-Fi strip', lit: 'Headboard', bureau: 'Desk', wall: 'Wall neon', lamp: 'Bedside lamp', coin: 'Corner', box: 'Home', voisin: 'Neighbor', invites: 'Guest-WiFi' },
-  es: { salon: 'Salón', chambre: 'Dormitorio', neon: 'Neón del sofá', tv: 'Detrás de la tele', ir: 'Neón 220 V', tuya: 'Tira Wi-Fi', lit: 'Cabecero', bureau: 'Escritorio', wall: 'Neón de pared', lamp: 'Lámpara de noche', coin: 'Rincón', box: 'MiCasa', voisin: 'Vecino', invites: 'Invitados' },
-  de: { salon: 'Wohnzimmer', chambre: 'Schlafzimmer', neon: 'Sofa-Neon', tv: 'Hinter dem TV', ir: 'Neon 230 V', tuya: 'WLAN-Streifen', lit: 'Kopfteil', bureau: 'Schreibtisch', wall: 'Wand-Neon', lamp: 'Nachttischlampe', coin: 'Ecke', box: 'Zuhause', voisin: 'Nachbar', invites: 'Gäste-WLAN' },
-  it: { salon: 'Soggiorno', chambre: 'Camera', neon: 'Neon divano', tv: 'Dietro la TV', ir: 'Neon 220 V', tuya: 'Striscia Wi-Fi', lit: 'Testiera', bureau: 'Scrivania', wall: 'Neon a parete', lamp: 'Lampada da comodino', coin: 'Angolo', box: 'Casa', voisin: 'Vicino', invites: 'Ospiti' },
-  nl: { salon: 'Woonkamer', chambre: 'Slaapkamer', neon: 'Bankneon', tv: 'Achter de tv', ir: 'Neon 230 V', tuya: 'Wifi-strip', lit: 'Hoofdeinde', bureau: 'Bureau', wall: 'Wandneon', lamp: 'Nachtlampje', coin: 'Hoek', box: 'Thuis', voisin: 'Buren', invites: 'Gasten' },
-  pt: { salon: 'Sala', chambre: 'Quarto', neon: 'Neon do sofá', tv: 'Atrás da TV', ir: 'Neon 220 V', tuya: 'Fita Wi-Fi', lit: 'Cabeceira', bureau: 'Escrivaninha', wall: 'Neon de parede', lamp: 'Abajur', coin: 'Canto', box: 'MinhaCasa', voisin: 'Vizinho', invites: 'Visitantes' },
-  ru: { salon: 'Гостиная', chambre: 'Спальня', neon: 'Неон у дивана', tv: 'За телевизором', ir: 'Неон 220 В', tuya: 'Wi-Fi лента', lit: 'Изголовье', bureau: 'Стол', wall: 'Неон на стене', lamp: 'Ночник', coin: 'Угол', box: 'Дом', voisin: 'Сосед', invites: 'Гости' },
+  fr: { salon: 'Salon', chambre: 'Chambre', neon: 'Néon canapé', tv: 'Derrière la télé', ir: 'Néon 220 V', tuya: 'Ruban Wi-Fi', lit: 'Tête de lit', bureau: 'Bureau', wall: 'Néon mural', lamp: 'Lampe de chevet', coin: 'Coin', box: 'Ma-Box', voisin: 'Voisin', invites: 'Wi-Fi-Invités', cine: 'Soirée ciné' },
+  en: { salon: 'Living room', chambre: 'Bedroom', neon: 'Sofa neon', tv: 'Behind the TV', ir: 'Ceiling strip', tuya: 'Wi-Fi strip', lit: 'Headboard', bureau: 'Desk', wall: 'Wall neon', lamp: 'Bedside lamp', coin: 'Corner', box: 'Home', voisin: 'Neighbor', invites: 'Guest-WiFi', cine: 'Movie night' },
+  es: { salon: 'Salón', chambre: 'Dormitorio', neon: 'Neón del sofá', tv: 'Detrás de la tele', ir: 'Neón 220 V', tuya: 'Tira Wi-Fi', lit: 'Cabecero', bureau: 'Escritorio', wall: 'Neón de pared', lamp: 'Lámpara de noche', coin: 'Rincón', box: 'MiCasa', voisin: 'Vecino', invites: 'Invitados', cine: 'Noche de cine' },
+  de: { salon: 'Wohnzimmer', chambre: 'Schlafzimmer', neon: 'Sofa-Neon', tv: 'Hinter dem TV', ir: 'Neon 230 V', tuya: 'WLAN-Streifen', lit: 'Kopfteil', bureau: 'Schreibtisch', wall: 'Wand-Neon', lamp: 'Nachttischlampe', coin: 'Ecke', box: 'Zuhause', voisin: 'Nachbar', invites: 'Gäste-WLAN', cine: 'Filmabend' },
+  it: { salon: 'Soggiorno', chambre: 'Camera', neon: 'Neon divano', tv: 'Dietro la TV', ir: 'Neon 220 V', tuya: 'Striscia Wi-Fi', lit: 'Testiera', bureau: 'Scrivania', wall: 'Neon a parete', lamp: 'Lampada da comodino', coin: 'Angolo', box: 'Casa', voisin: 'Vicino', invites: 'Ospiti', cine: 'Serata film' },
+  nl: { salon: 'Woonkamer', chambre: 'Slaapkamer', neon: 'Bankneon', tv: 'Achter de tv', ir: 'Neon 230 V', tuya: 'Wifi-strip', lit: 'Hoofdeinde', bureau: 'Bureau', wall: 'Wandneon', lamp: 'Nachtlampje', coin: 'Hoek', box: 'Thuis', voisin: 'Buren', invites: 'Gasten', cine: 'Filmavond' },
+  pt: { salon: 'Sala', chambre: 'Quarto', neon: 'Neon do sofá', tv: 'Atrás da TV', ir: 'Neon 220 V', tuya: 'Fita Wi-Fi', lit: 'Cabeceira', bureau: 'Escrivaninha', wall: 'Neon de parede', lamp: 'Abajur', coin: 'Canto', box: 'MinhaCasa', voisin: 'Vizinho', invites: 'Visitantes', cine: 'Noite de cinema' },
+  ru: { salon: 'Гостиная', chambre: 'Спальня', neon: 'Неон у дивана', tv: 'За телевизором', ir: 'Неон 220 В', tuya: 'Wi-Fi лента', lit: 'Изголовье', bureau: 'Стол', wall: 'Неон на стене', lamp: 'Ночник', coin: 'Угол', box: 'Дом', voisin: 'Сосед', invites: 'Гости', cine: 'Вечер кино' },
 };
 
 /**
@@ -33,11 +37,12 @@ const NAMES = {
  * `ledstrip://dev-seed?creation=1` ouvre « Créer mon ambiance » sur la création dessinée du néon mural.
  * `ledstrip://dev-seed?wifi=1` : une lumière Wi-Fi neuve qui attend le Wi-Fi de la maison, et des réseaux autour.
  * `ledstrip://dev-seed?widgets=1` : renomme les pièces dans la langue du moment, pour photographier les widgets posés.
- * `ledstrip://dev-seed?timers=1` ouvre la page Horaires avec trois horaires.
+ * `ledstrip://dev-seed?favs=1` : une ambiance de pièce retenue et mise en favori, sur l'accueil.
+ * `ledstrip://dev-seed?timers=1` ouvre la page Horaires avec trois horaires (deux au soleil, à Paris).
  * Noms dans la langue de l'appli (fr, en, es, de, it, nl, pt, ru), en anglais sinon.
  */
 export default function DevSeed() {
-  const { scan, wifi, creation, widgets, timers } = useLocalSearchParams<{ timers?: string; widgets?: string; scan?: string; wifi?: string; creation?: string }>();
+  const { scan, wifi, creation, widgets, timers, favs } = useLocalSearchParams<{ favs?: string; timers?: string; widgets?: string; scan?: string; wifi?: string; creation?: string }>();
   useEffect(() => {
     if (!__DEV__) {
       router.replace('/');
@@ -65,9 +70,20 @@ export default function DevSeed() {
       await saveDevice({ key: 'demo:pixels', name: n.wall, family: 'openbeken', transport: 'wifi', rawName: 'obkDEMO', address: '10.0.2.98', roomId: salon.id, meta: { pixels: '84', length: '84', creation: encodeCreation(drawing) }, state: { on: true, brightness: 100, effect: 'obk-amb:aurora' }, addedAt: now + 6 });
       await saveDevice({ key: 'demo:lamp', name: n.lamp, family: 'hue', transport: 'wifi', rawName: n.lamp, address: '10.0.2.97', roomId: chambre.id, meta: { user: 'demo', light: '1', product: 'Hue color lamp', color: '1', ct: '1' }, state: { on: true, brightness: 75, kelvin: 2700, rgb: kelvinToRgb(2700) }, addedAt: now + 7 });
       await saveDevice({ key: 'demo:tuya', name: n.tuya, family: 'tuya', transport: 'wifi', rawName: 'Appareil Tuya', address: '192.168.1.78', addedAt: now + 5 });
+      if (favs) {
+        // Une ambiance de pièce retenue et mise en favori : elle passe en tête des ambiances du salon.
+        const scene = captureScene(salon.id, n.cine, getDevices().filter((d) => d.roomId === salon.id), 'demo-cine');
+        await removeScene(scene.id);
+        await saveScene(scene);
+        if (!getFavorites().includes(sceneFav(scene.id))) await toggleFavorite(sceneFav(scene.id));
+        router.replace('/');
+        return;
+      }
       if (timers) {
-        await saveTimer({ id: 'demo-1', kind: 'room', target: salon.id, onAt: 19 * 60, offAt: 23 * 60, days: ALL_DAYS, scene: 'cosy', enabled: true });
-        await saveTimer({ id: 'demo-2', kind: 'room', target: chambre.id, onAt: 7 * 60, offAt: 8 * 60 + 30, days: 0b0011111, enabled: true });
+        // Salon au coucher du soleil −30 min jusqu'à 23 h, chambre au lever −30 min (Paris).
+        await setDemoPlace({ lat: 48.9, lon: 2.4 });
+        await saveTimer({ id: 'demo-1', kind: 'room', target: salon.id, onAt: 16 * 60 + 26, onSun: { kind: 'set', offset: -30 }, offAt: 23 * 60, days: ALL_DAYS, scene: 'cosy', enabled: true });
+        await saveTimer({ id: 'demo-2', kind: 'room', target: chambre.id, onAt: 8 * 60 + 12, onSun: { kind: 'rise', offset: -30 }, offAt: 9 * 60, days: 0b0011111, enabled: true });
         await saveTimer({ id: 'demo-3', kind: 'device', target: 'demo:pixels', onAt: 21 * 60, offAt: 30, days: 0b1100000, scene: 'party', enabled: true });
         router.replace('/');
         router.push('/timers');
@@ -114,7 +130,7 @@ export default function DevSeed() {
       }
       router.replace('/');
     })().catch((e: unknown) => console.warn('dev-seed', e));
-  }, [scan, wifi, creation, widgets, timers]);
+  }, [scan, wifi, creation, widgets, timers, favs]);
   return (
     <View style={[styles.screen, { alignItems: 'center', justifyContent: 'center' }]}>
       <Text style={styles.text}>Démo…</Text>

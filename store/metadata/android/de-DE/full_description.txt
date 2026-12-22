@@ -15,7 +15,7 @@ Die App sucht in deiner Umgebung: Tippe auf eine Lampe, um sie hinzuzufügen.
 Keine Einrichtungsseite im Browser, keine IP-Adresse zum Eintippen: Die App erkennt WLAN-Lampen, die noch auf dein Netzwerk warten (Tasmota, WLED, OpenBeken, ESPHome, Shelly, Magic Home…). Gib dein WLAN-Passwort ein oder scanne seinen QR-Code, sogar aus einem Screenshot, und die App erledigt den Rest.
 
 🎨 Farben, Weißtöne und Stimmungen
-Jede Farbe, Weiß von warm bis kalt, die Helligkeit per Wisch. Fertige Stimmungen (Weihnachten, Halloween, Polarlicht, Ozean…), oder erstelle eigene, indem du deinen Streifen LED für LED bemalst.
+Jede Farbe, Weiß von warm bis kalt, die Helligkeit per Wisch. Fertige Stimmungen (Weihnachten, Halloween, Polarlicht, Ozean…), oder speichere eigene und setz deine Favoriten nach oben. Kompatibler WLAN-Streifen: bemal ihn LED für LED.
 
 🏠 Räume und Widgets
 Schalte einen ganzen Raum mit einer Geste ein oder wähle seine Stimmung direkt vom Startbildschirm.

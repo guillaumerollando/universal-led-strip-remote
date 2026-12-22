@@ -15,7 +15,7 @@ L'appli cherche autour de toi : touche une lumière pour l'ajouter.
 Pas de page de réglage, pas d'adresse IP à taper : l'appli repère les lumières Wi-Fi qui attendent encore ton réseau (Tasmota, WLED, OpenBeken, ESPHome, Shelly, Magic Home…). Tape le mot de passe de ton Wi-Fi ou scanne son QR code, même depuis une capture d'écran, et l'appli fait le reste.
 
 🎨 Couleurs, blancs et ambiances
-Toutes les couleurs, du blanc chaud au blanc froid, la luminosité d'un glissement de doigt. Des ambiances prêtes à l'emploi (Noël, Halloween, Aurore, Océan…), ou crée les tiennes en peignant ton ruban LED par LED.
+Toutes les couleurs, du blanc chaud au blanc froid, la luminosité d'un glissement de doigt. Des ambiances prêtes à l'emploi (Noël, Halloween, Aurore, Océan…), ou enregistre les tiennes et mets tes favorites en haut. Ruban Wi-Fi compatible : peins-le LED par LED.
 
 🏠 Pièces et widgets
 Allume une pièce entière d'un geste, ou mets-la en ambiance depuis l'écran d'accueil.

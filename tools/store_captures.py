@@ -25,14 +25,20 @@ SHOTS = [
     ("01-accueil", (255, 0, 160), {"fr-FR": "Tous tes rubans LED,|une seule appli", "en-US": "Every LED strip,|one app", "ru-RU": "Все LED-ленты|в одном приложении", "es-ES": "Todas tus tiras LED,|una sola app", "de-DE": "Alle LED-Streifen,|eine App", "it-IT": "Tutte le strisce LED,|una sola app", "nl-NL": "Al je ledstrips,|één app", "pt-BR": "Todas as fitas LED|em um só app"}),
     # Google Play accepte 8 images au plus : « Ton Wi-Fi en un scan » (07-wifi-config) a laissé sa place aux widgets.
     # Les widgets, vraiment posés sur l'écran d'accueil d'Android (demande de Guillaume, 2026-12-21 : c'est ce qui nous distingue).
-    ("08-widgets", (255, 181, 71), {"fr-FR": "Tes lumières|sur l'écran d'accueil", "en-US": "Your lights, right on|your home screen", "ru-RU": "Твой свет прямо|на главном экране", "es-ES": "Tus luces en la|pantalla de inicio", "de-DE": "Deine Lichter auf|dem Startbildschirm", "it-IT": "Le tue luci sulla|schermata Home", "nl-NL": "Je lampen op|je startscherm", "pt-BR": "Suas luzes na|tela inicial"}),
+    ("08-widgets", (255, 181, 71), {"fr-FR": "Tes lumières en widgets|sur l'écran d'accueil", "en-US": "Your lights as widgets|on your home screen", "ru-RU": "Твой свет в виджетах|на главном экране", "es-ES": "Tus luces en widgets|en la pantalla de inicio", "de-DE": "Deine Lichter als Widgets|auf dem Startbildschirm", "it-IT": "Le tue luci in widget|sulla schermata Home", "nl-NL": "Je lampen als widgets|op je startscherm", "pt-BR": "Suas luzes em widgets|na tela inicial"}),
     # Les horaires (demande de Guillaume, 2026-12-21 ; très demandés chez les concurrents) ont pris la place des blancs (04-blancs).
     ("09-horaires", (255, 120, 60), {"fr-FR": "Elles s'allument|toutes seules, à l'heure", "en-US": "They turn on|by themselves, on time", "ru-RU": "Свет включается сам|в нужное время", "es-ES": "Se encienden solas|a la hora que elijas", "de-DE": "Gehen von selbst an,|pünktlich", "it-IT": "Si accendono da sole|all'ora che vuoi", "nl-NL": "Gaan vanzelf aan,|precies op tijd", "pt-BR": "Acendem sozinhas|na hora certa"}),
     ("06-wifi-attente", (0, 190, 255), {"fr-FR": "Lumière Wi-Fi neuve ?|Elle la trouve", "en-US": "New Wi-Fi light?|It finds it", "ru-RU": "Новая Wi-Fi лампа?|Приложение найдёт её", "es-ES": "¿Luz Wi-Fi nueva?|La app la encuentra", "de-DE": "Neues WLAN-Licht?|Die App findet es", "it-IT": "Nuova luce Wi-Fi?|L'app la trova", "nl-NL": "Nieuwe wifi-lamp?|De app vindt hem", "pt-BR": "Luz Wi-Fi nova?|O app encontra"}),
     ("05-recherche", (0, 190, 255), {"fr-FR": "Elle trouve tes lumières|toute seule", "en-US": "Finds your lights|on its own", "ru-RU": "Сама находит|твои лампы", "es-ES": "Encuentra tus luces|por sí sola", "de-DE": "Findet deine Lichter|ganz von selbst", "it-IT": "Trova le tue luci|da sola", "nl-NL": "Vindt je lampen|helemaal zelf", "pt-BR": "Encontra suas luzes|sozinho"}),
-    ("02-ambiances", (140, 60, 255), {"fr-FR": "Des ambiances|qui s'animent", "en-US": "Moods that|come alive", "ru-RU": "Атмосферы,|которые оживают", "es-ES": "Ambientes|que cobran vida", "de-DE": "Stimmungen,|die lebendig werden", "it-IT": "Atmosfere|che prendono vita", "nl-NL": "Sferen|die tot leven komen", "pt-BR": "Ambientes|que ganham vida"}),
+    # Enregistrer ses ambiances et ses favoris marche pour toutes les lumières (Guillaume, 2026-12-22) : remplace
+    # « Des ambiances qui s'animent », qui montrait les ambiances des seuls rubans Wi-Fi à LED pilotables.
+    ("10-favoris", (140, 60, 255), {"fr-FR": "Enregistre tes ambiances,|tes favoris en haut", "en-US": "Save your moods,|favorites on top", "ru-RU": "Сохраняй атмосферы,|избранное сверху", "es-ES": "Guarda tus ambientes,|favoritos arriba", "de-DE": "Speichere Stimmungen,|Favoriten oben", "it-IT": "Salva le atmosfere,|preferite in alto", "nl-NL": "Bewaar je sferen,|favorieten bovenaan", "pt-BR": "Salve seus ambientes,|favoritos no topo"}),
     ("03-creer", (255, 120, 0), {"fr-FR": "Peins ton ruban|LED par LED", "en-US": "Paint your strip|LED by LED", "ru-RU": "Рисуй ленту|по одному светодиоду", "es-ES": "Pinta tu tira|LED a LED", "de-DE": "Mal deinen Streifen|LED für LED", "it-IT": "Dipingi la striscia|LED per LED", "nl-NL": "Schilder je strip|led voor led", "pt-BR": "Pinte sua fita|LED por LED"}),
 ]
+
+
+# Petite précision sous l'accroche : peindre LED par LED ne marche qu'avec les rubans Wi-Fi à LED pilotables.
+NOTE = {"03-creer": {"fr-FR": "Rubans Wi-Fi compatibles", "en-US": "Compatible Wi-Fi strips", "ru-RU": "Совместимые Wi-Fi ленты", "es-ES": "Tiras Wi-Fi compatibles", "de-DE": "Kompatible WLAN-Streifen", "it-IT": "Strisce Wi-Fi compatibili", "nl-NL": "Compatibele wifi-strips", "pt-BR": "Fitas Wi-Fi compatíveis"}}
 
 
 def rainbow(width: int) -> Image.Image:
@@ -47,15 +53,16 @@ def rainbow(width: int) -> Image.Image:
     return line.resize((width, 6))
 
 
-# Widgets sur les captures de l'écran d'accueil (1080 × 2400) : pièce, deux ambiances ; la 2e capture a l'autre pièce.
-ROOM_BOX, MOOD_BOXES = (67, 231, 1013, 819), [(67, 861, 519, 1133), (561, 861, 1013, 1133)]
+# Widgets sur la capture de l'écran d'accueil (1080 × 1920) : le salon réduit à une rangée (nom + bouton), la chambre
+# en grand avec ses ambiances (demande de Guillaume, 2026-12-22 : montrer qu'on les redimensionne).
+SMALL_BOX, ROOM_BOX = (67, 102, 766, 318), (67, 617, 1013, 1088)
 
 
 def widgets_shot(raw: Path) -> Image.Image:
     """Les vrais widgets, détourés du fond d'écran et des icônes des autres applis (marques d'autrui), rangés ensemble."""
-    one, two = Image.open(raw).convert("RGB"), Image.open(raw.with_name(raw.stem + "-2.png")).convert("RGB")
-    out = Image.new("RGBA", (946, 1534), (0, 0, 0, 0))
-    for src, box, at in ((one, ROOM_BOX, (0, 0)), (one, MOOD_BOXES[0], (0, 630)), (one, MOOD_BOXES[1], (494, 630)), (two, ROOM_BOX, (0, 944))):
+    src = Image.open(raw).convert("RGB")
+    out = Image.new("RGBA", (946, 216 + 70 + 471), (0, 0, 0, 0))
+    for box, at in ((SMALL_BOX, (0, 0)), (ROOM_BOX, (0, 286))):
         piece = src.crop(box)
         mask = Image.new("L", piece.size, 0)
         ImageDraw.Draw(mask).rounded_rectangle((1, 1, piece.width - 2, piece.height - 2), radius=66, fill=255)
@@ -63,7 +70,7 @@ def widgets_shot(raw: Path) -> Image.Image:
     return out
 
 
-def compose(raw: Path, glow: tuple, headline: str) -> Image.Image:
+def compose(raw: Path, glow: tuple, headline: str, note: str | None = None) -> Image.Image:
     img = Image.new("RGB", (W, H), NIGHT)
 
     # Lueur colorée derrière la capture
@@ -88,22 +95,29 @@ def compose(raw: Path, glow: tuple, headline: str) -> Image.Image:
     img = ImageChops.add(img, glow_layer.filter(ImageFilter.GaussianBlur(18)).point(lambda v: round(v * 0.8)))
     img.paste(strip, ((W - 360) // 2, 359))
     draw = ImageDraw.Draw(img)
+    top = 430
+    if note:
+        font = ImageFont.truetype(FONT, 38)
+        draw.text(((W - draw.textlength(note, font=font)) / 2, 392), note, font=font, fill=(170, 175, 190))
+        top = 470
 
     if raw.stem == "08-widgets":
         shot = widgets_shot(raw)
-        shot = shot.resize((round(shot.width * 0.92), round(shot.height * 0.92)), Image.LANCZOS)
-        img.paste(shot, ((W - shot.width) // 2, 440), shot)
+        img.paste(shot, ((W - shot.width) // 2, 560), shot)
         return img
 
     # Capture réduite, coins arrondis, fin liseré
     shot = Image.open(raw).convert("RGB")
+    if raw.stem == "10-favoris":
+        # Gros plan sur la pièce et ses ambiances, l'ambiance retenue ★ en tête (l'accueil entier est déjà la 2e image).
+        shot = shot.crop((0, 330, 1080, 1610))
     # Écran de téléphone très haut (captures du vrai téléphone, 20:9) : réduit pour tenir en entier sous l'accroche.
-    sw = min(820, round((H - 470) * shot.width / shot.height))
+    sw = min(946 if raw.stem == "10-favoris" else 820, round((H - top - 40) * shot.width / shot.height))
     sh = round(shot.height * sw / shot.width)
     shot = shot.resize((sw, sh), Image.LANCZOS)
     mask = Image.new("L", (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw - 1, sh - 1), radius=56, fill=255)
-    x, y = (W - sw) // 2, 430
+    x, y = (W - sw) // 2, top
     shadow = Image.new("L", (W, H), 0)
     ImageDraw.Draw(shadow).rounded_rectangle((x, y + 20, x + sw, y + sh + 20), radius=56, fill=200)
     img.paste(Image.new("RGB", (W, H), (0, 0, 0)), (0, 0), shadow.filter(ImageFilter.GaussianBlur(30)))
@@ -239,7 +253,7 @@ def main() -> None:
             if not raw.exists():
                 raw = SRC / "en-US" / f"{name}.png"
             if raw.exists():
-                compose(raw, glow, lines[lang]).save(OUT / lang / f"0{n}.png", optimize=True)
+                compose(raw, glow, lines[lang], NOTE.get(name, {}).get(lang)).save(OUT / lang / f"0{n}.png", optimize=True)
         banner(lang).save(ROOT / "store" / f"feature-graphic-{lang}.png", optimize=True)
     print(f"Captures écrites dans {OUT.relative_to(ROOT)}/ et bannières dans store/")
 

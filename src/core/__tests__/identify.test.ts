@@ -23,6 +23,14 @@ describe('identification Bluetooth', () => {
     expect(identifyBle({ id: 'x', name })?.family).toBe(family);
   });
 
+  it('reconnaît les Raingel / VC-BLELIGHT au service AF30, au fabricant 0x5958 ou au nom', () => {
+    const af30 = '0000af30-0000-1000-8000-00805f9b34fb';
+    expect(identifyBle({ id: 'x', name: 'Light_A1B2', serviceUUIDs: [af30] })).toMatchObject({ family: 'raingel', rawName: 'Light_A1B2' });
+    expect(identifyBle({ id: 'x', name: null, manufacturer: [0x58, 0x59, 0x10, 0x02] })).toMatchObject({ family: 'raingel', rawName: 'Raingel' });
+    expect(identifyBle({ id: 'x', name: 'VC-BLELIGHT' })).toMatchObject({ family: 'raingel' });
+    expect(identifyBle({ id: 'x', name: 'TONOR', serviceUUIDs: ['AF30'] })).toMatchObject({ family: 'raingel' });
+  });
+
   it('reconnaît sans nom les LEDDMX (service FFB0) et les Zengge récents (fabricant 0x5Axx)', () => {
     const ffb0 = '0000ffb0-0000-1000-8000-00805f9b34fb';
     expect(identifyBle({ id: 'x', name: null, serviceUUIDs: [ffb0] })).toMatchObject({ family: 'elk-bledom', model: 'xrocker', confidence: 'probable' });

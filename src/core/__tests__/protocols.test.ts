@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { goveeBleBrightness, goveeBleColor, goveeBleModel, goveeBlePower, MOHUAN_EFFECTS, mohuanColor, mohuanEffect, mohuanPower, hueBleColor, rgbToXy, sp110eColor, sp110ePower, trionesColor, trionesEffect, trionesPower, zenggeHsv, zenggeWrap } from '../protocols/ble';
+import { raingelBrightness, raingelColor, raingelPower, goveeBleBrightness, goveeBleColor, goveeBleModel, goveeBlePower, MOHUAN_EFFECTS, mohuanColor, mohuanEffect, mohuanPower, hueBleColor, rgbToXy, sp110eColor, sp110ePower, trionesColor, trionesEffect, trionesPower, zenggeHsv, zenggeWrap } from '../protocols/ble';
 import { MH_QUERY, mhColor, mhEffect, mhPower, parseMhState } from '../protocols/magicHome';
 import { LIFX_TYPE, lifxColor, lifxFrame, lifxLabel, lifxPower, parseLifx, parseYeelight, yeelightColor, yeelightOk, yeelightPower } from '../protocols/udp';
 import {
@@ -166,5 +166,15 @@ describe('Bluetooth : MohuanLED et Govee (trames des projets communautaires)', (
     expect(hex(goveeBleColor('H613B', { r: 255, g: 0, b: 0 })).endsWith(' c4')).toBe(true);
     expect(hex(goveeBleColor('H6199', { r: 255, g: 0, b: 0 })).endsWith(' 5d')).toBe(true);
     expect(goveeBleColor('H6199', { r: 1, g: 2, b: 3 })).toHaveLength(20);
+  });
+});
+
+describe('Raingel / VC-BLELIGHT', () => {
+  it('trames de vclights et raingel-led-hass', () => {
+    expect(hex(raingelPower(true))).toBe('01 01');
+    expect(hex(raingelPower(false))).toBe('01 00');
+    expect(hex(raingelColor(RED))).toBe('03 ff 00 00 00 00 00');
+    expect(hex(raingelBrightness(100))).toBe('02 64');
+    expect(hex(raingelBrightness(50))).toBe('02 32');
   });
 });

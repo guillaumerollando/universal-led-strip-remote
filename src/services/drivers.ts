@@ -34,6 +34,10 @@ import {
   banlanxVersion,
   type BanlanxVersion,
   KEEPSMILE,
+  RAINGEL,
+  raingelBrightness,
+  raingelColor,
+  raingelPower,
   keepsmileColor,
   keepsmilePower,
   NUS,
@@ -343,6 +347,12 @@ const keepsmile: Driver = {
   power: (t, on) => sendBle(t.address, KEEPSMILE, keepsmilePower(on)),
   color: (t, rgb) => sendBle(t.address, KEEPSMILE, keepsmileColor(rgb, t.state?.brightness ?? 100)),
   brightness: (t, p) => sendBle(t.address, KEEPSMILE, keepsmileColor(t.state?.rgb ?? WHITE, p)),
+};
+
+const raingel: Driver = {
+  power: (t, on) => sendBle(t.address, RAINGEL, raingelPower(on)),
+  color: (t, rgb) => sendBle(t.address, RAINGEL, raingelColor(rgb), raingelBrightness(t.state?.brightness ?? 100)),
+  brightness: (t, p) => sendBle(t.address, RAINGEL, raingelBrightness(p)),
 };
 
 const nusProfile = (t: DriverTarget): BleProfile => (nusKind(t.rawName) === 'moonside' ? NUS_ACK : NUS);
@@ -725,6 +735,7 @@ const DRIVERS: Partial<Record<FamilyId, Driver>> = {
   sp107e,
   banlanx,
   keepsmile,
+  raingel,
   'nus-led': nusLed,
   'magichome-wifi': magicHome,
   'govee-lan': goveeLan,

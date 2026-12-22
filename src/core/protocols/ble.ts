@@ -197,6 +197,16 @@ export const KEEPSMILE: BleProfile = { service: uuid16('afd0'), write: uuid16('a
 export const keepsmilePower = (on: boolean): number[] => [0x5b, on ? 0xf0 : 0x0f, 0x00, 0xb5];
 export const keepsmileColor = ({ r, g, b }: Rgb, percent: number): number[] => [0x5a, 0x00, 0x01, r, g, b, 0x00, clamp((percent / 100) * 254, 0, 254), 0x00, 0xa5];
 
+// ── Raingel / DoHome VC-BLELIGHT ──────────────────────────────────────────────────────
+// Sources : agustinprod/vclights (protocole tiré de l'appli Raingel, MIT), Seventh-Void/raingel-led-hass (MIT),
+// Francesco149/lucente. Annonce AF30, service AE30, écriture AE01 sans accusé, ni poignée de main ni somme de contrôle.
+// Luminosité 0-100 (les deux pilotes testés ; vclights dit 0-255). À confirmer sur un vrai ruban.
+
+export const RAINGEL: BleProfile = { service: uuid16('ae30'), write: uuid16('ae01'), gapMs: 50 };
+export const raingelPower = (on: boolean): number[] => [0x01, on ? 0x01 : 0x00];
+export const raingelColor = ({ r, g, b }: Rgb): number[] => [0x03, r, g, b, 0x00, 0x00, 0x00];
+export const raingelBrightness = (percent: number): number[] => [0x02, clamp(percent, 0, 100)];
+
 // ── Contrôleurs sur « Nordic UART » (6e400001…) ───────────────────────────────────────
 // HiLighting L7161 / L7183 (8none1/hilighting_homeassistant), DMRRBA (elkbledom, models.json), Moonside
 // (laurenzse/Moonside-Lamp-BLE-Control, commandes en texte, écriture avec accusé).

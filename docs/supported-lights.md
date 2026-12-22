@@ -19,6 +19,7 @@ the issues.
 | SP107E (pixel strips) | `SP107E` | LED Chord | to confirm |
 | BanlanX SP6xxE | `SP611E`, `SP613E`, `SP614E`, `SP617E`, `SP620E`, `SP621E`, `SP623E`, `SP624E`, or manufacturer data `0x5053` | BanlanX | to confirm |
 | Keepsmile (new chip) | `KS03~…` | Keepsmile | to confirm |
+| Raingel (DoHome VC-BLELIGHT) | `VC-BLELIGHT`, `Light_…` (any name: matched on advertised service `AF30` or manufacturer `0x5958`) | Raingel | to confirm |
 | HiLighting, DMRRBA, Moonside | `L7161`, `L7183`, `DMRRBA…`, `MOONSIDE…` | HiLighting, Moonside | to confirm |
 | Philips Hue Bluetooth | service `FE0F` | Philips Hue | to confirm (make the lamp discoverable in the Hue app first) |
 | Govee | `ihoment_…`, `Govee_…`, `GBK_…`, `Minger_…`, or service `…2b11` | Govee Home | to confirm; also driven over Wi-Fi when “LAN control” is on |

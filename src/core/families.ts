@@ -19,6 +19,7 @@ export type FamilyId =
   | 'sp107e'
   | 'banlanx'
   | 'keepsmile'
+  | 'raingel'
   | 'nus-led'
   | 'magichome-wifi'
   | 'govee-lan'
@@ -169,6 +170,14 @@ export const FAMILIES: Record<FamilyId, Family> = {
     apps: [{ name: 'Keepsmile', playQuery: 'Keepsmile' }],
     capabilities: FULL,
     note: 'Nouvelle puce Keepsmile / Tenmiro (service AFD0, protocole de themooer1/cheshire). Les KS03- anciens sont des ELK.',
+  },
+  raingel: {
+    id: 'raingel',
+    label: 'Raingel (VC-BLELIGHT)',
+    transport: 'ble',
+    apps: [{ name: 'Raingel', playQuery: 'Raingel' }],
+    capabilities: FULL,
+    note: 'Lampes et rubans DoHome (noms VC-BLELIGHT, Light_xxxx…), reconnus au service AF30 ou au fabricant 0x5958 (agustinprod/vclights, MIT).',
   },
   'nus-led': {
     id: 'nus-led',

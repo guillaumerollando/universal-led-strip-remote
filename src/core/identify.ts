@@ -41,6 +41,9 @@ export interface BleAdvert {
 const GOVEE_ADVERT = '00010203-0405-0607-0809-0a0b0c0d2b11';
 /** LEDDMX (barres et rubans « LED LAMP ») : service FFB0 annoncé (gastonmorixe/LEDDMX-BLE). */
 const LEDDMX_ADVERT = /^(0000)?ffb0(-0000-1000-8000-00805f9b34fb)?$/i;
+/** Raingel / DoHome VC-BLELIGHT : service AF30 annoncé, fabricant 0x5958 (agustinprod/vclights, Francesco149/lucente). */
+const RAINGEL_ADVERT = /^(0000)?af30(-0000-1000-8000-00805f9b34fb)?$/i;
+const RAINGEL_ID = 0x5958;
 /** BanlanX : identifiant de fabricant 0x5053 (« SP »), ou 5053 en décimal sur certains SP611E (monty68/uniled). */
 const BANLANX_IDS = new Set([0x5053, 5053]);
 /** BanlanX : 1ᵉʳ octet des données de fabricant → version de protocole (uniled, banlanx2.py / banlanx3.py). */
@@ -52,6 +55,10 @@ function identifyByData(adv: BleAdvert, name: string | undefined): DetectedDevic
   const base = { key: `ble:${adv.id}`, confidence: 'sure' as const, transport: 'ble' as const, address: adv.id, rssi: adv.rssi ?? undefined };
   if (adv.serviceUUIDs?.some((u) => u.toLowerCase() === GOVEE_ADVERT)) return { ...base, family: 'govee', rawName: name || 'Govee' };
   const m = adv.manufacturer;
+  // Le nom de ces lampes varie (VC-BLELIGHT, Light_xxxx, TONOR…) : seuls le service et le fabricant comptent.
+  if (adv.serviceUUIDs?.some((u) => RAINGEL_ADVERT.test(u)) || (m && m.length >= 2 && (m[0] | (m[1] << 8)) === RAINGEL_ID)) {
+    return { ...base, family: 'raingel', rawName: name || 'Raingel' };
+  }
   if (m && m.length >= 3 && BANLANX_IDS.has(m[0] | (m[1] << 8))) {
     const v = BANLANX_V2.has(m[2]) ? 'v2' : BANLANX_V3.has(m[2]) ? 'v3' : undefined;
     if (v) return { ...base, family: 'banlanx', rawName: name || 'BanlanX', model: v };
@@ -92,6 +99,7 @@ const NAME_RULES: NameRule[] = [
   { family: 'mohuan', pattern: /^BJ_LED/i, confidence: 'sure' },
   { family: 'govee', pattern: /^(ihoment_|Govee_|GBK_|Minger_)/i, confidence: 'sure' },
   { family: 'keepsmile', pattern: /^(KS03~)/i, confidence: 'sure' },
+  { family: 'raingel', pattern: /^VC-BLELIGHT/i, confidence: 'sure' },
   { family: 'nus-led', pattern: /^(L7161|L7183|DMRRBA|MOONSIDE)/i, confidence: 'sure' },
 ];
 

@@ -1,10 +1,10 @@
 /**
- * Quand proposer la fenêtre officielle d'avis du Play Store (standard du studio, « Noter l'appli ») : seulement après de
- * vrais bons moments, rarement, jamais au milieu de quelque chose (l'appli la demande en revenant à l'accueil).
- * Bon moment ici : l'appli installée depuis 3 jours, utilisée pour piloter une lumière 3 jours différents.
+ * Quand proposer la fenêtre officielle d'avis du Play Store (standard du studio, « Noter l'appli » § 4) : une lumière a
+ * répondu sur 2 jours différents ; la fenêtre vient juste après une lumière qui répond, au calme (`services/review`).
+ * Rarement : 3 fois au plus, espacées de 2 mois (Google en limite encore le nombre et ne la remontre pas à qui a noté).
  */
 export interface ReviewState {
-  /** Premier lancement (ms). */
+  /** Premier lancement (ms) ; gardé pour les sauvegardes existantes, plus utilisé. */
   since: number;
   /** Jours (AAAA-MM-JJ) où une lumière a vraiment été pilotée. */
   days: string[];
@@ -13,10 +13,9 @@ export interface ReviewState {
 }
 
 const DAY = 86_400_000;
-const MIN_INSTALLED = 3 * DAY;
-const MIN_DAYS = 3;
+const MIN_DAYS = 2;
 const MAX_ASKS = 3;
-const SPACING = 120 * DAY;
+const SPACING = 60 * DAY;
 
 export const newReviewState = (now: number): ReviewState => ({ since: now, days: [], asked: [] });
 
@@ -31,7 +30,7 @@ export function noteUse(state: ReviewState, now: number): ReviewState {
 /** Est-ce le moment de demander un avis ? */
 export function shouldAskReview(state: ReviewState, now: number): boolean {
   const last = state.asked.at(-1) ?? 0;
-  return now - state.since >= MIN_INSTALLED && state.days.length >= MIN_DAYS && state.asked.length < MAX_ASKS && now - last >= SPACING;
+  return state.days.length >= MIN_DAYS && state.asked.length < MAX_ASKS && now - last >= SPACING;
 }
 
 export const noteAsked = (state: ReviewState, now: number): ReviewState => ({ ...state, asked: [...state.asked, now] });

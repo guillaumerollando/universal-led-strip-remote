@@ -462,4 +462,8 @@ export const EL: Record<string, string> = {
   "{n} min": "{n} λεπτά",
   "{n} h": "{n} ώ.",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth ή Wi-Fi: πρόσθεσε την πρώτη σου ταινία ή λάμπα.",
+  'Allumer le Bluetooth': 'Ενεργοποίηση Bluetooth',
+  'Le Bluetooth est éteint': 'Το Bluetooth είναι απενεργοποιημένο',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Οι ταινίες Bluetooth δεν φαίνονται όσο είναι απενεργοποιημένο. Ενεργοποιήστε το και δοκιμάστε ξανά.',
+  'Signaler quand même': 'Αναφορά ούτως ή άλλως',
 };

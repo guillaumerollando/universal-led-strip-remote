@@ -455,4 +455,8 @@ export const SV: Record<string, string> = {
   "{n} min": "{n} min",
   "{n} h": "{n} tim",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth eller wifi: lägg till din första slinga eller lampa.",
+  'Allumer le Bluetooth': 'Slå på Bluetooth',
+  'Le Bluetooth est éteint': 'Bluetooth är avstängt',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Bluetooth-slingor syns inte så länge det är avstängt. Slå på det och försök igen.',
+  'Signaler quand même': 'Rapportera ändå',
 };

@@ -461,4 +461,8 @@ export const AR: Record<string, string> = {
   "{n} min": "{n} د",
   "{n} h": "{n} س",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "بلوتوث أو Wi-Fi: أضف أول شريط أو مصباح لك.",
+  'Allumer le Bluetooth': 'تشغيل البلوتوث',
+  'Le Bluetooth est éteint': 'البلوتوث متوقف',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'تبقى شرائط البلوتوث غير مرئية ما دام متوقفًا. شغّله ثم حاول مجددًا.',
+  'Signaler quand même': 'الإبلاغ على أي حال',
 };

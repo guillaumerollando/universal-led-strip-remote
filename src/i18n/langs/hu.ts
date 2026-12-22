@@ -454,4 +454,8 @@ export const HU: Record<string, string> = {
   "{n} min": "{n} perc",
   "{n} h": "{n} óra",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth vagy Wi-Fi: add hozzá az első szalagodat vagy izzódat.",
+  'Allumer le Bluetooth': 'Bluetooth bekapcsolása',
+  'Le Bluetooth est éteint': 'A Bluetooth ki van kapcsolva',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Amíg ki van kapcsolva, a Bluetooth-szalagok nem látszanak. Kapcsold be, majd próbáld újra.',
+  'Signaler quand même': 'Bejelentés mindenképp',
 };

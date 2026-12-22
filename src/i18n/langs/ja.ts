@@ -454,4 +454,8 @@ export const JA: Record<string, string> = {
   "{n} min": "{n} 分",
   "{n} h": "{n} 時間",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth または Wi-Fi：最初のテープライトや電球を追加しましょう。",
+  'Allumer le Bluetooth': 'Bluetoothをオンにする',
+  'Le Bluetooth est éteint': 'Bluetoothがオフです',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'オフの間はBluetoothのテープライトが見つかりません。オンにしてからもう一度お試しください。',
+  'Signaler quand même': 'このまま報告する',
 };

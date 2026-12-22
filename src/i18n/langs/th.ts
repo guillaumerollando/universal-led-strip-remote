@@ -454,4 +454,8 @@ export const TH: Record<string, string> = {
   "{n} min": "{n} นาที",
   "{n} h": "{n} ชม.",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth หรือ Wi-Fi: เพิ่มไฟเส้นหรือหลอดไฟดวงแรกของคุณ",
+  'Allumer le Bluetooth': 'เปิดบลูทูธ',
+  'Le Bluetooth est éteint': 'บลูทูธปิดอยู่',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'จะมองไม่เห็นไฟเส้นบลูทูธตราบใดที่บลูทูธปิดอยู่ เปิดแล้วลองอีกครั้ง',
+  'Signaler quand même': 'รายงานต่อไป',
 };

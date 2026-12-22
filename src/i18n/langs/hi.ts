@@ -454,4 +454,8 @@ export const HI: Record<string, string> = {
   "{n} min": "{n} मिनट",
   "{n} h": "{n} घंटे",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth या Wi-Fi: अपनी पहली स्ट्रिप या बल्ब जोड़ें।",
+  'Allumer le Bluetooth': 'ब्लूटूथ चालू करें',
+  'Le Bluetooth est éteint': 'ब्लूटूथ बंद है',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'ब्लूटूथ बंद रहने तक ब्लूटूथ स्ट्रिप दिखाई नहीं देतीं। इसे चालू करें, फिर दोबारा कोशिश करें।',
+  'Signaler quand même': 'फिर भी रिपोर्ट करें',
 };

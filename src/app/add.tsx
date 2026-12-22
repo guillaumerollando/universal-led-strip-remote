@@ -5,7 +5,7 @@ import { Linking, Platform, Pressable, Text, View } from 'react-native';
 import type { DetectedDevice } from '../core/identify';
 import { productName, ownName, stripKind } from '../core/describe';
 import { FAMILIES } from '../core/families';
-import { hasBlePermissions, lastBleScan } from '../services/ble';
+import { askBluetoothOn, hasBlePermissions, lastBleScan } from '../services/ble';
 import { canPower } from '../services/control';
 import { hasIrEmitter } from '../services/ir';
 import { reportNotFound } from '../services/report';
@@ -24,7 +24,7 @@ import { t } from '../i18n';
  */
 export default function AddScreen() {
   const saved = useSavedDevices();
-  const { scanning, found, waiting, warnings, wifiAsk, demo, start } = useScan();
+  const { scanning, found, waiting, warnings, wifiAsk, demo, bleOff, start } = useScan();
   // Première recherche : une phrase dit pourquoi Android va demander une autorisation, avant sa fenêtre.
   const [intro, setIntro] = useState(false);
 
@@ -75,12 +75,15 @@ export default function AddScreen() {
         <Text style={[styles.title, { textAlign: 'center' }]}>{scanning ? t('Recherche en cours…') : found.length || waiting.length ? t('Touche une lumière pour l’ajouter') : t('Rien trouvé pour l’instant.')}</Text>
         {!nothing && <Muted>{t('Allume tes lumières et approche-toi.')}</Muted>}
       </View>
-      {nothing && <NothingFound onRetry={start} />}
       {warnings.map((w) => (
         <Text key={w} style={[styles.muted, { color: colors.warn }]}>
           {w}
         </Text>
       ))}
+      {bleOff && Platform.OS === 'android' && (
+        <Button label={t('Allumer le Bluetooth')} onPress={() => void askBluetoothOn().then((on) => on && start())} />
+      )}
+      {nothing && <NothingFound onRetry={start} />}
 
       {waiting.map((w) => (
         <WaitingRow key={w.ssid} light={w} />

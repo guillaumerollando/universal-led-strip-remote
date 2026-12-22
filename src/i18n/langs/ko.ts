@@ -454,4 +454,8 @@ export const KO: Record<string, string> = {
   "{n} min": "{n}분",
   "{n} h": "{n}시간",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth 또는 Wi-Fi: 첫 번째 스트립이나 전구를 추가하세요.",
+  'Allumer le Bluetooth': '블루투스 켜기',
+  'Le Bluetooth est éteint': '블루투스가 꺼져 있어요',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': '블루투스가 꺼져 있으면 블루투스 스트립이 보이지 않아요. 켠 다음 다시 시도하세요.',
+  'Signaler quand même': '그래도 신고하기',
 };

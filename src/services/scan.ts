@@ -33,6 +33,8 @@ interface ScanState {
    * inquiète, étude des désinstallations 2026-12-06), on propose de les chercher.
    */
   wifiAsk?: boolean;
+  /** Le Bluetooth du téléphone est éteint : l'écran propose de l'allumer. */
+  bleOff?: boolean;
   /** Résultats de démonstration affichés (développement) : la recherche automatique ne les efface pas. */
   demo?: boolean;
 }
@@ -74,7 +76,7 @@ export async function startScan(): Promise<void> {
   if (state.scanning) return;
   const now = Date.now();
   const recent = [...recentWifi.values()].filter((r) => now - r.at < RECENT_MS).map((r) => r.device);
-  set({ scanning: true, found: recent, waiting: [], warnings: [], wifiAsk: false, demo: false });
+  set({ scanning: true, found: recent, waiting: [], warnings: [], wifiAsk: false, demo: false, bleOff: false });
   const add = (d: DetectedDevice): void => {
     if (d.transport === 'wifi') recentWifi.set(d.key, { device: d, at: Date.now() });
     set({ found: [...state.found.filter((f) => f.key !== d.key), d] });
@@ -98,7 +100,10 @@ export async function startScan(): Promise<void> {
   const warn = (w: string): void => set({ warnings: state.warnings.includes(w) ? state.warnings : [...state.warnings, w] });
 
   if (!(await ensureBlePermissions())) warn(t('Bluetooth non autorisé : seuls les appareils Wi-Fi seront cherchés.'));
-  else if (!(await isBluetoothOn())) warn(t('Le Bluetooth est éteint : allume-le pour trouver les rubans Bluetooth.'));
+  else if (!(await isBluetoothOn())) {
+    warn(t('Le Bluetooth est éteint : allume-le pour trouver les rubans Bluetooth.'));
+    set({ bleOff: true });
+  }
   else scanBle(add, SCAN_MS, (m) => warn(`Bluetooth : ${m}`));
 
   void findWaitingLights(warn);

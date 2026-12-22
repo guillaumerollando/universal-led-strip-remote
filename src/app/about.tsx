@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Image, Linking, Platform, Pressable, Share, Text, View } from 'react-native';
 
 import native from '../../modules/led-strip-native/src';
-import { reportProblem, SUPPORT_MAIL } from '../services/report';
+import { beforeReport, reportProblem, SUPPORT_MAIL } from '../services/report';
 import { Muted, Screen, SectionTitle, styles } from '../ui/kit';
 import { SignatureStrip } from '../ui/light';
 import { colors, radius, space } from '../ui/theme';
@@ -52,7 +52,7 @@ export default function AboutScreen() {
     IOS
       ? void Linking.openURL(`itms-apps://apps.apple.com/app/id${APP_STORE_ID}?action=write-review`)
       : void Linking.openURL(LINKS.storeApp).catch(() => Linking.openURL(LINKS.store));
-  const report = (): void => void reportProblem(t('À propos')).then((ok) => setNoMail(!ok));
+  const report = (): void => void beforeReport(() => void reportProblem(t('À propos')).then((ok) => setNoMail(!ok)));
 
   return (
     <Screen>

@@ -454,4 +454,8 @@ export const VI: Record<string, string> = {
   "{n} min": "{n} phút",
   "{n} h": "{n} giờ",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth hoặc Wi-Fi: thêm dây đèn hoặc bóng đèn đầu tiên của bạn.",
+  'Allumer le Bluetooth': 'Bật Bluetooth',
+  'Le Bluetooth est éteint': 'Bluetooth đang tắt',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Dải đèn Bluetooth không hiện khi Bluetooth tắt. Hãy bật lên rồi thử lại.',
+  'Signaler quand même': 'Vẫn báo cáo',
 };

@@ -455,4 +455,8 @@ export const NL: Record<string, string> = {
   "{n} min": "{n} min",
   "{n} h": "{n} u",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth of wifi: voeg je eerste strip of lamp toe.",
+  'Allumer le Bluetooth': 'Bluetooth aanzetten',
+  'Le Bluetooth est éteint': 'Bluetooth staat uit',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Bluetooth-strips blijven onzichtbaar zolang het uit staat. Zet het aan en probeer het opnieuw.',
+  'Signaler quand même': 'Toch melden',
 };

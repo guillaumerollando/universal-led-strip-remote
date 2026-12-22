@@ -454,4 +454,8 @@ export const CS: Record<string, string> = {
   "{n} min": "{n} min",
   "{n} h": "{n} h",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth nebo Wi-Fi: přidej svůj první pásek nebo žárovku.",
+  'Allumer le Bluetooth': 'Zapnout Bluetooth',
+  'Le Bluetooth est éteint': 'Bluetooth je vypnutý',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Dokud je vypnutý, pásky Bluetooth nejsou vidět. Zapněte ho a zkuste to znovu.',
+  'Signaler quand même': 'Přesto nahlásit',
 };

@@ -454,4 +454,8 @@ export const RU: Record<string, string> = {
   "{n} min": "{n} мин",
   "{n} h": "{n} ч",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth или Wi-Fi: добавьте первую ленту или лампу.",
+  'Allumer le Bluetooth': 'Включить Bluetooth',
+  'Le Bluetooth est éteint': 'Bluetooth выключен',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Пока Bluetooth выключен, Bluetooth-ленты не видны. Включи его и попробуй снова.',
+  'Signaler quand même': 'Всё равно сообщить',
 };

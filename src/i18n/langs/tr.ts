@@ -462,4 +462,8 @@ export const TR: Record<string, string> = {
   "{n} min": "{n} dk",
   "{n} h": "{n} sa",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth veya Wi-Fi: ilk şeridini ya da ampulünü ekle.",
+  'Allumer le Bluetooth': 'Bluetooth’u aç',
+  'Le Bluetooth est éteint': 'Bluetooth kapalı',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Bluetooth kapalıyken Bluetooth şeritler görünmez. Açıp yeniden deneyin.',
+  'Signaler quand même': 'Yine de bildir',
 };

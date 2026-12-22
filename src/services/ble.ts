@@ -1,5 +1,5 @@
 import { Buffer } from 'buffer';
-import { PermissionsAndroid, Platform } from 'react-native';
+import { Linking, PermissionsAndroid, Platform } from 'react-native';
 import { BleManager, ScanMode, State } from 'react-native-ble-plx';
 
 import { ELK_SPECS, elkInit, resolveElk, type ElkModel } from '../core/elk';
@@ -55,6 +55,32 @@ export async function isBluetoothOn(): Promise<boolean> {
     const timer = setTimeout(() => finish(false), 4000);
     sub = manager.onStateChange((state) => {
       if (state !== State.Unknown && state !== State.Resetting) finish(state === State.PoweredOn);
+    }, true);
+  });
+}
+
+/**
+ * Bluetooth éteint (Android) : la fenêtre du système « Autoriser l'appli à activer le Bluetooth ? », sinon ses réglages.
+ * true dès que le Bluetooth est allumé (on attend jusqu'à une minute). Retour nubia du 2026-12-22 : « rien trouvé »,
+ * le Bluetooth du téléphone était éteint.
+ */
+export async function askBluetoothOn(): Promise<boolean> {
+  if (Platform.OS !== 'android') return false;
+  await Linking.sendIntent('android.bluetooth.adapter.action.REQUEST_ENABLE').catch(() =>
+    Linking.sendIntent('android.settings.BLUETOOTH_SETTINGS').catch(() => undefined),
+  );
+  const manager = getManager();
+  if ((await manager.state().catch(() => undefined)) === State.PoweredOn) return true;
+  return new Promise((resolve) => {
+    let sub: { remove(): void } | null = null;
+    const finish = (on: boolean): void => {
+      clearTimeout(timer);
+      setTimeout(() => sub?.remove(), 0);
+      resolve(on);
+    };
+    const timer = setTimeout(() => finish(false), 60_000);
+    sub = manager.onStateChange((state) => {
+      if (state === State.PoweredOn) finish(true);
     }, true);
   });
 }

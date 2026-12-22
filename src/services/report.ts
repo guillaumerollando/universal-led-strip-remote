@@ -5,7 +5,7 @@ import native from '../../modules/led-strip-native/src';
 import { FAMILIES } from '../core/families';
 import { lang, t } from '../i18n';
 import { getDevices } from './store';
-import { hasBlePermissions, isBluetoothOn, lastBleLink, lastBleScan } from './ble';
+import { askBluetoothOn, hasBlePermissions, isBluetoothOn, lastBleLink, lastBleScan } from './ble';
 import { hasIrEmitter } from './ir';
 import { locationNeededButOff } from './wifiSetup';
 import { showDialog } from '../ui/Dialog';
@@ -66,6 +66,21 @@ function diagnostics(): string[] {
   return [...lines, `Bluetooth scan : ${ble.devices.size} ${ble.error ? `(${ble.error})` : ''}`.trim(), `Bluetooth names : ${names}`, ...(ble.unnamed.size ? [`Bluetooth unnamed : ${[...ble.unnamed].join(', ')}`] : [])];
 }
 
+/**
+ * Avant de signaler : Bluetooth éteint (et des rubans Bluetooth, ou aucune lumière encore), on le dit et on propose de
+ * l'allumer ; on peut quand même écrire. Retour nubia du 2026-12-22 : « rien trouvé » avec le Bluetooth éteint.
+ */
+export async function beforeReport(send: () => void): Promise<void> {
+  const devices = getDevices();
+  const needsBle = devices.length === 0 || devices.some((d) => d.transport === 'ble');
+  const off = Platform.OS === 'android' && needsBle && (await isBluetoothOn().catch(() => true)) === false;
+  if (!off) return send();
+  showDialog(t('Le Bluetooth est éteint'), t('Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.'), [
+    { text: t('Signaler quand même'), style: 'cancel', onPress: send },
+    { text: t('Allumer le Bluetooth'), onPress: () => void askBluetoothOn() },
+  ]);
+}
+
 const noMailApp = (): void => showDialog(t('Signaler un problème'), t('Aucune appli de mail trouvée : écris-nous à {mail}', { mail: SUPPORT_MAIL }));
 
 /**
@@ -73,6 +88,10 @@ const noMailApp = (): void => showDialog(t('Signaler un problème'), t('Aucune a
  * sur 5, décembre 2026) : la réponse part ainsi avec le rapport, et il reste une ligne à compléter.
  */
 export function reportNotFound(): void {
+  void beforeReport(askNotFound);
+}
+
+function askNotFound(): void {
   const send = (answer: string): void => {
     const details = [`${t('Comment commandes-tu ce ruban d’habitude ?')} ${answer}`, `${t('Marque du ruban, ou nom de son appli :')} `, ''];
     void reportProblem(t('Rien trouvé pour l’instant.'), details).then((ok) => ok || noMailApp());
@@ -113,7 +132,7 @@ export function listenForShake(screen: () => string): () => void {
           text: t('Signaler'),
           onPress: () => {
             asking = false;
-            void reportProblem(screen()).then((ok) => ok || noMailApp());
+            void beforeReport(() => void reportProblem(screen()).then((ok) => ok || noMailApp()));
           },
         },
       ],

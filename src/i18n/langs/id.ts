@@ -454,4 +454,8 @@ export const ID: Record<string, string> = {
   "{n} min": "{n} mnt",
   "{n} h": "{n} jam",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth atau Wi-Fi: tambahkan strip atau lampu pertamamu.",
+  'Allumer le Bluetooth': 'Nyalakan Bluetooth',
+  'Le Bluetooth est éteint': 'Bluetooth mati',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Strip Bluetooth tidak terlihat selama Bluetooth mati. Nyalakan, lalu coba lagi.',
+  'Signaler quand même': 'Tetap laporkan',
 };

@@ -454,4 +454,8 @@ export const ZH_HANS: Record<string, string> = {
   "{n} min": "{n} 分钟",
   "{n} h": "{n} 小时",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "蓝牙或 Wi-Fi：添加你的第一条灯带或第一个灯泡。",
+  'Allumer le Bluetooth': '打开蓝牙',
+  'Le Bluetooth est éteint': '蓝牙已关闭',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': '蓝牙关闭时看不到蓝牙灯带。请打开后再试。',
+  'Signaler quand même': '仍然报告',
 };

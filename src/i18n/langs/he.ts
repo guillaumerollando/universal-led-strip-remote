@@ -460,4 +460,8 @@ export const HE: Record<string, string> = {
   "{n} min": "{n} דק׳",
   "{n} h": "{n} שע׳",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth או Wi-Fi: אפשר להוסיף את הסרט או הנורה הראשונים.",
+  'Allumer le Bluetooth': 'להפעיל Bluetooth',
+  'Le Bluetooth est éteint': 'ה-Bluetooth כבוי',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'רצועות Bluetooth לא נראות כל עוד הוא כבוי. הפעילו אותו ונסו שוב.',
+  'Signaler quand même': 'לדווח בכל זאת',
 };

@@ -455,4 +455,8 @@ export const PL: Record<string, string> = {
   "{n} min": "{n} min",
   "{n} h": "{n} godz.",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth lub Wi-Fi: dodaj pierwszą taśmę lub żarówkę.",
+  'Allumer le Bluetooth': 'Włącz Bluetooth',
+  'Le Bluetooth est éteint': 'Bluetooth jest wyłączony',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Taśmy Bluetooth są niewidoczne, dopóki jest wyłączony. Włącz go i spróbuj ponownie.',
+  'Signaler quand même': 'Zgłoś mimo to',
 };

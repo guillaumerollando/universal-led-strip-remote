@@ -454,4 +454,8 @@ export const RO: Record<string, string> = {
   "{n} min": "{n} min",
   "{n} h": "{n} h",
   "Bluetooth ou Wi-Fi : ajoute ton premier ruban ou ta première ampoule.": "Bluetooth sau Wi-Fi: adaugă prima ta bandă sau primul tău bec.",
+  'Allumer le Bluetooth': 'Pornește Bluetooth',
+  'Le Bluetooth est éteint': 'Bluetooth este oprit',
+  'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Benzile Bluetooth rămân invizibile cât timp e oprit. Pornește-l, apoi încearcă din nou.',
+  'Signaler quand même': 'Raportează oricum',
 };

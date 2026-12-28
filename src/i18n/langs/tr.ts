@@ -466,4 +466,11 @@ export const TR: Record<string, string> = {
   'Le Bluetooth est éteint': 'Bluetooth kapalı',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Bluetooth kapalıyken Bluetooth şeritler görünmez. Açıp yeniden deneyin.',
   'Signaler quand même': 'Yine de bildir',
+  'Mise à jour disponible': 'Güncelleme mevcut',
+  'Toucher pour l’installer': 'Yüklemek için dokun',
+  'Mise à jour prête': 'Güncelleme hazır',
+  'L’appli redémarre en quelques secondes.': 'Uygulama birkaç saniye içinde yeniden başlar.',
+  'Redémarrer': 'Yeniden başlat',
+  'Plus tard': 'Daha sonra',
+  'Mettre à jour': 'Güncelle',
 };

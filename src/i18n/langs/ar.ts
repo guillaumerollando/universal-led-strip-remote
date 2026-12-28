@@ -465,4 +465,11 @@ export const AR: Record<string, string> = {
   'Le Bluetooth est éteint': 'البلوتوث متوقف',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'تبقى شرائط البلوتوث غير مرئية ما دام متوقفًا. شغّله ثم حاول مجددًا.',
   'Signaler quand même': 'الإبلاغ على أي حال',
+  'Mise à jour disponible': 'يتوفر تحديث',
+  'Toucher pour l’installer': 'اضغط لتثبيته',
+  'Mise à jour prête': 'التحديث جاهز',
+  'L’appli redémarre en quelques secondes.': 'يُعاد تشغيل التطبيق خلال ثوانٍ.',
+  'Redémarrer': 'إعادة التشغيل',
+  'Plus tard': 'لاحقًا',
+  'Mettre à jour': 'تحديث',
 };

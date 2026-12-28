@@ -464,4 +464,11 @@ export const HE: Record<string, string> = {
   'Le Bluetooth est éteint': 'ה-Bluetooth כבוי',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'רצועות Bluetooth לא נראות כל עוד הוא כבוי. הפעילו אותו ונסו שוב.',
   'Signaler quand même': 'לדווח בכל זאת',
+  'Mise à jour disponible': 'עדכון זמין',
+  'Toucher pour l’installer': 'יש להקיש כדי להתקין',
+  'Mise à jour prête': 'העדכון מוכן',
+  'L’appli redémarre en quelques secondes.': 'האפליקציה תופעל מחדש תוך כמה שניות.',
+  'Redémarrer': 'הפעלה מחדש',
+  'Plus tard': 'אחר כך',
+  'Mettre à jour': 'עדכון',
 };

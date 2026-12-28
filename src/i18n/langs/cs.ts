@@ -458,4 +458,11 @@ export const CS: Record<string, string> = {
   'Le Bluetooth est éteint': 'Bluetooth je vypnutý',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Dokud je vypnutý, pásky Bluetooth nejsou vidět. Zapněte ho a zkuste to znovu.',
   'Signaler quand même': 'Přesto nahlásit',
+  'Mise à jour disponible': 'Je k dispozici aktualizace',
+  'Toucher pour l’installer': 'Klepnutím nainstalujete',
+  'Mise à jour prête': 'Aktualizace je připravena',
+  'L’appli redémarre en quelques secondes.': 'Aplikace se za několik sekund restartuje.',
+  'Redémarrer': 'Restartovat',
+  'Plus tard': 'Později',
+  'Mettre à jour': 'Aktualizovat',
 };

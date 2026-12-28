@@ -458,4 +458,11 @@ export const HI: Record<string, string> = {
   'Le Bluetooth est éteint': 'ब्लूटूथ बंद है',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'ब्लूटूथ बंद रहने तक ब्लूटूथ स्ट्रिप दिखाई नहीं देतीं। इसे चालू करें, फिर दोबारा कोशिश करें।',
   'Signaler quand même': 'फिर भी रिपोर्ट करें',
+  'Mise à jour disponible': 'अपडेट उपलब्ध है',
+  'Toucher pour l’installer': 'इंस्टॉल करने के लिए टैप करें',
+  'Mise à jour prête': 'अपडेट तैयार है',
+  'L’appli redémarre en quelques secondes.': 'ऐप कुछ सेकंड में फिर से शुरू होगा।',
+  'Redémarrer': 'फिर से शुरू करें',
+  'Plus tard': 'बाद में',
+  'Mettre à jour': 'अपडेट करें',
 };

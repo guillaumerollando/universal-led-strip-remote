@@ -458,4 +458,11 @@ export const ZH_HANT: Record<string, string> = {
   'Le Bluetooth est éteint': '藍牙已關閉',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': '藍牙關閉時看不到藍牙燈條。請開啟後再試一次。',
   'Signaler quand même': '仍要回報',
+  'Mise à jour disponible': '有可用的更新',
+  'Toucher pour l’installer': '點一下即可安裝',
+  'Mise à jour prête': '更新已就緒',
+  'L’appli redémarre en quelques secondes.': '應用程式會在幾秒內重新啟動。',
+  'Redémarrer': '重新啟動',
+  'Plus tard': '稍後',
+  'Mettre à jour': '更新',
 };

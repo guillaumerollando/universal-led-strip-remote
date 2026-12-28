@@ -458,4 +458,11 @@ export const RO: Record<string, string> = {
   'Le Bluetooth est éteint': 'Bluetooth este oprit',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Benzile Bluetooth rămân invizibile cât timp e oprit. Pornește-l, apoi încearcă din nou.',
   'Signaler quand même': 'Raportează oricum',
+  'Mise à jour disponible': 'Actualizare disponibilă',
+  'Toucher pour l’installer': 'Atinge pentru a instala',
+  'Mise à jour prête': 'Actualizarea este gata',
+  'L’appli redémarre en quelques secondes.': 'Aplicația repornește în câteva secunde.',
+  'Redémarrer': 'Repornește',
+  'Plus tard': 'Mai târziu',
+  'Mettre à jour': 'Actualizează',
 };

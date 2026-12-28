@@ -458,4 +458,11 @@ export const KO: Record<string, string> = {
   'Le Bluetooth est éteint': '블루투스가 꺼져 있어요',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': '블루투스가 꺼져 있으면 블루투스 스트립이 보이지 않아요. 켠 다음 다시 시도하세요.',
   'Signaler quand même': '그래도 신고하기',
+  'Mise à jour disponible': '업데이트가 있습니다',
+  'Toucher pour l’installer': '탭하여 설치',
+  'Mise à jour prête': '업데이트 준비 완료',
+  'L’appli redémarre en quelques secondes.': '앱이 몇 초 안에 다시 시작됩니다.',
+  'Redémarrer': '다시 시작',
+  'Plus tard': '나중에',
+  'Mettre à jour': '업데이트',
 };

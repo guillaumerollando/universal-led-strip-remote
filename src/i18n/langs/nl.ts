@@ -459,4 +459,11 @@ export const NL: Record<string, string> = {
   'Le Bluetooth est éteint': 'Bluetooth staat uit',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Bluetooth-strips blijven onzichtbaar zolang het uit staat. Zet het aan en probeer het opnieuw.',
   'Signaler quand même': 'Toch melden',
+  'Mise à jour disponible': 'Update beschikbaar',
+  'Toucher pour l’installer': 'Tik om te installeren',
+  'Mise à jour prête': 'Update klaar',
+  'L’appli redémarre en quelques secondes.': 'De app start binnen enkele seconden opnieuw.',
+  'Redémarrer': 'Opnieuw starten',
+  'Plus tard': 'Later',
+  'Mettre à jour': 'Bijwerken',
 };

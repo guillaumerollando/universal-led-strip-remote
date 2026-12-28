@@ -459,4 +459,11 @@ export const SV: Record<string, string> = {
   'Le Bluetooth est éteint': 'Bluetooth är avstängt',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Bluetooth-slingor syns inte så länge det är avstängt. Slå på det och försök igen.',
   'Signaler quand même': 'Rapportera ändå',
+  'Mise à jour disponible': 'Uppdatering tillgänglig',
+  'Toucher pour l’installer': 'Tryck för att installera',
+  'Mise à jour prête': 'Uppdateringen är klar',
+  'L’appli redémarre en quelques secondes.': 'Appen startar om inom några sekunder.',
+  'Redémarrer': 'Starta om',
+  'Plus tard': 'Senare',
+  'Mettre à jour': 'Uppdatera',
 };

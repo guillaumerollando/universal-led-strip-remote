@@ -458,4 +458,11 @@ export const HU: Record<string, string> = {
   'Le Bluetooth est éteint': 'A Bluetooth ki van kapcsolva',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Amíg ki van kapcsolva, a Bluetooth-szalagok nem látszanak. Kapcsold be, majd próbáld újra.',
   'Signaler quand même': 'Bejelentés mindenképp',
+  'Mise à jour disponible': 'Frissítés érhető el',
+  'Toucher pour l’installer': 'Koppints a telepítéshez',
+  'Mise à jour prête': 'A frissítés készen áll',
+  'L’appli redémarre en quelques secondes.': 'Az alkalmazás néhány másodpercen belül újraindul.',
+  'Redémarrer': 'Újraindítás',
+  'Plus tard': 'Később',
+  'Mettre à jour': 'Frissítés',
 };

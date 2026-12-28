@@ -458,4 +458,11 @@ export const JA: Record<string, string> = {
   'Le Bluetooth est éteint': 'Bluetoothがオフです',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'オフの間はBluetoothのテープライトが見つかりません。オンにしてからもう一度お試しください。',
   'Signaler quand même': 'このまま報告する',
+  'Mise à jour disponible': 'アップデートがあります',
+  'Toucher pour l’installer': 'タップしてインストール',
+  'Mise à jour prête': 'アップデートの準備ができました',
+  'L’appli redémarre en quelques secondes.': 'アプリは数秒で再起動します。',
+  'Redémarrer': '再起動',
+  'Plus tard': 'あとで',
+  'Mettre à jour': 'アップデート',
 };

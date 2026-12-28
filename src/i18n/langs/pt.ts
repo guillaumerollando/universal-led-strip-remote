@@ -458,4 +458,11 @@ export const PT: Record<string, string> = {
   'Le Bluetooth est éteint': 'O Bluetooth está desligado',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'As fitas Bluetooth ficam invisíveis enquanto ele estiver desligado. Ative e tente de novo.',
   'Signaler quand même': 'Informar mesmo assim',
+  'Mise à jour disponible': 'Atualização disponível',
+  'Toucher pour l’installer': 'Toque para instalar',
+  'Mise à jour prête': 'Atualização pronta',
+  'L’appli redémarre en quelques secondes.': 'O app reinicia em alguns segundos.',
+  'Redémarrer': 'Reiniciar',
+  'Plus tard': 'Mais tarde',
+  'Mettre à jour': 'Atualizar',
 };

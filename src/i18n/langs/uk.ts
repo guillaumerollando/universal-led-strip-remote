@@ -458,4 +458,11 @@ export const UK: Record<string, string> = {
   'Le Bluetooth est éteint': 'Bluetooth вимкнено',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Поки Bluetooth вимкнено, Bluetooth-стрічки не видно. Увімкніть його й спробуйте ще раз.',
   'Signaler quand même': 'Однаково повідомити',
+  'Mise à jour disponible': 'Доступне оновлення',
+  'Toucher pour l’installer': 'Торкніться, щоб установити',
+  'Mise à jour prête': 'Оновлення готове',
+  'L’appli redémarre en quelques secondes.': 'Застосунок перезапуститься за кілька секунд.',
+  'Redémarrer': 'Перезапустити',
+  'Plus tard': 'Пізніше',
+  'Mettre à jour': 'Оновити',
 };

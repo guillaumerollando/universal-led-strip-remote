@@ -49,6 +49,10 @@ interface LedStripNativeModule {
   readQrFromImage?(): Promise<string | null>;
   /** Fenêtre officielle d'avis du Play Store (Google décide s'il l'affiche) ; absente de la variante libre. */
   requestReview?(): Promise<boolean>;
+  /** Mise à jour proposée par Google Play (`services/storeUpdate.ts`) ; absente de la variante libre. */
+  updateInfo?(): Promise<string>;
+  updateStart?(immediate: boolean): Promise<string>;
+  updateFinish?(): Promise<void>;
   /** « onShake » : le téléphone a été secoué (signaler un problème). */
   addListener?(event: 'onShake', listener: () => void): { remove(): void };
   releaseMulticastLock(): void;

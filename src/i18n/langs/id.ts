@@ -458,4 +458,11 @@ export const ID: Record<string, string> = {
   'Le Bluetooth est éteint': 'Bluetooth mati',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Strip Bluetooth tidak terlihat selama Bluetooth mati. Nyalakan, lalu coba lagi.',
   'Signaler quand même': 'Tetap laporkan',
+  'Mise à jour disponible': 'Pembaruan tersedia',
+  'Toucher pour l’installer': 'Ketuk untuk memasang',
+  'Mise à jour prête': 'Pembaruan siap',
+  'L’appli redémarre en quelques secondes.': 'Aplikasi dimulai ulang dalam beberapa detik.',
+  'Redémarrer': 'Mulai ulang',
+  'Plus tard': 'Nanti',
+  'Mettre à jour': 'Perbarui',
 };

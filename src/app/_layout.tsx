@@ -8,6 +8,8 @@ import { refreshStates } from '../services/control';
 import { listenForShake } from '../services/report';
 import { refreshWifiAddresses } from '../services/scan';
 import { getDevices, loadDevices } from '../services/store';
+import { useStoreUpdate } from '../services/storeUpdate';
+import '../services/storeUpdateSetup';
 import { startTimers } from '../services/timers';
 import { startWidgetSync } from '../services/widget';
 import { DialogHost } from '../ui/Dialog';
@@ -20,6 +22,8 @@ export default function RootLayout() {
   const screen = useRef(pathname);
   screen.current = pathname;
   useEffect(() => listenForShake(() => screen.current), []);
+  // Mise à jour proposée par le store, sur l'accueil seulement (standard du studio).
+  useStoreUpdate(pathname === '/');
 
   useEffect(() => {
     void loadDevices().then(() => {

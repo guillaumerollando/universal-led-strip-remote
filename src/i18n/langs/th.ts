@@ -458,4 +458,11 @@ export const TH: Record<string, string> = {
   'Le Bluetooth est éteint': 'บลูทูธปิดอยู่',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'จะมองไม่เห็นไฟเส้นบลูทูธตราบใดที่บลูทูธปิดอยู่ เปิดแล้วลองอีกครั้ง',
   'Signaler quand même': 'รายงานต่อไป',
+  'Mise à jour disponible': 'มีอัปเดตใหม่',
+  'Toucher pour l’installer': 'แตะเพื่อติดตั้ง',
+  'Mise à jour prête': 'อัปเดตพร้อมแล้ว',
+  'L’appli redémarre en quelques secondes.': 'แอปจะเริ่มใหม่ในไม่กี่วินาที',
+  'Redémarrer': 'เริ่มใหม่',
+  'Plus tard': 'ภายหลัง',
+  'Mettre à jour': 'อัปเดต',
 };

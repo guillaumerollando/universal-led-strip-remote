@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Image, Linking, Platform, Pressable, Share, Text, View } from 'react-native';
 
 import native from '../../modules/led-strip-native/src';
+import { actOnUpdate, useUpdateStatus } from '../services/storeUpdate';
 import { beforeReport, reportProblem, SUPPORT_MAIL } from '../services/report';
 import { Muted, Screen, SectionTitle, styles } from '../ui/kit';
 import { SignatureStrip } from '../ui/light';
@@ -46,6 +47,7 @@ const CREDITS = [
 export default function AboutScreen() {
   const version = Constants.expoConfig?.version ?? '';
   const [noMail, setNoMail] = useState(false);
+  const update = useUpdateStatus();
 
   const share = (): void => void Share.share({ message: `${t('Une seule appli pour piloter tous tes rubans LED et tes ampoules :')} ${SHARE_URL}` });
   const rate = (): void =>
@@ -71,7 +73,15 @@ export default function AboutScreen() {
       </View>
 
       <View style={{ backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, marginTop: space.md }}>
-        <ActionRow icon="↗" label={t('Partager l’appli')} detail={t('L’envoyer à un proche')} onPress={share} />
+        {update !== 'none' && (
+          <ActionRow
+            icon="↓"
+            label={update === 'ready' ? t('Mise à jour prête') : t('Mise à jour disponible')}
+            detail={t('Toucher pour l’installer')}
+            onPress={() => void actOnUpdate()}
+          />
+        )}
+        <ActionRow icon="↗" label={t('Partager l’appli')} detail={t('L’envoyer à un proche')} onPress={share} divider={update !== 'none'} />
         {canRate && <ActionRow icon="★" label={t('Noter l’appli')} detail={t('Un avis aide les autres à la trouver')} onPress={rate} divider />}
         <ActionRow icon="✉" label={t('Signaler un problème')} detail={t('On lit tout et on répond')} onPress={report} divider />
       </View>

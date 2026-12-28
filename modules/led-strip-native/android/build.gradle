@@ -40,5 +40,7 @@ dependencies {
     implementation 'com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1'
     // Fenêtre officielle d'avis du Play Store, sans quitter l'appli.
     implementation 'com.google.android.play:review:2.0.2'
+    // Mise à jour proposée dans l'appli par Google Play.
+    implementation 'com.google.android.play:app-update:2.1.0'
   }
 }

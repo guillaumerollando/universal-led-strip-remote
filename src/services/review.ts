@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 import native from '../../modules/led-strip-native/src';
 import { newReviewState, noteAsked, noteUse, shouldAskReview, type ReviewState } from '../core/review';
 import { safeParse } from './safeParse';
+import { updateOffered } from './storeUpdate';
 
 /**
  * Fenêtre officielle d'avis du Play Store : rarement, après de vrais bons moments (`core/review.ts`). Elle vient juste
@@ -43,7 +44,7 @@ export function noteLightUsed(): void {
 
 /** Si c'est le bon moment, Android montre sa petite fenêtre d'avis (ou rien : Google décide). */
 async function maybeAskReview(): Promise<void> {
-  if (!native?.requestReview || AppState.currentState !== 'active') return;
+  if (!native?.requestReview || AppState.currentState !== 'active' || updateOffered()) return;
   const s = await load();
   if (!shouldAskReview(s, Date.now())) return;
   state = noteAsked(s, Date.now());

@@ -466,4 +466,11 @@ export const EL: Record<string, string> = {
   'Le Bluetooth est éteint': 'Το Bluetooth είναι απενεργοποιημένο',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Οι ταινίες Bluetooth δεν φαίνονται όσο είναι απενεργοποιημένο. Ενεργοποιήστε το και δοκιμάστε ξανά.',
   'Signaler quand même': 'Αναφορά ούτως ή άλλως',
+  'Mise à jour disponible': 'Διαθέσιμη ενημέρωση',
+  'Toucher pour l’installer': 'Πάτησε για εγκατάσταση',
+  'Mise à jour prête': 'Η ενημέρωση είναι έτοιμη',
+  'L’appli redémarre en quelques secondes.': 'Η εφαρμογή επανεκκινείται σε λίγα δευτερόλεπτα.',
+  'Redémarrer': 'Επανεκκίνηση',
+  'Plus tard': 'Αργότερα',
+  'Mettre à jour': 'Ενημέρωση',
 };

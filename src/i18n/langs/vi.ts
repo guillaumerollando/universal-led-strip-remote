@@ -458,4 +458,11 @@ export const VI: Record<string, string> = {
   'Le Bluetooth est éteint': 'Bluetooth đang tắt',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Dải đèn Bluetooth không hiện khi Bluetooth tắt. Hãy bật lên rồi thử lại.',
   'Signaler quand même': 'Vẫn báo cáo',
+  'Mise à jour disponible': 'Có bản cập nhật',
+  'Toucher pour l’installer': 'Chạm để cài đặt',
+  'Mise à jour prête': 'Bản cập nhật đã sẵn sàng',
+  'L’appli redémarre en quelques secondes.': 'Ứng dụng sẽ khởi động lại sau vài giây.',
+  'Redémarrer': 'Khởi động lại',
+  'Plus tard': 'Để sau',
+  'Mettre à jour': 'Cập nhật',
 };

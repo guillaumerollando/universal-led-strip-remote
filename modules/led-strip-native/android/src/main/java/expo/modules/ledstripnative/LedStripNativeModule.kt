@@ -227,6 +227,20 @@ class LedStripNativeModule : Module() {
         val activity = appContext.currentActivity ?: return@AsyncFunction promise.resolve(false)
         Flavor.requestReview(activity, promise)
       }
+
+      // Mise à jour proposée par Google Play (`StoreUpdate.kt`, `services/storeUpdate.ts`) : version Play seulement.
+      AsyncFunction("updateInfo") { promise: Promise ->
+        val context = appContext.reactContext ?: return@AsyncFunction promise.resolve("none")
+        StoreUpdate.info(context) { promise.resolve(it) }
+      }
+      AsyncFunction("updateStart") { immediate: Boolean, promise: Promise ->
+        val activity = appContext.currentActivity ?: return@AsyncFunction promise.resolve("failed")
+        activity.runOnUiThread { StoreUpdate.start(activity, immediate) { promise.resolve(it) } }
+      }
+      AsyncFunction("updateFinish") {
+        appContext.reactContext?.let { StoreUpdate.finish(it) }
+        Unit
+      }
     }
 
     OnActivityResult { _, payload ->

@@ -462,4 +462,11 @@ export const EN: Record<string, string> = {
   'Le Bluetooth est éteint': 'Bluetooth is off',
   'Les rubans Bluetooth restent invisibles tant qu’il est éteint. Allume-le, puis réessaie.': 'Bluetooth strips stay invisible while it’s off. Turn it on, then try again.',
   'Signaler quand même': 'Report anyway',
+  'Mise à jour disponible': 'Update available',
+  'Toucher pour l’installer': 'Tap to install it',
+  'Mise à jour prête': 'Update ready',
+  'L’appli redémarre en quelques secondes.': 'The app restarts in a few seconds.',
+  'Redémarrer': 'Restart',
+  'Plus tard': 'Later',
+  'Mettre à jour': 'Update',
 };

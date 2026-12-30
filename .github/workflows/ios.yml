@@ -1,10 +1,8 @@
 name: iOS (TestFlight)
 
 # Construction iPhone sur un Mac de GitHub, puis envoi sur TestFlight (test interne).
-# Lancée en poussant la branche ios, ou à la main.
+# Lancée à la main seulement.
 on:
-  push:
-    branches: [ios]
   workflow_dispatch:
 
 concurrency:

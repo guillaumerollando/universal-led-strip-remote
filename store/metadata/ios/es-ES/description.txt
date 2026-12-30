@@ -6,7 +6,7 @@ Sin anuncios. Sin cuenta. Código abierto.
 Mira la app que usas hoy:
 • Bluetooth: duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
 • Wi-Fi: Philips Hue, WLED, Govee (control LAN activado), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
-• No con Smart Life ni Tuya Smart: su fabricante los bloquea, ninguna otra app puede controlarlos.
+• Smart Life y Tuya Smart: todavía no en iPhone
 ¿Falta un modelo? Escríbenos desde la app: lo añadimos.
 La app busca a tu alrededor: toca una luz para añadirla.
 

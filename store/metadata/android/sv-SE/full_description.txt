@@ -23,6 +23,6 @@ Vardagsrummet tänds kl. 19 i en mysig stämning och släcks kl. 23, varje dag e
 🔒 Inget skickas till oss
 Ingen reklam, inga köp, ingen registrering. Fungerar utan internet. Om Androids säkerhetskopiering är på sparar Google en kopia av dina inställningar till nästa telefon.
 
-Tuya / Smart Life: dessa enheter är låsta av tillverkaren. Appen känner igen dem och berättar vad du kan göra.
+Smart Life och Tuya Smart (nytt): länka ditt konto en enda gång med en QR-kod och styr sedan dina wifi-lampor direkt, i ditt eget nätverk.
 
 Fjärrkontroll för LED-list är en oberoende app, utan koppling till tillverkarna av dessa lampor.

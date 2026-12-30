@@ -7,7 +7,7 @@ Kijk welke app je nu gebruikt:
 • Bluetooth: duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
 • Wi-Fi: Philips Hue, WLED, Govee (LAN-bediening aan), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
 • Infrarood: de meeste strips met een kleine afstandsbediening, als je telefoon een IR-zender heeft
-• Niet met Smart Life of Tuya Smart: de fabrikant vergrendelt ze, geen andere app kan ze bedienen.
+• Smart Life en Tuya Smart (nieuw): koppel je account één keer met een QR-code en bedien je wifi-lampen daarna rechtstreeks, op je eigen netwerk
 Mist er een model? Schrijf ons vanuit de app: we voegen het toe.
 De app zoekt om je heen: tik op een lamp om hem toe te voegen.
 

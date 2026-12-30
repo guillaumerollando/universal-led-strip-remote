@@ -23,6 +23,6 @@ A sala acende-se às 19h num ambiente acolhedor e apaga-se às 23h, todos os dia
 🔒 Nada nos é enviado
 Sem anúncios, sem compras, sem registo. Funciona sem internet. Se a cópia de segurança do Android estiver ativa, a Google guarda uma cópia das suas definições para o próximo telemóvel.
 
-Tuya / Smart Life: estes dispositivos estão bloqueados pelo fabricante. A aplicação reconhece-os e explica-lhe o que fazer.
+Smart Life e Tuya Smart (novo): associe a sua conta uma única vez com um código QR e controle as suas luzes Wi-Fi diretamente, na sua rede.
 
 O Controle Remoto Fita LED é uma aplicação independente, sem ligação aos fabricantes destas luzes.

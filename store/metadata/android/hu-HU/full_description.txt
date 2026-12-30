@@ -23,6 +23,6 @@ A nappali 19:00-kor hangulatos fénnyel bekapcsol, 23:00-kor pedig kikapcsol, mi
 🔒 Semmi sem jut el hozzánk
 Nincs reklám, nincs vásárlás, nincs regisztráció. Internet nélkül is működik. Ha az Android biztonsági mentése be van kapcsolva, a Google megőrzi a beállításaid másolatát a következő telefonodhoz.
 
-Tuya / Smart Life: ezeket az eszközöket a gyártójuk lezárta. Az app felismeri őket, és megmondja, mit tehetsz.
+Smart Life és Tuya Smart (új): kapcsold össze a fiókodat egyszer egy QR-kóddal, majd vezéreld a Wi-Fi-lámpáidat közvetlenül, a saját hálózatodon.
 
 A LED szalag távirányító független app, nincs kapcsolatban ezeknek a lámpáknak a gyártóival.

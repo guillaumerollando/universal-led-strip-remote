@@ -29,8 +29,9 @@ Every LED strip bought online comes with its own controller and its own app: duo
 HappyLighting, Magic Home, Smart Life… After a few strips, nobody remembers which app goes with which light.
 
 This app scans Bluetooth and the local network, recognizes the controller family, and drives it directly with its
-open protocol. When a controller is locked by its maker (Tuya / Smart Life), the app says so and tells you what to do
-instead (the original app, or adding the strip as an infrared light).
+open protocol. Tuya / Smart Life lights need a key held by their maker: on Android, the Google Play version gets it once by
+linking your Smart Life account with a QR code, then talks to the lights on your own network. Builds without a Tuya
+client ID (see `src/core/tuya/config.ts`) only recognize these lights and tell you what to do instead.
 
 ## What it does
 
@@ -38,7 +39,7 @@ instead (the original app, or adding the strip as an infrared light).
   network for devices that never announce themselves. Tap a light to add it
 - **Bluetooth**: ELK-BLEDOM / MELK (most budget controllers), Triones, Zengge, SP110E, Philips Hue Bluetooth
 - **Wi-Fi**: WLED, Philips Hue bridge, Yeelight, LIFX, Govee (LAN), Shelly, Tasmota, ESPHome, Nanoleaf, Elgato,
-  Magic Home, and Tuya strips freed with OpenBeken
+  Magic Home, Tuya / Smart Life (Google Play version), and Tuya strips freed with OpenBeken
 - **Infrared**: on phones with an IR blaster, the app becomes the remote. A short guided setup finds the right codes
   by trying them in bursts, without asking which remote you have
 - **New Wi-Fi lights**: spots lights still waiting for a network and gives them your Wi-Fi (password, QR code, or a

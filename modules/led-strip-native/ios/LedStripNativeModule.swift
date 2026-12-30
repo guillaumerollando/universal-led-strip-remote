@@ -1,10 +1,12 @@
 import ExpoModulesCore
 import Network
 
-/// Côté iOS du module : seulement la requête TCP courte (Magic Home, Yeelight).
+/// Côté iOS du module : seulement le TCP (requête courte : Magic Home, Yeelight ; connexion maintenue : Tuya).
 /// L'infrarouge, les widgets et la configuration Wi-Fi des lumières neuves sont propres à Android :
 /// l'appli les cache quand le module ne les propose pas.
 public class LedStripNativeModule: Module {
+  private let tcpLinks = TcpLinks()
+
   public func definition() -> ModuleDefinition {
     Name("LedStripNative")
 
@@ -27,6 +29,140 @@ public class LedStripNativeModule: Module {
     AsyncFunction("tcpRequest") { (host: String, port: Int, payload: [Int], replyBytes: Int, timeoutMs: Int, promise: Promise) in
       TcpRequest(host: host, port: port, payload: payload, replyBytes: replyBytes, timeoutMs: timeoutMs, promise: promise).start()
     }
+
+    // Connexion TCP maintenue : dialogue en plusieurs échanges avec les lumières Tuya.
+    AsyncFunction("tcpOpen") { (host: String, port: Int, timeoutMs: Int, promise: Promise) in
+      self.tcpLinks.open(host: host, port: port, timeoutMs: timeoutMs, promise: promise)
+    }
+    AsyncFunction("tcpSend") { (id: Int, payload: [Int], promise: Promise) in
+      self.tcpLinks.send(id: id, payload: payload, promise: promise)
+    }
+    AsyncFunction("tcpRead") { (id: Int, timeoutMs: Int, promise: Promise) in
+      self.tcpLinks.read(id: id, timeoutMs: timeoutMs, promise: promise)
+    }
+    Function("tcpClose") { (id: Int) in
+      self.tcpLinks.close(id: id)
+    }
+  }
+}
+
+/// Connexions TCP maintenues, comme `TcpLinks.kt` sur Android. Tout passe par une seule file : pas de verrou.
+private final class TcpLinks {
+  private final class Link {
+    let connection: NWConnection
+    var received = Data()
+    var closed = false
+    var opening: Promise?
+    /// Lecture en attente ; le numéro évite qu'un vieux délai termine la lecture suivante.
+    var reading: Promise?
+    var readNumber = 0
+
+    init(_ connection: NWConnection) {
+      self.connection = connection
+    }
+  }
+
+  private let queue = DispatchQueue(label: "ledstrip.tcp.links")
+  private var links: [Int: Link] = [:]
+  private var nextId = 1
+
+  func open(host: String, port: Int, timeoutMs: Int, promise: Promise) {
+    queue.async {
+      let nwPort = NWEndpoint.Port(rawValue: UInt16(clamping: port)) ?? NWEndpoint.Port(integerLiteral: 80)
+      let link = Link(NWConnection(host: NWEndpoint.Host(host), port: nwPort, using: .tcp))
+      let id = self.nextId
+      self.nextId += 1
+      self.links[id] = link
+      link.opening = promise
+      link.connection.stateUpdateHandler = { state in
+        switch state {
+        case .ready:
+          link.opening?.resolve(id)
+          link.opening = nil
+          self.receive(link)
+        case .failed(let error), .waiting(let error):
+          self.end(id, error.localizedDescription)
+        default:
+          break
+        }
+      }
+      self.queue.asyncAfter(deadline: .now() + .milliseconds(max(timeoutMs, 1))) {
+        if link.opening != nil { self.end(id, "timeout") }
+      }
+      link.connection.start(queue: self.queue)
+    }
+  }
+
+  func send(id: Int, payload: [Int], promise: Promise) {
+    queue.async {
+      guard let link = self.links[id], !link.closed else {
+        promise.reject("ERR_TCP", "closed")
+        return
+      }
+      let data = Data(payload.map { UInt8(truncatingIfNeeded: $0) })
+      link.connection.send(content: data, completion: .contentProcessed { error in
+        if let error = error {
+          promise.reject("ERR_TCP", error.localizedDescription)
+        } else {
+          promise.resolve(nil)
+        }
+      })
+    }
+  }
+
+  func read(id: Int, timeoutMs: Int, promise: Promise) {
+    queue.async {
+      guard let link = self.links[id] else {
+        promise.reject("ERR_TCP", "closed")
+        return
+      }
+      link.readNumber += 1
+      let number = link.readNumber
+      link.reading = promise
+      self.deliver(link)
+      self.queue.asyncAfter(deadline: .now() + .milliseconds(max(timeoutMs, 1))) {
+        guard link.readNumber == number, let waiting = link.reading else { return }
+        link.reading = nil
+        waiting.resolve([Int]())
+      }
+    }
+  }
+
+  func close(id: Int) {
+    queue.async { self.end(id, "closed") }
+  }
+
+  private func receive(_ link: Link) {
+    link.connection.receive(minimumIncompleteLength: 1, maximumLength: 2048) { data, _, isComplete, error in
+      if let data = data { link.received.append(data) }
+      if isComplete || error != nil { link.closed = true }
+      self.deliver(link)
+      if !link.closed { self.receive(link) }
+    }
+  }
+
+  /// Donne à la lecture en attente ce qui est arrivé, ou lui dit que l'appareil a coupé.
+  private func deliver(_ link: Link) {
+    guard let promise = link.reading else { return }
+    if !link.received.isEmpty {
+      link.reading = nil
+      promise.resolve(link.received.map { Int($0) })
+      link.received = Data()
+    } else if link.closed {
+      link.reading = nil
+      promise.reject("ERR_TCP", "closed")
+    }
+  }
+
+  private func end(_ id: Int, _ reason: String) {
+    guard let link = links.removeValue(forKey: id) else { return }
+    link.closed = true
+    link.connection.stateUpdateHandler = nil
+    link.connection.cancel()
+    link.opening?.reject("ERR_TCP", reason)
+    link.opening = nil
+    link.reading?.reject("ERR_TCP", reason)
+    link.reading = nil
   }
 }
 

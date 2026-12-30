@@ -34,7 +34,7 @@ Everything that knows about a protocol lives here, without React Native, so it c
   inside OpenBeken strips
 - [`describe.ts`](../src/core/describe.ts), [`naming.ts`](../src/core/naming.ts): what the user sees (brand product
   names, “Strip 1”, “Bulb 2”…), never a chip or protocol name
-- [`tuya/`](../src/core/tuya): reads Tuya announcements to recognize those devices
+- [`tuya/`](../src/core/tuya): Tuya announcements, Smart Life linking by QR code, local control of the lights
 
 ## `src/services`: hardware
 

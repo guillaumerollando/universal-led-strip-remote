@@ -41,6 +41,8 @@ class LedStripNativeModule : Module() {
   /** Secousse du téléphone → événement « onShake » (écouté seulement quand l'appli s'y abonne). */
   private var shakeDetector: ShakeDetector? = null
 
+  private val tcpLinks = TcpLinks()
+
   private var wifiSetupInstance: WifiSetup? = null
   private val wifiSetup: WifiSetup
     get() = wifiSetupInstance ?: WifiSetup(context).also { wifiSetupInstance = it }
@@ -127,6 +129,12 @@ class LedStripNativeModule : Module() {
         received.toByteArray().map { it.toInt() and 0xff }
       }
     }
+
+    // Connexion TCP maintenue (`TcpLinks.kt`) : dialogue en plusieurs échanges avec les lumières Tuya.
+    AsyncFunction("tcpOpen") { host: String, port: Int, timeoutMs: Int, promise: Promise -> tcpLinks.open(host, port, timeoutMs, promise) }
+    AsyncFunction("tcpSend") { id: Int, payload: List<Int>, promise: Promise -> tcpLinks.send(id, payload, promise) }
+    AsyncFunction("tcpRead") { id: Int, timeoutMs: Int, promise: Promise -> tcpLinks.read(id, timeoutMs, promise) }
+    Function("tcpClose") { id: Int -> tcpLinks.close(id) }
 
     /** Pousse les pièces (JSON : [{name, on, link, label}]) et le texte « aucune pièce » au widget, puis le redessine. */
     Function("setWidgetRooms") { rooms: String, empty: String ->
@@ -271,6 +279,7 @@ class LedStripNativeModule : Module() {
     }
 
     OnDestroy {
+      tcpLinks.closeAll()
       shakeDetector?.stop()
       wifiSetupInstance?.release()
       multicastLock?.takeIf { it.isHeld }?.release()

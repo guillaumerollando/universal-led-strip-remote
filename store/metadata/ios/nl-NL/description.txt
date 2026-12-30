@@ -6,7 +6,7 @@ Werkt het met jouw strip?
 Kijk welke app je nu gebruikt:
 • Bluetooth: duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
 • Wi-Fi: Philips Hue, WLED, Govee (LAN-bediening aan), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
-• Niet met Smart Life of Tuya Smart: de fabrikant vergrendelt ze, geen andere app kan ze bedienen.
+• Smart Life en Tuya Smart: nog niet op iPhone
 Mist er een model? Schrijf ons vanuit de app: we voegen het toe.
 De app zoekt om je heen: tik op een lamp om hem toe te voegen.
 

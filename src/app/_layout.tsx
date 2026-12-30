@@ -31,7 +31,7 @@ export default function RootLayout() {
       startTimers();
       const devices = getDevices();
       refreshWifiAddresses(
-        devices.some((d) => d.transport === 'wifi' && d.family !== 'tuya'),
+        devices.some((d) => d.transport === 'wifi' && (d.family !== 'tuya' || !!d.meta?.localKey)),
         devices.some((d) => d.family === 'openbeken'),
       );
     });
@@ -60,6 +60,7 @@ export default function RootLayout() {
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="add" options={{ title: t('Ajouter une lumière') }} />
         <Stack.Screen name="add-ip" options={{ title: t('Ajouter par adresse IP') }} />
+        <Stack.Screen name="smart-life" options={{ title: t('Relier Smart Life') }} />
         <Stack.Screen name="setup-wifi" options={{ title: t('Configurer la lumière') }} />
         <Stack.Screen name="device/[key]" options={{ title: t('Lumière') }} />
         <Stack.Screen name="room/[id]" options={{ title: t('Pièce') }} />

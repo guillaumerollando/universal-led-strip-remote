@@ -15,7 +15,7 @@ import {
   TUYA_PORTS,
   type DetectedDevice,
 } from '../core/identify';
-import { decodeBroadcast } from '../core/tuya/local';
+import { askWhoIsThere, decodeBroadcast } from '../core/tuya/local';
 import { MAGIC_HOME_TCP_PORT, MH_QUERY, parseMhState } from '../core/protocols/magicHome';
 import { heardUdp, tcp } from './net';
 import { fromKasa, fromLifx, fromMdns, fromTwinkly, fromWiz, fromYeelight } from '../core/discover';
@@ -36,6 +36,9 @@ import {
 } from '../core/protocols/udp';
 import { Buffer } from 'buffer';
 import native from '../../modules/led-strip-native/src';
+
+/** Tuya récents (3.5) : questions et réponses. */
+const TUYA_ASK_PORT = 7000;
 
 type UdpSocket = ReturnType<typeof dgram.createSocket>;
 
@@ -147,13 +150,33 @@ export function scanLan(onDevice: (device: DetectedDevice) => void, durationMs: 
     );
   }
 
-  for (const port of TUYA_PORTS) {
-    sockets.push(
-      openRaw(port, (bytes, from) => {
-        report(tuyaFromBroadcast(from.address, decodeBroadcast(bytes)));
-      }),
-    );
-  }
+  const onTuya = (port: number) => (bytes: Uint8Array, from: RemoteInfo): void => {
+    const info = decodeBroadcast(bytes);
+    // Sur 7000 passent aussi les questions des applis, la nôtre comprise : sans identifiant, ce n'est pas un appareil.
+    if (info || (port !== 0 && port !== TUYA_ASK_PORT)) report(tuyaFromBroadcast(from.address, info));
+  };
+  for (const port of TUYA_PORTS) sockets.push(openRaw(port, onTuya(port)));
+  // Certains Tuya récents ne s'annoncent que si on demande.
+  const tuya = openRaw(0, onTuya(0));
+  sockets.push(tuya);
+  void Network.getIpAddressAsync()
+    .catch(() => null)
+    .then((ip) => {
+      if (stopped || !ip || !/^\d+\.\d+\.\d+\.\d+$/.test(ip) || ip === '0.0.0.0') return;
+      const ask = Buffer.from(askWhoIsThere(ip));
+      for (const delay of [300, 2500, 6000, 12_000, 24_000]) {
+        timers.push(
+          setTimeout(() => {
+            try {
+              allowBroadcast(tuya);
+            } catch {
+              // pas encore liée
+            }
+            for (const to of ['255.255.255.255', ip.replace(/\.\d+$/, '.255')]) tuya.send(ask, undefined, undefined, TUYA_ASK_PORT, to);
+          }, delay),
+        );
+      }
+    });
 
   sockets.push(
     open(GOVEE_REPLY_PORT, (text, from) => {

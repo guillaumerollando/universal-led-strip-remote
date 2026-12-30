@@ -23,6 +23,6 @@ Salon saat 19.00'da sıcak bir ambiyansla açılır, 23.00'te kapanır; her gün
 🔒 Bize hiçbir şey gönderilmez
 Reklam yok, satın alma yok, kayıt yok. İnternetsiz çalışır. Android yedeklemesi açıksa Google, sonraki telefonunuz için ayarlarınızın bir kopyasını saklar.
 
-Tuya / Smart Life: bu cihazlar üreticileri tarafından kilitlenmiştir. Uygulama onları tanır ve ne yapabileceğinizi söyler.
+Smart Life ve Tuya Smart (yeni): hesabınızı QR kodla bir kez bağlayın, ardından Wi-Fi ışıklarınızı doğrudan kendi ağınızda kontrol edin.
 
 Evrensel LED Şerit Kumandası bağımsız bir uygulamadır; bu ışıkların üreticileriyle hiçbir bağlantısı yoktur.

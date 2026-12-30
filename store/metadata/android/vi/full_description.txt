@@ -23,6 +23,6 @@ Phòng khách bật lúc 19:00 với không khí ấm cúng và tắt lúc 23:00
 🔒 Không có gì được gửi cho chúng tôi
 Không quảng cáo, không mua hàng, không đăng ký. Hoạt động không cần internet. Nếu bật sao lưu Android, Google giữ một bản sao cài đặt của bạn cho điện thoại tiếp theo.
 
-Tuya / Smart Life: các thiết bị này bị nhà sản xuất khóa. Ứng dụng nhận ra chúng và cho bạn biết nên làm gì.
+Smart Life và Tuya Smart (mới): liên kết tài khoản một lần bằng mã QR, rồi điều khiển đèn Wi-Fi trực tiếp trên mạng của bạn.
 
 Điều khiển dây đèn LED là ứng dụng độc lập, không liên kết với các nhà sản xuất của những chiếc đèn này.

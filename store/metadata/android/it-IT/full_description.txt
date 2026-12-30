@@ -7,7 +7,7 @@ Guarda l’app che usi oggi:
 • Bluetooth: duoCo Strip, Lotus Lamp, Keepsmile, HappyLighting, Magic Home, Zengge, LED Chord, BanlanX, MohuanLED… (ELK-BLEDOM, MELK, Triones, SP110E)
 • Wi-Fi: Philips Hue, WLED, Govee (controllo LAN attivo), Yeelight, LIFX, Nanoleaf, Shelly, Tasmota, ESPHome…
 • Infrarossi: la maggior parte delle strisce vendute con un piccolo telecomando, se il telefono ha un emettitore IR
-• Non con Smart Life né Tuya Smart: il produttore li blocca, nessun’altra app può comandarli.
+• Smart Life e Tuya Smart (novità): collega il tuo account una sola volta con un codice QR, poi comanda le tue luci Wi-Fi direttamente, sulla tua rete
 Manca un modello? Scrivici dall’app: lo aggiungiamo.
 L’app cerca intorno a te: tocca una luce per aggiungerla.
 

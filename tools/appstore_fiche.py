@@ -14,7 +14,7 @@ import json, os, sys, time, urllib.error, urllib.request
 import jwt  # PyJWT
 
 APP_ID = "6843648115"
-VERSION = "1.3.4"
+VERSION = "1.4.0"
 FIRST_RELEASE = True
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 META = os.path.join(ROOT, "store", "metadata", "ios")

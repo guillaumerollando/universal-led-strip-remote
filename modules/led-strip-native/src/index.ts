@@ -9,6 +9,11 @@ interface LedStripNativeModule {
   transmitSequence(frequency: number, frames: number[][], periodMs: number): Promise<number[]>;
   /** Requête TCP courte ; `replyBytes` : 0 = ne rien lire, -1 = jusqu'au saut de ligne. */
   tcpRequest(host: string, port: number, payload: number[], replyBytes: number, timeoutMs: number): Promise<number[]>;
+  /** Connexion TCP maintenue (`services/net.ts › tcpLink`) : son numéro, puis envois et lectures (vide : rien reçu à temps). */
+  tcpOpen?(host: string, port: number, timeoutMs: number): Promise<number>;
+  tcpSend?(id: number, payload: number[]): Promise<void>;
+  tcpRead?(id: number, timeoutMs: number): Promise<number[]>;
+  tcpClose?(id: number): void;
   /** Widget « Pièces » : pièces en JSON [{name, on, link, label}] et texte quand il n'y en a aucune. */
   setWidgetRooms(rooms: string, empty: string): void;
   /** Widgets « Pièce » et « Ambiance » : pièces en JSON [{id, name, on, link, label, scenes}] et texte d'un widget non réglé. */

@@ -9,6 +9,7 @@ import { hasIrEmitter } from '../../services/ir';
 import { reportProblem } from '../../services/report';
 import { foundDevice } from '../../services/scan';
 import { rememberState, useSavedDevice } from '../../services/store';
+import { SmartLifeExpired } from '../../services/tuya';
 import { AmbiancesPanel } from '../../ui/AmbiancesPanel';
 import { useFavorites } from '../../services/favorites';
 import { DeviceOptions } from '../../ui/DeviceOptions';
@@ -42,6 +43,7 @@ export default function DeviceScreen() {
   const heroSending = useSending(key, ['power', 'brightness']);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [expired, setExpired] = useState(false);
 
   if (!device) {
     return (
@@ -67,8 +69,14 @@ export default function DeviceScreen() {
   const toggle = (): void => {
     setBusy(true);
     setPower(device, !on)
-      .then(() => setError(null))
-      .catch((e: Error) => setError(e.message))
+      .then(() => {
+        setError(null);
+        setExpired(false);
+      })
+      .catch((e: Error) => {
+        setError(e.message);
+        setExpired(e instanceof SmartLifeExpired);
+      })
       .finally(() => setBusy(false));
   };
 
@@ -112,6 +120,7 @@ export default function DeviceScreen() {
           )}
           {toggleOnly && <Muted>{t('Allumé et éteint inversés ? Appui long pour corriger.')}</Muted>}
           {error && <Text style={[styles.muted, { color: colors.danger }]}>{error}</Text>}
+          {expired && <Button label={t('Relier Smart Life')} variant="secondary" onPress={() => router.push('/smart-life')} />}
           <LoadingBorder active={heroSending} radius={radius.lg} />
         </View>
       )}

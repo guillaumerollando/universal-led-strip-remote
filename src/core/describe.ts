@@ -30,6 +30,8 @@ export function productName(d: Describable): string | undefined {
       return d.model || 'Elgato';
     case 'kasa':
       return d.model ? `TP-Link Kasa ${d.model}` : 'TP-Link Kasa';
+    case 'tuya':
+      return d.meta?.product || brand;
     default:
       return brand;
   }
@@ -45,6 +47,8 @@ export function stripKind(d: Describable): 'Ruban à pixels' | undefined {
 
 /** Le nom propre de l'appareil s'il en a un (donné par son propriétaire dans son appli : « Salon », « WLED-Bureau »). */
 export function ownName(d: Describable): string | undefined {
+  // Tuya : son nom ne vient que du compte Smart Life ; avant, c'est un libellé technique.
+  if (d.family === 'tuya' && !d.meta?.localKey) return undefined;
   const n = d.rawName.replace(/\s+/g, ' ').trim();
   if (!n || n === productName(d)) return undefined;
   return n;
@@ -85,6 +89,9 @@ export function lightKind(d: Describable & { transport?: string }): LightKind {
       return d.meta?.pixels ? 'strip' : /bulb|ampoule|lamp/.test(model) ? 'bulb' : stripLike ? 'strip' : 'light';
     case 'wiz':
       return d.meta?.strip ? 'strip' : 'bulb';
+    case 'tuya':
+      // Catégorie du compte Smart Life : « dd » ruban, « dj » ampoule.
+      return d.meta?.category === 'dd' || stripLike ? 'strip' : d.meta?.category === 'dj' ? 'bulb' : 'light';
     case 'twinkly':
       return 'light';
     case 'kasa':

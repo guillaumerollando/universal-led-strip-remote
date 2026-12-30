@@ -5,6 +5,7 @@ import { Linking, Platform, Pressable, Text, View } from 'react-native';
 import type { DetectedDevice } from '../core/identify';
 import { productName, ownName, stripKind } from '../core/describe';
 import { FAMILIES } from '../core/families';
+import { TUYA_LINKABLE } from '../core/tuya/config';
 import { askBluetoothOn, hasBlePermissions, lastBleScan } from '../services/ble';
 import { canPower } from '../services/control';
 import { hasIrEmitter } from '../services/ir';
@@ -64,7 +65,7 @@ export default function AddScreen() {
   // Un pont Hue dont les lampes sont déjà listées n'a plus besoin d'apparaître.
   const linked = new Set(found.filter((d) => d.family === 'hue').map((d) => d.key.split(':')[1]));
   const visible = found.filter((d) => !(d.family === 'hue-bridge' && linked.has(d.meta?.bridge ?? '')));
-  const pairable = (d: DetectedDevice): boolean => !!FAMILIES[d.family].pairing && !canPower(d);
+  const pairable = (d: DetectedDevice): boolean => !!FAMILIES[d.family].pairing && !canPower(d) && !d.meta?.notLight;
   const ready = visible.filter((d) => canPower(d) || pairable(d));
   const others = visible.filter((d) => !canPower(d) && !pairable(d));
 
@@ -100,6 +101,11 @@ export default function AddScreen() {
           <Muted>{t('Une lumière Wi-Fi neuve, jamais configurée ? Pour la voir, Android demande l’accès à la position. L’appli ne s’en sert pas pour te localiser.')}</Muted>
           <Button label={t('Chercher les lumières Wi-Fi neuves')} variant="secondary" onPress={() => void findNewWifiLights()} />
         </View>
+      )}
+
+      {/* Une lumière Smart Life peut ne pas s'être encore annoncée ; si l'une est là, elle propose déjà « Relier ». */}
+      {TUYA_LINKABLE && !scanning && !found.some((d) => d.family === 'tuya') && (
+        <Button label={t('Relier Smart Life')} variant="secondary" onPress={() => router.push('/smart-life')} />
       )}
 
       {others.length > 0 && (
@@ -221,6 +227,8 @@ function FoundRow({ device, saved, quiet }: { device: DetectedDevice; saved?: Sa
   const detail = [signal, family.closed ? t('Système fermé') : ownName(device)].filter(Boolean).join(' · ');
   const open = (): void => {
     if (saved || quiet) router.push({ pathname: '/device/[key]', params: { key: device.key } });
+    // Une lumière Smart Life : on relie le compte une fois, pour toutes.
+    else if (family.pairing === 'smart-life' && !canPower(device)) router.push('/smart-life');
     else router.push({ pathname: '/new/[key]', params: { key: device.key } });
   };
   const action = saved ? t('déjà ajouté') : quiet ? (family.closed ? '' : t('Pas encore géré')) : family.pairing && !canPower(device) ? t('Relier') : t('Ajouter');

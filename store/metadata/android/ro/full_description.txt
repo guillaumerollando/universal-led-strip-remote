@@ -23,6 +23,6 @@ Livingul se aprinde la 19:00 într-o ambianță caldă și se stinge la 23:00, �
 🔒 Nu ni se trimite nimic
 Fără reclame, fără cumpărături, fără înregistrare. Funcționează fără internet. Dacă backupul Android este activat, Google păstrează o copie a setărilor tale pentru următorul telefon.
 
-Tuya / Smart Life: aceste dispozitive sunt blocate de producătorul lor. Aplicația le recunoaște și îți spune ce poți face.
+Smart Life și Tuya Smart (nou): conectează-ți contul o singură dată cu un cod QR, apoi controlează luminile Wi-Fi direct, în rețeaua ta.
 
 Telecomandă Bandă LED este o aplicație independentă, fără legătură cu producătorii acestor lumini.

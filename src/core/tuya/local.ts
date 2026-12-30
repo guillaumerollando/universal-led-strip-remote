@@ -1,8 +1,6 @@
 /**
- * Trames Tuya, seulement ce qu'il faut pour **reconnaître** un appareil Tuya pendant la recherche (ses annonces UDP).
- * l'appli ne pilote pas Tuya : système fermé, clé secrète par appareil donnée par le cloud Tuya (ADR-005, ADR-008).
+ * Trames Tuya : annonces UDP (pour reconnaître un appareil) et enveloppes des échanges locaux (`session.ts`).
  * Format traduit de tinytuya (core/message_helper.py, udp_helper.py) ; trames vérifiées octet pour octet contre tinytuya.
- * Le pilotage local complet (3.3 / 3.4 / 3.5) a été écrit puis retiré le 2026-10-08 : voir l'historique et le vault (tuya-spec).
  */
 
 import { ecb, gcm } from '@noble/ciphers/aes.js';
@@ -10,7 +8,7 @@ import { hmac } from '@noble/hashes/hmac.js';
 import { md5 } from '@noble/hashes/legacy.js';
 import { sha256 } from '@noble/hashes/sha2.js';
 
-import { ascii, concat, crc32, equal, fromUtf8, readU32, u16, u32 } from './bytes';
+import { ascii, concat, crc32, equal, fromUtf8, readU32, u16, u32, utf8 } from './bytes';
 
 
 const PREFIX_55AA = 0x000055aa;
@@ -128,3 +126,10 @@ export function decodeBroadcast(data: Uint8Array): TuyaBroadcast | null {
     return null;
   }
 }
+
+/**
+ * « Qui est là ? » : à diffuser sur le port 7000. Certains appareils 3.5 ne s'annoncent pas sans cette question
+ * (tinytuya, scanner.py › send_discovery_request).
+ */
+export const askWhoIsThere = (myIp: string): Uint8Array =>
+  pack6699(0, 0x25, utf8(JSON.stringify({ from: 'app', ip: myIp })), UDP_KEY, Uint8Array.from({ length: 12 }, () => Math.floor(Math.random() * 256)));

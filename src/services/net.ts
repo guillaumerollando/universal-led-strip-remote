@@ -2,6 +2,7 @@ import { Buffer } from 'buffer';
 import dgram from 'react-native-udp';
 
 import type { HttpCall } from '../core/protocols/types';
+import type { Link } from '../core/tuya/session';
 import native from '../../modules/led-strip-native/src';
 import { t } from '../i18n';
 
@@ -59,6 +60,19 @@ export async function tcp(ip: string, port: number, payload: number[] | string, 
   } catch {
     throw noAnswer();
   }
+}
+
+/** Connexion TCP maintenue, pour un dialogue en plusieurs échanges (Tuya). */
+export async function tcpLink(ip: string, port: number, timeoutMs = 3000): Promise<Link> {
+  if (!native?.tcpOpen) throw new Error(t('L’appli ne sait pas encore allumer cet appareil.'));
+  const id = await native.tcpOpen(ip, port, timeoutMs).catch(() => {
+    throw noAnswer();
+  });
+  return {
+    send: (bytes) => native!.tcpSend!(id, [...bytes]),
+    read: async (ms) => Uint8Array.from(await native!.tcpRead!(id, ms)),
+    close: () => native!.tcpClose!(id),
+  };
 }
 
 export const bytesToText = (bytes: number[]): string => String.fromCharCode(...bytes);

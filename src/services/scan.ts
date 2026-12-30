@@ -6,6 +6,7 @@ import { scanLan } from './lan';
 import { hueLightsOf, knownBridge } from './pairing';
 import { getDevice, updateDevice } from './store';
 import { sweepSubnet } from './sweep';
+import { withTuyaKey } from './tuya';
 import { canSetupWifi, ensureWifiScanPermission, hasWifiScanPermission, locationNeededButOff, scanWaitingLights, type WaitingLight } from './wifiSetup';
 import { t } from '../i18n';
 
@@ -63,11 +64,19 @@ export function putFound(devices: DetectedDevice[]): void {
   set({ found: [...state.found.filter((f) => !keys.has(f.key)), ...devices] });
 }
 
+/** Smart Life vient d'être relié : les lumières Tuya déjà trouvées reçoivent leur nom et leur clé. */
+export async function refreshTuyaFound(): Promise<void> {
+  const full = await Promise.all(state.found.filter((d) => d.family === 'tuya').map(withTuyaKey));
+  for (const d of full) if (recentWifi.has(d.key)) recentWifi.set(d.key, { device: d, at: Date.now() });
+  putFound(full);
+}
+
 /** Lumière Wi-Fi enregistrée et revue sur le réseau : sa nouvelle adresse, et son nombre de LED s'il avait manqué à l'ajout. */
 function followDevice(d: DetectedDevice): void {
   const saved = getDevice(d.key);
   if (!saved) return;
-  if (saved.address !== d.address) void updateDevice(d.key, { address: d.address });
+  // Tuya : une mise à jour de la lumière peut changer sa version de dialogue.
+  if (saved.address !== d.address || (d.family === 'tuya' && d.model && saved.model !== d.model)) void updateDevice(d.key, { address: d.address, model: d.model ?? saved.model });
   if (d.meta?.pixels && !saved.meta?.pixels) void updateDevice(d.key, { meta: { ...saved.meta, pixels: d.meta.pixels } });
 }
 
@@ -78,6 +87,11 @@ export async function startScan(): Promise<void> {
   const recent = [...recentWifi.values()].filter((r) => now - r.at < RECENT_MS).map((r) => r.device);
   set({ scanning: true, found: recent, waiting: [], warnings: [], wifiAsk: false, demo: false, bleOff: false });
   const add = (d: DetectedDevice): void => {
+    // Tuya : sa clé et son nom sont connus si Smart Life a déjà été relié.
+    if (d.family === 'tuya') void withTuyaKey(d).then(show, () => show(d));
+    else show(d);
+  };
+  const show = (d: DetectedDevice): void => {
     if (d.transport === 'wifi') recentWifi.set(d.key, { device: d, at: Date.now() });
     set({ found: [...state.found.filter((f) => f.key !== d.key), d] });
     // La box peut redonner une autre adresse IP à un ruban Wi-Fi : on suit sa nouvelle adresse (clé = MAC ou identifiant).

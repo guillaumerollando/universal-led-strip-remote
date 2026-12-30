@@ -51,7 +51,7 @@ These controllers accept a single Bluetooth connection: close the maker app befo
 | WiZ (incl. Philips Smart LED Wi-Fi) | UDP 38899 broadcast | to confirm; recent “pro” firmware rejects unsigned commands |
 | Twinkly | UDP 5555 broadcast, local “xled” API | to confirm |
 | TP-Link Kasa (KL4xx strips, KL1xx bulbs) | UDP 9999 broadcast (legacy protocol) | to confirm; KLAP firmware and Tapo need the TP-Link account, not supported |
-| Tuya / Smart Life (stock firmware) | UDP 6666 / 6667 announcements | recognized only, see below |
+| Tuya / Smart Life (stock firmware) | UDP 6666 / 6667 / 7000 announcements | needs a client id, to confirm on a real light, see below |
 
 Any of them can also be added by IP address (“Add by IP address” at the bottom of the search screen).
 
@@ -61,13 +61,17 @@ A light that has never been set up opens its own small Wi-Fi network. The app se
 asks for the location permission for that) and sends it the home network: typed password, scanned QR code, or a QR
 code read from an image. ✅ OpenBeken; Tasmota, WLED, ESPHome, Shelly and Magic Home to confirm.
 
-### Why not Tuya / Smart Life?
+### Tuya / Smart Life
 
 Tuya devices only accept local commands encrypted with a per-device key, and that key can only be obtained through a
-Tuya cloud account. This app never uses a maker account or cloud, so it recognizes these devices and offers two ways
-out: their own app, or adding the strip as an infrared light if it has an IR receiver. Many Tuya strips with a Beken
-chip can also be freed with [OpenBeken](https://github.com/openshwprojects/OpenBK7231T_App), and are then fully
-supported.
+Smart Life account. When the app is built with a Tuya client id (see [protocols](protocols.md#tuya)), the user links
+Smart Life once by QR code; the app receives the keys of their Wi-Fi lights, signs out, and then controls the lights
+directly on the local network. Lights behind a Zigbee or Bluetooth gateway are not supported. Tested against a simulated
+light only, to be confirmed on a real one.
+
+Without a client id (the default when you build from source), these devices are recognized only: use their own app, or add
+the strip as an infrared light if it has an IR receiver. Many Tuya strips with a Beken chip can also be freed with
+[OpenBeken](https://github.com/openshwprojects/OpenBK7231T_App), and are then fully supported.
 
 ## Infrared
 

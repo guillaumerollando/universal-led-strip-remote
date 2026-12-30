@@ -150,6 +150,9 @@ import { elkProfile, sendBle, sendBlePlan, sendElk, type BleLink } from './ble';
 import { exclusive, obkAnim, obkRun, obkScript, obkScriptNow, obkStopEffectsNow } from './openbeken';
 import { bytesToText, http, noAnswer, readEvents, tcp, udpAsk } from './net';
 import type { LightState } from './store';
+import { tuyaSend } from './tuya';
+import { NEW_MAP, readMap, tuyaBrightness, tuyaColor, tuyaOn, tuyaPower, tuyaWhite, type TuyaMap } from '../core/tuya/light';
+import type { Dps } from '../core/tuya/session';
 import { t as tr } from '../i18n';
 
 /** Ce qu'un pilote sait d'un appareil. */
@@ -743,6 +746,21 @@ const hue: Driver = {
   hasColor: (t) => t.meta?.color !== '0',
 };
 
+// Tuya : en direct sur le Wi-Fi, avec la clé donnée une fois par Smart Life. À confirmer sur une vraie lumière.
+const tuyaMap = (t: DriverTarget): TuyaMap | undefined => readMap(t.meta?.map);
+const tuyaDo = (t: DriverTarget, dps: (m: TuyaMap) => Dps): Promise<void> => tuyaSend(t, async (s) => {
+  if (!(await s.control(dps(tuyaMap(t) ?? NEW_MAP)))) throw noAnswer();
+});
+const tuyaDriver: Driver = {
+  isOn: (t) => tuyaSend(t, async (s) => tuyaOn(tuyaMap(t) ?? NEW_MAP, await s.query())),
+  power: (t, on) => tuyaDo(t, (m) => tuyaPower(m, on)),
+  color: (t, rgb) => tuyaDo(t, (m) => tuyaColor(m, rgb, t.state?.brightness ?? 100)),
+  brightness: (t, p) => tuyaDo(t, (m) => tuyaBrightness(m, p, t.state?.kelvin ? undefined : t.state?.rgb)),
+  white: (t, k) => tuyaDo(t, (m) => tuyaWhite(m, k, t.state?.brightness ?? 100)),
+  hasColor: (t) => !!tuyaMap(t)?.color,
+  hasWhite: (t) => !!tuyaMap(t)?.temp,
+};
+
 const DRIVERS: Partial<Record<FamilyId, Driver>> = {
   'elk-bledom': elk,
   triones,
@@ -770,6 +788,7 @@ const DRIVERS: Partial<Record<FamilyId, Driver>> = {
   wiz: wizDriver,
   twinkly: twinklyDriver,
   kasa: kasaDriver,
+  tuya: tuyaDriver,
   nanoleaf,
   elgato,
   hue,
@@ -781,5 +800,7 @@ export function driverOf(t: { family: string; meta?: Record<string, string> }): 
   // Nanoleaf : rien à faire tant que le bouton n'a pas donné de jeton.
   if (t.family === 'nanoleaf' && !t.meta?.token) return undefined;
   if (t.family === 'hue' && !t.meta?.user) return undefined;
+  // Tuya : rien à faire tant que Smart Life n'est pas relié.
+  if (t.family === 'tuya' && !t.meta?.localKey) return undefined;
   return d;
 }

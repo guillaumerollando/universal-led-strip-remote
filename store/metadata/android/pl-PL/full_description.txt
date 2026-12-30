@@ -23,6 +23,6 @@ Salon włącza się o 19:00 w przytulnym nastroju i wyłącza o 23:00, codzienni
 🔒 Nic nie jest do nas wysyłane
 Bez reklam, bez zakupów, bez rejestracji. Działa bez internetu. Jeśli kopia zapasowa Androida jest włączona, Google przechowuje kopię twoich ustawień na następny telefon.
 
-Tuya / Smart Life: te urządzenia są zablokowane przez producenta. Aplikacja je rozpoznaje i podpowiada, co możesz zrobić.
+Smart Life i Tuya Smart (nowość): połącz swoje konto raz kodem QR, a potem steruj światłami Wi-Fi bezpośrednio, w swojej sieci.
 
 Pilot do taśmy LED to niezależna aplikacja, niezwiązana z producentami tych świateł.

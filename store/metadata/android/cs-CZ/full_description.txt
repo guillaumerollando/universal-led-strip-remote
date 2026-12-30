@@ -23,6 +23,6 @@ Obývák se v 19:00 rozsvítí v útulné atmosféře a ve 23:00 zhasne, každý
 🔒 Nic se nám neposílá
 Žádné reklamy, žádné nákupy, žádná registrace. Funguje bez internetu. Pokud je zapnuté zálohování Androidu, Google uchovává kopii vašeho nastavení pro další telefon.
 
-Tuya / Smart Life: tato zařízení jsou zamčená výrobcem. Aplikace je pozná a poradí vám, co dělat.
+Smart Life a Tuya Smart (novinka): jednou propojte svůj účet pomocí QR kódu a pak ovládejte svá Wi-Fi světla přímo ve své síti.
 
 Univerzální ovladač LED pásků je nezávislá aplikace bez vazby na výrobce těchto světel.

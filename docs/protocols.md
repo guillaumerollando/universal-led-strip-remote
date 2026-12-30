@@ -83,12 +83,21 @@ Tuya devices. Code: [`protocols/openbeken.ts`](../src/core/protocols/openbeken.t
   without reading it first: a busy device can return it empty
 - HTTP replies end their status line with `\n` only. OkHttp accepts it; Node's `fetch` does not (test with `curl`)
 
-## Tuya (recognized only)
+## Tuya
 
-Tuya devices announce themselves every ~5 s on UDP 6666 (plain, v3.1) and 6667 (AES-ECB, key
-`md5("yGAdlopoPVldABfn")`), with their id, IP and protocol version. Control goes through TCP 6668 encrypted with a
-per-device `local_key` that never crosses the local network and can only be obtained from the Tuya cloud. The app
-reads the announcements ([`tuya/`](../src/core/tuya)) to recognize these devices, and does not control them.
+To confirm on a real light: so far checked against a simulated one built on tinytuya
+([`tools/fake_tuya.py`](../tools/fake_tuya.py)).
+
+- **Discovery**: devices announce themselves every ~5 s on UDP 6666 (plain, v3.1), 6667 (AES-ECB, key
+  `md5("yGAdlopoPVldABfn")`) or 7000 (v3.5), with their id, IP and protocol version. Some v3.5 devices only answer a
+  question broadcast on port 7000
+- **Keys**: control needs a per-device `local_key` that never crosses the local network. The user links Smart Life once by
+  QR code (the "device sharing" login of Tuya's `tuya-device-sharing-sdk`):
+  [`tuya/cloud.ts`](../src/core/tuya/cloud.ts). The access is given back right after; only the keys stay, on the phone
+- **Control**: TCP 6668, protocols 3.3, 3.4 and 3.5 (session key negotiation on one connection):
+  [`tuya/session.ts`](../src/core/tuya/session.ts), settings in [`tuya/light.ts`](../src/core/tuya/light.ts)
+- **Build**: set `EXPO_PUBLIC_TUYA_CLIENT_ID` and `EXPO_PUBLIC_TUYA_SCHEMA` in `.env.local`. Without them, Tuya devices
+  are recognized, not controlled
 
 ## Infrared (NEC) ✅
 

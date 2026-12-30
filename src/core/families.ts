@@ -5,6 +5,8 @@
  * différentes vendent la même famille sous leur propre nom : c'est tout le problème
  * que l'appli résout.
  */
+import { TUYA_LINKABLE } from './tuya/config';
+
 
 export type Transport = 'ble' | 'wifi' | 'ir';
 
@@ -70,7 +72,7 @@ export interface Family {
    */
   brand?: string;
   /** Autorisation à donner une fois sur l'appareil (bouton à presser) avant de pouvoir le piloter. */
-  pairing?: 'hue-button' | 'nanoleaf-button';
+  pairing?: 'hue-button' | 'nanoleaf-button' | 'smart-life';
   /** Système fermé : reconnu, jamais piloté. */
   closed?: boolean;
 }
@@ -365,9 +367,9 @@ export const FAMILIES: Record<FamilyId, Family> = {
       { name: 'Smart Life', playQuery: 'Smart Life' },
       { name: 'Tuya Smart', playQuery: 'Tuya Smart' },
     ],
-    capabilities: NONE,
-    note: 'Appareil Tuya : système fermé (la clé de pilotage local ne s’obtient que par un compte cloud Tuya).',
-    closed: true,
+    capabilities: TUYA_LINKABLE ? FULL : NONE,
+    note: 'Appareil Tuya : sa clé de pilotage local vient du compte Smart Life, relié une fois par QR code (`core/tuya`). Sans identifiant client à la construction : seulement reconnu.',
+    ...(TUYA_LINKABLE ? { pairing: 'smart-life' as const, brand: 'Smart Life' } : { closed: true }),
   },
   'ir-nec': {
     id: 'ir-nec',

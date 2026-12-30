@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
  * jouée contre une lumière simulée : obéissante, têtue (elle répond mais ne change rien), débranchée, ou qui refuse l'ordre.
  */
 const lamp = { on: false, mode: 'ok' as 'ok' | 'stubborn' | 'gone' | 'refuses' };
+const TUYA_KEY = '0123456789abcdef';
 const saved: Record<string, { key: string; state?: { on?: boolean } }> = {};
 const gone = () => new Error('muette');
 const set = (on: boolean | undefined): void => {
@@ -64,6 +65,36 @@ vi.mock('../net', () => ({
     if (j.method === 'get_prop') return bytes(`{"id":1,"result":["${lamp.on ? 'on' : 'off'}"]}\r\n`);
     return set(j.params[0] === 'on'), bytes('{"id":1,"result":["ok"]}\r\n');
   },
+  // Lampe Tuya 3.3 : accusé de réception (ou refus), annonce de ce qui a changé, et lecture de l'état.
+  tcpLink: async () => {
+    if (lamp.mode === 'gone') throw gone();
+    const { ecb } = await import('@noble/ciphers/aes.js');
+    const { ascii, concat, fromUtf8, utf8 } = await import('../../core/tuya/bytes');
+    const { pack55AA, unpackFrame } = await import('../../core/tuya/local');
+    const key = ecb(ascii(TUYA_KEY));
+    let out: Uint8Array = new Uint8Array(0);
+    const reply = (cmd: number, code: number, json?: object): void => {
+      out = concat(out, pack55AA(1, cmd, concat(new Uint8Array([0, 0, 0, code]), json ? key.encrypt(utf8(JSON.stringify(json))) : new Uint8Array(0))));
+    };
+    return {
+      send: async (b: Uint8Array) => {
+        if (lamp.mode === 'gone') throw gone();
+        const { cmd, payload } = unpackFrame(b, undefined, { hasRetcode: false });
+        if (cmd === 10) return reply(10, 0, { dps: { '20': lamp.on } });
+        if (lamp.mode === 'refuses') return reply(7, 1);
+        const { dps } = JSON.parse(fromUtf8(key.decrypt(payload.slice(15)))) as { dps: Record<string, boolean> };
+        set(dps['20']);
+        reply(7, 0);
+        reply(8, 0, { dps: { '20': lamp.on } });
+      },
+      read: async () => {
+        const all = out;
+        out = new Uint8Array(0);
+        return all;
+      },
+      close: () => undefined,
+    };
+  },
   udpAsk: async (_ip: string, port: number, payloads: (number[] | string)[], read: (b: Uint8Array) => unknown) => {
     if (lamp.mode === 'gone') throw gone();
     const { lifxFrame, LIFX_TYPE } = await import('../../core/protocols/udp');
@@ -100,9 +131,9 @@ vi.mock('../store', () => ({
 }));
 
 const { refreshStates, setPower } = await import('../control');
-const META: Record<string, Record<string, string>> = { hue: { user: 'u', light: '1' }, nanoleaf: { token: 'x' }, esphome: { light: 'salon' }, lifx: { mac: '010203040506' } };
+const META: Record<string, Record<string, string>> = { hue: { user: 'u', light: '1' }, nanoleaf: { token: 'x' }, esphome: { light: 'salon' }, lifx: { mac: '010203040506' }, tuya: { localKey: TUYA_KEY } };
 const light = (family: string, on: boolean) => (saved.k = { key: 'k', family, address: '1.2.3.4', rawName: 'x', transport: 'wifi', meta: META[family] ?? {}, state: { on } } as never) as never;
-const ALL = ['wled', 'tasmota', 'openbeken', 'shelly', 'hue', 'nanoleaf', 'elgato', 'esphome', 'twinkly', 'yeelight', 'magichome-wifi', 'kasa', 'govee-lan', 'wiz', 'lifx'];
+const ALL = ['wled', 'tasmota', 'openbeken', 'shelly', 'hue', 'nanoleaf', 'elgato', 'esphome', 'twinkly', 'yeelight', 'magichome-wifi', 'kasa', 'govee-lan', 'wiz', 'lifx', 'tuya'];
 
 describe.each(ALL)('%s : l’appli dit la vérité', (family) => {
   beforeEach(() => Object.assign(lamp, { on: false, mode: 'ok' }));

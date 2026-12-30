@@ -18,8 +18,8 @@ const LINKS = {
   storeApp: 'market://details?id=com.rollandostudio.ledstripremote',
 };
 
-/** Identifiant de l'appli sur l'App Store (fiche App Store Connect) : vide tant qu'elle n'y est pas. */
-const APP_STORE_ID = '';
+/** Identifiant de l'appli sur l'App Store (fiche App Store Connect). */
+const APP_STORE_ID = '6843648115';
 const IOS = Platform.OS === 'ios';
 /** Version libre (F-Droid, construite avec LSR_FLAVOR=libre) : pas de store, donc pas de ligne « Noter ». */
 const LIBRE = native?.flavor?.() === 'libre';
